@@ -40,17 +40,39 @@ try {
     $env:APPDATA = $TempAppData
     $env:DOTNET_CLI_HOME = $TempDotnetHome
 
-    Write-Host "[TEST] 1. Verifying Win32 x86 PEs, version.dll exports, zero hardcoded VAs, and TS3W.exe AOB uniqueness..."
-    & $PythonExe (Join-Path $PSScriptRoot "verify_native_pe.py")
+    $resolveExe = Join-Path $Workspace 'tools\get_game_executable.ps1'
+    $gameExe = & $resolveExe -Bin (Join-Path $Workspace 'The Sims 3\Game\Bin')
+    Write-Host "[TEST] 1. Checking native binaries and Mono signatures in $gameExe"
+    & $PythonExe (Join-Path $PSScriptRoot "verify_native_pe.py") $gameExe
     if ($LASTEXITCODE -ne 0) { throw "verify_native_pe.py failed" }
 
-    Write-Host "[TEST] 1b. Running CoreBridge.Native.Tests.exe against TS3W.exe & ScriptCore.dll..."
+    Write-Host "[TEST] 1b. Running native smoke tests against $gameExe and ScriptCore.dll..."
     $nativeTestsExe = Join-Path $Workspace "build\native-x86\CoreBridge.Native.Tests.exe"
     if (-not (Test-Path $nativeTestsExe)) { throw "Missing native test binary: $nativeTestsExe" }
-    $ts3wExe = Join-Path $Workspace "The Sims 3\Game\Bin\TS3W.exe"
     $scriptCoreDll = Join-Path $RefDir "ScriptCore.dll"
-    & $nativeTestsExe --ts3w $ts3wExe --dll $scriptCoreDll
+    & $nativeTestsExe --game $gameExe --dll $scriptCoreDll
     if ($LASTEXITCODE -ne 0) { throw "CoreBridge.Native.Tests.exe failed (exit=$LASTEXITCODE)" }
+
+    & {
+        . "$Workspace\tools\release_v1\scripts\common.ps1"
+        foreach ($version in '1.67','1.69') {
+            $game = Join-Path $TempRoot "Test $version\The Sims 3"
+            $bin = Join-Path $game 'Game\Bin'
+            [void][IO.Directory]::CreateDirectory($bin)
+            $name = if ($version -eq '1.69') { 'TS3.exe' } else { 'TS3W.exe' }
+            $path = Join-Path $bin $name
+            [IO.File]::WriteAllText($path, 'fixture')
+            foreach ($choice in $game,$bin,$path) {
+                if ((Get-GameBin $choice) -ne $bin) { throw "Installer failed to resolve $choice" }
+            }
+            if ((& $resolveExe -Bin $bin) -ne $path) { throw "Single executable selection failed" }
+            [IO.File]::WriteAllText("$bin\skuversion.txt", "GameVersion = $version.0")
+            $other = if ($version -eq '1.69') { 'TS3W.exe' } else { 'TS3.exe' }
+            [IO.File]::WriteAllText("$bin\$other", 'fixture')
+            if ((& $resolveExe -Bin $bin) -ne $path) { throw "Ambiguous executable selection for $version" }
+        }
+        Write-Host '[PASS] Installer and isolated launcher resolved both game layouts.'
+    }
 
     Write-Host "[TEST] 2. Verifying build/managed/CoreBridge.Managed.dll (CLR 2.0, NoStdLib, NativeBridge & Public API)..."
     if (-not (Test-Path $ManagedDll)) { throw "Missing built managed assembly: $ManagedDll" }
@@ -75,11 +97,15 @@ try {
 
     Write-Host "[TEST] 4. Verifying tools/launch_isolated.ps1 -Profile clean -DryRun without touching real Documents..."
     $snapBefore = Get-DirSnapshot $RealSimsDocs
-    $launchScript = Join-Path $Workspace "tools\launch_isolated.ps1"
+    # DryRun still creates a profile. Keep it in the temporary game fixture.
+    $fixture = Join-Path $TempRoot 'Test 1.67'
+    $toolsDir = New-Item -ItemType Directory -Path (Join-Path $fixture 'tools')
+    Copy-Item -LiteralPath "$Workspace\tools\launch_isolated.ps1", $resolveExe -Destination $toolsDir.FullName
+    $launchScript = Join-Path $toolsDir.FullName 'launch_isolated.ps1'
     & powershell -NoProfile -ExecutionPolicy Bypass -File $launchScript -Profile clean -DryRun
     if ($LASTEXITCODE -ne 0) { throw "launch_isolated.ps1 -Profile clean -DryRun failed (exit=$LASTEXITCODE)" }
 
-    $isoResCfg = Join-Path $Workspace "_test_profile\clean\Documents\Electronic Arts\The Sims 3\Mods\Resource.cfg"
+    $isoResCfg = Join-Path $fixture "_test_profile\clean\Documents\Electronic Arts\The Sims 3\Mods\Resource.cfg"
     if (-not (Test-Path $isoResCfg)) { throw "Expected isolated Resource.cfg missing: $isoResCfg" }
 
     $snapAfter = Get-DirSnapshot $RealSimsDocs

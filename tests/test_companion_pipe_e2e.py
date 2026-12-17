@@ -122,7 +122,9 @@ def main() -> int:
     pipe_short = f"TS3CoreBridgeSmoke_{uuid.uuid4().hex[:12]}"
     pipe_full = f"\\\\.\\pipe\\{pipe_short}"
 
-    temp_root = Path(tempfile.mkdtemp(prefix="cb_companion_e2e_"))
+    # Inherit the parent's Windows ACL so the test and Companion can both write.
+    temp_root = Path(tempfile.gettempdir()) / f"cb_companion_e2e_{uuid.uuid4().hex}"
+    temp_root.mkdir()
     export_dir = temp_root / "exports"
     appdata_dir = temp_root / "appdata"
     dotnet_home = temp_root / "dotnet_home"

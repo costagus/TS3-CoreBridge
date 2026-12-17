@@ -2,7 +2,7 @@
 """
 verify_native_pe.py — Verifies Win32 x86 PE structure, version.dll exports,
 absence of hardcoded TS3W.exe VA literals in binaries/sources, absence of d3d9.dll imports,
-and SPEC.md AOB signature uniqueness against TS3W.exe (read-only).
+and SPEC.md AOB signature uniqueness against the selected game executable.
 """
 
 from __future__ import annotations
@@ -216,14 +216,16 @@ def main() -> int:
                 raise AssertionError(f"{src_file}: Hardcoded forbidden VA literal '{m.group(0)}' found in non-comment code")
     print("[PASS] src/CoreBridge.Native sources contain zero hardcoded TS3W.exe VA literals")
 
-    # Sanity-verify SPEC.md AOB signatures resolve to exactly 1 hit in TS3W.exe .text (read-only)
-    ts3w_path = workspace / "The Sims 3" / "Game" / "Bin" / "TS3W.exe"
-    if ts3w_path.is_file():
-        ts3w = PEFile(ts3w_path)
-        text_sec = next((s for s in ts3w.sections if s.name == ".text"), None)
+    game_dir = workspace / "The Sims 3" / "Game" / "Bin"
+    game_path = Path(sys.argv[1]) if len(sys.argv) > 1 else game_dir / "TS3W.exe"
+    if len(sys.argv) == 1 and not game_path.is_file():
+        game_path = game_dir / "TS3.exe"
+    if len(sys.argv) > 1 or game_path.is_file():
+        game = PEFile(game_path)
+        text_sec = next((s for s in game.sections if s.name == ".text"), None)
         if text_sec is None:
-            raise AssertionError("TS3W.exe missing .text section")
-        text_bytes = ts3w.data[text_sec.raw_ptr : text_sec.raw_ptr + text_sec.raw_size]
+            raise AssertionError(f"{game_path.name} missing .text section")
+        text_bytes = game.data[text_sec.raw_ptr : text_sec.raw_ptr + text_sec.raw_size]
         aobs = {
             "mono_image_open_from_data": "8B 44 24 10 8B 4C 24 0C 8B 54 24 08 6A 00 50 8B 44 24 0C 51 52 50 E8 ?? ?? ?? ?? 83 C4 14 C3",
             "mono_add_internal_call": "E8 ?? ?? ?? ?? 8B 44 24 08 8B 4C 24 04 6A 00 50 51 E8 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 83 C4 04 50 52 E8 ?? ?? ?? ?? 83 C4 10 E9 ?? ?? ?? ??",
@@ -232,8 +234,8 @@ def main() -> int:
         for name, pat in aobs.items():
             hits = scan_aob(text_bytes, pat)
             if len(hits) != 1:
-                raise AssertionError(f"TS3W.exe AOB '{name}' expected 1 unique hit, got {len(hits)}")
-        print("[PASS] Verified all 3 SPEC.md AOB signatures uniquely match TS3W.exe .text (hits=1)")
+                raise AssertionError(f"{game_path.name} AOB '{name}' expected 1 unique hit, got {len(hits)}")
+        print(f"[PASS] Verified all 3 SPEC.md AOB signatures uniquely match {game_path.name} .text (hits=1)")
 
     return 0
 

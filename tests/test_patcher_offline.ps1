@@ -85,10 +85,10 @@ try {
     $gpPatched1 = Join-Path $OutDir1 "Sims3GameplaySystems.dll"
 
     Write-Host "[TEST] 1. Cold IL-Patching ScriptCore.dll + Sims3GameplaySystems.dll..."
-    $res = Invoke-Patcher @("patch", "--input", $ScriptCoreIn, "--output", $scPatched1, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "ScriptCore.dll", "--ref-dir", $RefDir)
+    $res = Invoke-Patcher @("patch", "--strict", "--input", $ScriptCoreIn, "--output", $scPatched1, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "ScriptCore.dll", "--ref-dir", $RefDir)
     if ($res.ExitCode -ne 0) { throw "CoreBridge.Patcher failed on ScriptCore.dll (exit=$($res.ExitCode))" }
 
-    $res = Invoke-Patcher @("patch", "--input", $GameplayIn, "--output", $gpPatched1, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "Sims3GameplaySystems.dll", "--ref-dir", $RefDir)
+    $res = Invoke-Patcher @("patch", "--strict", "--input", $GameplayIn, "--output", $gpPatched1, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "Sims3GameplaySystems.dll", "--ref-dir", $RefDir)
     if ($res.ExitCode -ne 0) { throw "CoreBridge.Patcher failed on Sims3GameplaySystems.dll (exit=$($res.ExitCode))" }
 
     Write-Host "[TEST] 2. Verifying SHA-256 cache entries..."
@@ -132,16 +132,60 @@ try {
     & $verifierExe.FullName benchmark-cache --orig $GameplayIn --manifest $ManifestPath --cache-dir $CacheDir --out (Join-Path $OutDir2 "bench_gp.dll") --patcher-dll $patcherDll.FullName --iterations 5 --max-ms 50.0
     if ($LASTEXITCODE -ne 0) { throw "Sims3GameplaySystems.dll DiskCache cache-hit failed" }
 
-    Write-Host "[TEST] 5. Defensive mod compatibility & corrupt PE negative test..."
+    Write-Host "[TEST] 5. Strict SimFluidity and ErrorTrap compatibility..."
+    $allOn = Join-Path $TempRoot 'all-on.json'
+    $config = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
+    $flags = @($config.PSObject.Properties | Where-Object { $_.Value -is [bool] -and $_.Name -ne 'enabled' })
+    if ($flags.Count -ne 13 -or $config.lowLodSleepTicks -ne 0 -or $flags.Value -contains $true) {
+        throw 'Expected 14 disabled optimizations in the development preset.'
+    }
+    foreach ($flag in $flags) { $flag.Value = $true }
+    $config.lowLodSleepTicks = 15
+    [IO.File]::WriteAllText($allOn, ($config | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
+
+    function Invoke-StrictPatch($Source, $Output, $Settings) {
+        $result = Invoke-Patcher @('patch','--strict','--input',$Source,'--output',$Output,
+            '--manifest',$Settings,'--ref-dir',$RefDir)
+        if ($result.ExitCode -ne 0 -or $result.Stderr) { throw "Strict patch failed on $Source" }
+        if ($Settings -eq $allOn -and $result.Stdout -notmatch 'routePlanStormBreaker') {
+            throw "Missing planner optimization in $Output"
+        }
+    }
+    $gpOn = Join-Path $OutDir2 'gameplay-on.dll'
+    $scOn = Join-Path $OutDir2 'script-on.dll'
+    Invoke-StrictPatch $GameplayIn $gpOn $allOn
+    Invoke-StrictPatch $ScriptCoreIn $scOn $allOn
+    & $verifierExe.FullName verify-patched --script-core $scOn --gameplay $gpOn --manifest $allOn --ref-dir $RefDir
+    if ($LASTEXITCODE) { throw 'All-on verification failed' }
+
+    $package = Join-Path $Workspace 'mods-de-outros\NRaas_ErrorTrap_P169_V100\NRaas_ErrorTrap.package'
+    if (Test-Path -LiteralPath $package -PathType Leaf) {
+        $extracted = Join-Path $TempRoot 'ErrorTrap'
+        & python -B "$Workspace\tools\ts3_dbpf.py" extract-s3sa $package $extracted
+        if ($LASTEXITCODE) { throw 'ErrorTrap extraction failed' }
+        $source = Join-Path $extracted 'ScriptCore.dll'
+        foreach ($settings in $ManifestPath, $allOn) {
+            $gameplay = if ($settings -eq $allOn) { $gpOn } else { $gpPatched1 }
+            $output = Join-Path $OutDir2 ("ErrorTrap-" + [IO.Path]::GetFileNameWithoutExtension($settings) + ".dll")
+            Invoke-StrictPatch $source $output $settings
+            & $verifierExe.FullName verify-patched --script-core $output --gameplay $gameplay --manifest $settings --ref-dir $RefDir --errortrap-source $source
+            if ($LASTEXITCODE) { throw "P169 verification failed for $settings" }
+        }
+    } else {
+        Write-Host '[SKIP] Optional local ErrorTrap P169 V100 package absent.'
+    }
+
+    Write-Host "[TEST] 6. Defensive mod compatibility & corrupt PE negative test..."
     $modScIn = Join-Path $DefDir "ModifiedScriptCore.dll"
     $customIn = Join-Path $DefDir "NRaasErrorTrapLike.dll"
     $modScOut = Join-Path $DefDir "ModifiedScriptCore.patched.dll"
     $customOut = Join-Path $DefDir "NRaasErrorTrapLike.patched.dll"
 
-    & $verifierExe.FullName make-defensive-dll --source $ScriptCoreIn --out-modified $modScIn --out-custom $customIn --ref-dir $RefDir
+    $incompatible = Join-Path $DefDir 'Incompatible.dll'
+    & $verifierExe.FullName make-defensive-dll --source $ScriptCoreIn --out-modified $modScIn --out-custom $customIn --out-incompatible $incompatible --ref-dir $RefDir
     if ($LASTEXITCODE -ne 0) { throw "Failed to create defensive mod test DLLs" }
 
-    $resMod = Invoke-Patcher @("patch", "--input", $modScIn, "--output", $modScOut, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "ScriptCore.dll", "--ref-dir", $RefDir)
+    $resMod = Invoke-Patcher @("patch", "--input", $modScIn, "--output", $modScOut, "--manifest", $allOn, "--cache-dir", $CacheDir, "--assembly-name", "ScriptCore.dll", "--ref-dir", $RefDir)
     if ($resMod.ExitCode -ne 0) { throw "Patcher crashed on ErrorTrap-altered ScriptCore.dll (exit=$($resMod.ExitCode))" }
 
     $resCust = Invoke-Patcher @("patch", "--input", $customIn, "--output", $customOut, "--manifest", $ManifestPath, "--cache-dir", $CacheDir, "--assembly-name", "NRaasErrorTrap.dll", "--ref-dir", $RefDir)
@@ -149,6 +193,20 @@ try {
 
     & $verifierExe.FullName verify-defensive --modified $modScOut --custom $customOut --ref-dir $RefDir
     if ($LASTEXITCODE -ne 0) { throw "Defensive mod verification failed" }
+
+    $fallback = Join-Path $DefDir 'fallback.dll'
+    $arguments = @('patch','--input',$incompatible,'--manifest',$allOn,'--cache-dir',$CacheDir,'--ref-dir',$RefDir)
+    $res = Invoke-Patcher ($arguments + @('--output',$fallback))
+    if ($res.ExitCode -or $res.Stdout -notmatch 'patched=8, skipped=0' -or $res.Stderr -notmatch 'Reverted') {
+        throw 'Expected all probes and no optimization on incompatible native binding.'
+    }
+    & $verifierExe.FullName verify-defensive --modified $fallback --custom $customOut --ref-dir $RefDir
+    if ($LASTEXITCODE) { throw 'Partial injection after fallback' }
+    $rejected = Join-Path $DefDir 'rejected.dll'
+    $res = Invoke-Patcher ($arguments + @('--strict','--output',$rejected))
+    if (!$res.ExitCode -or $res.Stderr -notmatch 'STRICT MODE FAILURE' -or (Test-Path $rejected)) {
+        throw 'Strict mode accepted a cached profiler-only fallback.'
+    }
 
     $corruptIn = Join-Path $DefDir "corrupt.dll"
     $corruptOut = Join-Path $DefDir "corrupt.patched.dll"

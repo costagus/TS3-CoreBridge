@@ -251,7 +251,8 @@ internal static class Program
         var instrSet = new HashSet<Instruction>(method.Body.Instructions);
         foreach (var instr in method.Body.Instructions)
         {
-            if (instr.Operand is Instruction target && !instrSet.Contains(target))
+            if (instr.OpCode.OperandType is OperandType.InlineBrTarget or OperandType.ShortInlineBrTarget &&
+                (instr.Operand is not Instruction target || !instrSet.Contains(target)))
             {
                 throw new InvalidOperationException($"{context}: Branch target instruction not in method body at IL_{instr.Offset:X4}");
             }
@@ -316,6 +317,12 @@ internal static class Program
 
         using var doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
         var root = doc.RootElement;
+        ScriptCoreChecks.VerifyPlanner(scriptCore.MainModule, root.GetProperty("routePlanStormBreaker").GetBoolean());
+        if (args.TryGetValue("errortrap-source", out var source))
+        {
+            using var original = ModuleDefinition.ReadModule(source, readerParams);
+            ScriptCoreChecks.VerifyErrorTrap(original, scriptCore.MainModule);
+        }
         var probes = root.GetProperty("probes").EnumerateArray().ToList();
         if (probes.Count != 24)
         {
@@ -418,13 +425,17 @@ internal static class Program
         using var resolver = new IsolatedAssemblyResolver(Path.GetDirectoryName(sourcePath)!, refDir);
         using (var asm = AssemblyDefinition.ReadAssembly(sourcePath, new ReaderParameters { AssemblyResolver = resolver }))
         {
-            // Simulate ErrorTrap / core mod stripping or altering ScriptCore.Route::Plan()
-            var routeType = FindType(asm.MainModule, "ScriptCore.Route");
-            var planMethod = routeType?.Methods.FirstOrDefault(m => m.Name == "Plan" && m.Parameters.Count == 0);
-            if (planMethod != null)
+            var route = asm.MainModule.GetType("ScriptCore.Route");
+            if (args.TryGetValue("out-incompatible", out var incompatible))
             {
-                planMethod.Name = "Plan_ErrorTrapAltered";
+                // Keep all probe signatures intact while breaking the last native binding.
+                var binding = route.Methods.Single(m => m.Name == "Route_ReplanFromPosition").PInvokeInfo;
+                var original = binding.EntryPoint;
+                binding.EntryPoint = "OtherPlanner";
+                asm.Write(incompatible);
+                binding.EntryPoint = original;
             }
+            route.Methods.Single(m => m.Name == "Plan" && m.Parameters.Count == 0).Name = "Plan_Removed";
             asm.Write(outModified);
         }
 
@@ -466,6 +477,8 @@ internal static class Program
         using var modAsm = AssemblyDefinition.ReadAssembly(modifiedPath, rp);
         AssertClr20References(modAsm, "ModifiedScriptCore.dll");
         AssertNativeStubPresent(modAsm, "ModifiedScriptCore.dll");
+        if (modAsm.MainModule.GetType("ScriptCore.Route").Methods.Any(m => m.Name.StartsWith("CoreBridge_")))
+            throw new InvalidOperationException("Partial planner injection after fallback.");
 
         // Ensure intact ScriptCore.Queries.GetObjects(Type) still got instrumented despite altered Route.Plan
         var queries = FindType(modAsm.MainModule, "ScriptCore.Queries")
