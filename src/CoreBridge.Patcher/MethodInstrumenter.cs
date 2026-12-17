@@ -503,7 +503,7 @@ public sealed class MethodInstrumenter
     {
         // No save data or new native ABI. First enabled entry initializes the stamp,
         // even on a build without the standard routing startup/shutdown hooks.
-        var stamp = SimFluidityPatches.Transient(_stub.StubType, "GoHomeEpoch", _module.TypeSystem.Int64,
+        var stamp = Patches.PatchHelpers.Transient(_stub.StubType, "GoHomeEpoch", _module.TypeSystem.Int64,
             FieldAttributes.Assembly | FieldAttributes.Static);
         var routing = _module.GetType("Sims3.Gameplay.Actors.SimRoutingComponent");
         if (routing != null)

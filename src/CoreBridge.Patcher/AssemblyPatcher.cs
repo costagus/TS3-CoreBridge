@@ -1,3 +1,4 @@
+using CoreBridge.Patcher.Patches;
 using Mono.Cecil;
 
 namespace CoreBridge.Patcher;
@@ -153,7 +154,7 @@ public static class AssemblyPatcher
             outStream.Position = 0;
             using var written = ModuleDefinition.ReadModule(outStream, readerParams);
             if (optimizations.Count != 0)
-                SimFluidityPatches.Validate(written, manifest);
+                PatchValidation.Validate(written, manifest);
             if (checkGoHome)
                 MethodInstrumenter.ValidateGoHome(written);
         }
