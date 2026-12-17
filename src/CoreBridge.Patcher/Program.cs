@@ -122,7 +122,8 @@ internal static class Program
             try
             {
                 var sw = Stopwatch.StartNew();
-                if (DiskCache.TryCopyFromCache(cacheFilePath, outputPath))
+                // A non-strict run may have cached a profiler-only fallback.
+                if (!strict && DiskCache.TryCopyFromCache(cacheFilePath, outputPath))
                 {
                     sw.Stop();
                     Console.Out.WriteLine($"[CoreBridge.Patcher] CACHE HIT ({sw.Elapsed.TotalMilliseconds:F2} ms): {cacheKey}");
@@ -179,9 +180,9 @@ internal static class Program
             Console.Out.WriteLine($"[CoreBridge.Patcher] SimFluidity: {optimization} applied before profiling.");
         }
 
-        if (strict && result.SkippedProbes > 0)
+        if (strict && (result.SkippedProbes > 0 || result.RevertedOptimizations))
         {
-            Console.Error.WriteLine($"[CoreBridge.Patcher] STRICT MODE FAILURE: {result.SkippedProbes} probe(s) skipped.");
+            Console.Error.WriteLine($"[CoreBridge.Patcher] STRICT MODE FAILURE: {result.SkippedProbes} probe(s) skipped, optimizations reverted={result.RevertedOptimizations}.");
             return ExitInvalidArgsOrCorruptInput;
         }
 

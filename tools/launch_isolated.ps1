@@ -39,7 +39,7 @@ DirectoryFiles Files/... autoupdate
 "@ | Set-Content -Path $resCfg -Encoding ASCII
 }
 
-$exe = Join-Path $workspace "The Sims 3\Game\Bin\TS3W.exe"
+$exe = & "$PSScriptRoot\get_game_executable.ps1" -Bin (Join-Path $workspace 'The Sims 3\Game\Bin')
 $env:TS3_COREBRIDGE_PROFILE_DIR = $docsDir
 $env:TS3_COREBRIDGE_PROFILE_NAME = $Profile
 

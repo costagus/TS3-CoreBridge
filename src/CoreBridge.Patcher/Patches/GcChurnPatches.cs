@@ -93,8 +93,7 @@ internal static class GcChurnPatches
         string[] names = { "Bladder", "Hunger", "Energy", "Hygiene", "Fun", "Social",
             "MagicFatigue", "VampireThirst", "AlienBrainPower", "MermaidDermalHydration", "AuraPower" };
         var keys = names.Select(name => (int)kind.Fields.Single(f => f.Name == name).Constant).ToArray();
-        if (keys.Distinct().Count() != keys.Length)
-            throw new InvalidDataException("Duplicate motive keys.");
+        GameplayGuards.CheckMotiveLoop(method, update, keys);
 
         // Reuse the closed Dictionary<int,Motive> member reference from the CLR 2 image.
         var getValue = InstanceMethod(type, "GetValue", "System.Single", kind.FullName);
@@ -182,8 +181,7 @@ internal static class GcChurnPatches
         foreach (string name in audited)
         {
             var type = module.RequireType(Gameplay + name + "/Definition");
-            if (!type.IsSealed || type.BaseType is not GenericInstanceType factory)
-                throw new InvalidDataException($"Unexpected interaction definition: {name}.");
+            var factory = GameplayGuards.CheckFactory(type, Gameplay + name);
             var next = il.Create(OpCodes.Nop);
             Insert(il.Create(OpCodes.Ldloc, definition));
             Insert(il.Create(OpCodes.Isinst, type));
@@ -215,6 +213,11 @@ internal static class GcChurnPatches
         var type = module.RequireType(Interactions + "InteractionInstance");
         var nextId = type.Fields.Single(f => f.IsStatic && f.Name == "sNextId" &&
             f.FieldType.MetadataType == MetadataType.UInt64);
+        var init = InstanceMethod(type, "Init", "System.Void", Interactions + "InteractionInstanceParameters&");
+        var write = init.Body.Instructions.Single(i => i.OpCode == OpCodes.Stsfld && i.Operand == nextId);
+        if (write.Previous?.OpCode != OpCodes.Add || write.Previous.Previous?.OpCode != OpCodes.Conv_I8 ||
+            write.Previous.Previous.Previous?.OpCode != OpCodes.Ldc_I4_1)
+            throw new InvalidDataException("Unexpected interaction ID increment.");
         var method = new MethodDefinition("CoreBridge_ReserveInteractionId",
             MethodAttributes.Assembly | MethodAttributes.Static | MethodAttributes.HideBySig,
             module.TypeSystem.Void);

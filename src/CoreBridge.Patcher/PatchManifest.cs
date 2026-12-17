@@ -46,10 +46,11 @@ public sealed class ProbeDefinition
 
 public sealed class PatchManifest
 {
-    // Bump in the shipped JSON when the IL transforms or audited definitions change.
-    // Both native and managed caches hash the complete manifest bytes.
+    // Bump the JSON too. Both caches hash the original manifest bytes.
+    private const int CurrentRevision = 6;
+
     [JsonPropertyName("simFluidityRevision")]
-    public int SimFluidityRevision { get; set; } = 5;
+    public int SimFluidityRevision { get; set; } = CurrentRevision;
 
     [JsonPropertyName("lowLodSleepTicks")]
     public uint LowLodSleepTicks { get; set; }
@@ -137,7 +138,7 @@ public sealed class PatchManifest
         // Revision 2 with offCameraRouteFailSkip could reuse the instant-return cache.
         int minimumRevision = manifest.HasWave5 ? 5 : manifest.HasWave4 ? 4 : manifest.HasWave3 || manifest.OffCameraRouteFailSkip ? 3 :
             manifest.HasWave2 ? 2 : 1;
-        if (manifest.SimFluidityRevision < minimumRevision || manifest.SimFluidityRevision > 5)
+        if (manifest.SimFluidityRevision < minimumRevision || manifest.SimFluidityRevision > CurrentRevision)
         {
             throw new InvalidDataException($"Unsupported simFluidityRevision: {manifest.SimFluidityRevision}.");
         }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "simFluidityRevision": 5,
+  "simFluidityRevision": 6,
   "lowLodSleepTicks": 0,
   "motiveLerp": false,
   "rainHail": false,

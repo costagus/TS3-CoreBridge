@@ -46,6 +46,9 @@ internal static class RoutePlanner
         var result = type.Fields.Single(f => f.Name == "mRoutePlanResult" && !f.IsStatic &&
             f.FieldType.FullName == Result && f.FieldType.IsValueType);
         var methods = PlanMethods(module).ToArray();
+        foreach (var method in methods)
+            CheckFlow(method, result);
+
         var predicate = PlanPredicate(module, type.BaseType);
         var callbacks = new ArrayType(predicate);
         var invoke = new MethodReference("Invoke", module.TypeSystem.Boolean, predicate) { HasThis = true };
@@ -54,6 +57,35 @@ internal static class RoutePlanner
         var gate = EmitGate(type, result, callbacks, invoke);
         foreach (var method in methods)
             WrapPlan(method, resolve, gate, invoke);
+    }
+
+    private static void CheckFlow(MethodDefinition method, FieldDefinition result)
+    {
+        var body = method.Body;
+        var code = body.Instructions;
+        string native = NativePlanName(method.Name);
+        var call = code.Single(i => Calls(i, Planner, native));
+        var before = code.Single(i => Calls(i, SimRoute + "/AboutToPlanDelegate", "Invoke"));
+        var after = code.Single(i => Calls(i, SimRoute + "/PostPlanDelegate", "Invoke"));
+        var post = code.First(i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference { Name: "PostPlanCallback" });
+
+        // Both exits return the same field. Only a completed native attempt reaches the second.
+        if (body.HasExceptionHandlers || code.Count < 10 ||
+            code[0].OpCode != OpCodes.Ldarg_0 || !Calls(code[1], Planner, "IsDestObjectInvalid") ||
+            code[2].OpCode.Code is not (Code.Brfalse or Code.Brfalse_S) || code[2].Operand != code[6] ||
+            code[3].OpCode != OpCodes.Ldarg_0 || code[4].OpCode != OpCodes.Ldfld || code[4].Operand != result ||
+            code[5].OpCode != OpCodes.Ret || code.Count(i => i.OpCode == OpCodes.Ret) != 2 ||
+            code[6].OpCode != OpCodes.Ldsfld || code[6].Operand is not FieldReference { Name: "AboutToPlanCallback" } ||
+            code[7].OpCode.Code is not (Code.Brfalse or Code.Brfalse_S) || code[7].Operand != before.Next ||
+            before.Offset >= call.Offset || call.Offset >= post.Offset || post.Offset >= after.Offset ||
+            post.Next.OpCode.Code is not (Code.Brfalse or Code.Brfalse_S) || post.Next.Operand != code[^3] ||
+            call.Operand is not MethodDefinition { IsStatic: true, IsPInvokeImpl: true } binding ||
+            binding.PInvokeInfo?.EntryPoint != native || binding.PInvokeInfo.Module.Name != "Sims3Common.dll" ||
+            binding.ReturnType.FullName != Result || call.Next?.OpCode != OpCodes.Stfld ||
+            call.Next.Operand != result || after.Next != code[^3] ||
+            code[^3].OpCode != OpCodes.Ldarg_0 || code[^2].OpCode != OpCodes.Ldfld ||
+            code[^2].Operand != result || code[^1].OpCode != OpCodes.Ret)
+            throw new InvalidDataException($"Unexpected route flow in {method.Name}.");
     }
 
     private static MethodDefinition EmitLookup(TypeDefinition type, ArrayType callbacks)

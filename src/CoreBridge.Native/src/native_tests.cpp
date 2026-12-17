@@ -5,6 +5,7 @@
 #include "corebridge/pe_metadata.hpp"
 #include "corebridge/profile_isolation.hpp"
 #include "corebridge/telemetry.hpp"
+#include "game_host.hpp"
 
 #include <Windows.h>
 #include <ShlObj.h>
@@ -231,25 +232,19 @@ void TestTelemetryFraming() {
         "MeasureProcessMemoryStats32 VirtualQuery walk returns valid 32-bit VA stats");
 }
 
-void OptionalRealAssetChecks(int argc, char** argv) {
+void OptionalRealAssetChecks(int argc, wchar_t** argv) {
     for (int i = 1; i + 1 < argc; ++i) {
-        if (std::strcmp(argv[i], "--ts3w") == 0) {
-            int wlen = MultiByteToWideChar(CP_UTF8, 0, argv[i + 1], -1, nullptr, 0);
-            std::wstring wpath(static_cast<size_t>(wlen - 1), L'\0');
-            MultiByteToWideChar(CP_UTF8, 0, argv[i + 1], -1, wpath.data(), wlen);
-
+        const std::wstring wpath = argv[i + 1];
+        if (std::wcscmp(argv[i], L"--game") == 0 || std::wcscmp(argv[i], L"--ts3w") == 0) {
             std::vector<uint8_t> pe;
-            Check(ReadWholeFileW(wpath, pe), "Read TS3W.exe for offline AOB scan");
+            Check(ReadWholeFileW(wpath, pe), "Read game executable for offline AOB scan");
             corebridge::SectionRange text{};
-            Check(corebridge::GetPeFileSection(pe.data(), pe.size(), ".text", text), "Locate .text section in TS3W.exe");
+            Check(corebridge::GetPeFileSection(pe.data(), pe.size(), ".text", text), "Locate game .text section");
             corebridge::MonoTargets targets{};
             std::string diag;
-            Check(corebridge::ResolveMonoTargetsInSection(text.base, text.size, targets, &diag), "Resolve all 3 Mono AOBs in TS3W.exe");
-        } else if (std::strcmp(argv[i], "--dll") == 0) {
-            int wlen = MultiByteToWideChar(CP_UTF8, 0, argv[i + 1], -1, nullptr, 0);
-            std::wstring wpath(static_cast<size_t>(wlen - 1), L'\0');
-            MultiByteToWideChar(CP_UTF8, 0, argv[i + 1], -1, wpath.data(), wlen);
-
+            Check(corebridge::ResolveMonoTargetsInSection(text.base, text.size, targets, &diag), "Resolve all 3 Mono AOBs in game executable");
+            std::cout << diag << "\n";
+        } else if (std::wcscmp(argv[i], L"--dll") == 0) {
             std::vector<uint8_t> dll;
             Check(ReadWholeFileW(wpath, dll), "Read CLR DLL for metadata inspection");
             std::string asmName;
@@ -261,7 +256,10 @@ void OptionalRealAssetChecks(int argc, char** argv) {
 
 } // namespace
 
-int main(int argc, char** argv) {
+int wmain(int argc, wchar_t** argv) {
+    Check(corebridge::GameHostName(L"C:\\Game\\Bin\\TS3W.exe") != nullptr, "Recognize TS3W.exe");
+    Check(corebridge::GameHostName(L"C:\\Game\\Bin\\ts3.EXE") != nullptr, "Recognize TS3.exe");
+    Check(!corebridge::GameHostName(L"Sims3LauncherW.exe"), "Ignore launcher");
     TestAobScannerSynthetic();
     TestSha256AndManifest();
     TestMinHookCompat();

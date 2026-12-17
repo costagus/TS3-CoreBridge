@@ -4,6 +4,7 @@
 #include "corebridge/pe_metadata.hpp"
 #include "corebridge/profile_isolation.hpp"
 #include "corebridge/telemetry.hpp"
+#include "game_host.hpp"
 
 #include <Windows.h>
 #include <atomic>
@@ -58,6 +59,8 @@ uint32_t DetectCoexistenceFlags() {
 }
 
 DWORD WINAPI CoreBridgeInitWorker(LPVOID param) {
+    const char* host = corebridge::CurrentGameHost();
+    if (!host) return 0;
     HMODULE selfMod = static_cast<HMODULE>(param);
 
     MH_Initialize();
@@ -86,6 +89,7 @@ DWORD WINAPI CoreBridgeInitWorker(LPVOID param) {
 
     std::ostringstream oss;
     oss << "CoreBridge.Native initialized: pid=" << meta.pid
+        << " host=" << host
         << " flags=0x" << std::hex << meta.flags << std::dec
         << " iatIso=" << (isoStatus.iatHookInstalled ? "1" : "0")
         << " inlineIso=" << (isoStatus.inlineHookInstalled ? "1" : (isoStatus.inlineHookSkipped ? "skipped" : "0"))

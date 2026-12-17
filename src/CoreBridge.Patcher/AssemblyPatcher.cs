@@ -8,6 +8,7 @@ public sealed class PatchResult
     public int MatchedProbes { get; init; }
     public int PatchedProbes { get; init; }
     public int SkippedProbes { get; init; }
+    public bool RevertedOptimizations { get; internal set; }
     public List<string> AppliedOptimizations { get; } = new();
     public List<string> Warnings { get; } = new();
     public required byte[] OutputBytes { get; init; }
@@ -33,6 +34,7 @@ public static class AssemblyPatcher
         {
             // Discard the entire modified module, including any partially emitted probes.
             var fallback = PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, false);
+            fallback.RevertedOptimizations = true;
             fallback.Warnings.Add($"[SimFluidity] Reverted to profiler only: {ex.Message}");
             return fallback;
         }
@@ -61,6 +63,9 @@ public static class AssemblyPatcher
 
         var warnings = new List<string>();
 
+        if (!PatchManifest.AssemblyNameMatches(module.Assembly.Name.Name, effectiveAssemblyName))
+            throw new InvalidDataException($"Expected {effectiveAssemblyName}, found {module.Assembly.Name.Name}.");
+
         if (!manifest.Enabled || module.GetType(NativeStubEmitter.StubFullName) is not null)
         {
             var unchanged = new PatchResult { OutputBytes = inputBytes };
@@ -75,7 +80,7 @@ public static class AssemblyPatcher
 
         // Match the original IL before MethodInstrumenter rewrites Sleep and wraps returns.
         List<string> optimizations = optimize
-            ? SimFluidityPatches.Apply(module, effectiveAssemblyName, inputBytes, manifest, warnings, resolver)
+            ? SimFluidityPatches.Apply(module, manifest, resolver)
             : new();
 
         if (targetProbes.Count == 0 && optimizations.Count == 0)

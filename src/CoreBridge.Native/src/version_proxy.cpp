@@ -1,4 +1,4 @@
-#include <Windows.h>
+#include "game_host.hpp"
 #include <atomic>
 #include <string>
 
@@ -67,7 +67,8 @@ BOOL CALLBACK InitRealVersionCallback(PINIT_ONCE, PVOID, PVOID*) {
 DWORD WINAPI LoadCoreBridgeAsiWorker(LPVOID param) {
     EnsureRealVersionLoaded();
 
-    if (g_asiLoaded.exchange(true, std::memory_order_acq_rel)) {
+    // Launchers in Game\Bin also import version.dll.
+    if (!corebridge::CurrentGameHost() || g_asiLoaded.exchange(true, std::memory_order_acq_rel)) {
         return 0;
     }
 
