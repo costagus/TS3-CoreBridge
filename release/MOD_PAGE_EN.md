@@ -38,16 +38,24 @@ In our three-minute Isla Paradiso comparison, the average interval fell from **5
 
 ¹ The routing label follows the benchmark report. Timing includes callbacks, waits and nested plans, so it cannot isolate native CPU time. Only the routing total in this table is normalized per 10,000 simulation ticks. Hardware, world, weather, population and other mods can all affect your results.
 
+## SimFluidity v1.1 with NRaas
+
+We ran the same Isla Paradiso save for three minutes at Speed 3 on patch 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135. Average frame time was **50.36 ms** (16.0% below Vanilla). ErrorTrap logged no script exceptions, and the save reloaded successfully.
+
+![Vanilla, v1.0 standalone and v1.1 with three NRaas mods](branding/benchmark_v1_1_nraas.svg)
+
+In v1.1 the patcher groups related IL changes into modules and checks method layouts. Offline tests covered `TS3.exe` detection in a simulated 1.69 installation and all 24 probes with ErrorTrap P169’s `ScriptCore.dll`. We haven’t run the game on 1.69 yet.
+
 ## Requirements and compatibility
 
 Use a **64-bit Windows PC** running the 32-bit Windows edition of The Sims 3. Install the [.NET 8 Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0) for the patcher and the [Microsoft Visual C++ v14 Redistributable for x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) for the native plug-in. The dashboard and .NET SDK are optional.
 
-The installer can locate Steam, EA App, Origin and retail folders. The optimizations recognize specific game assembly hashes from **1.67.2.024037**. Other builds, including 1.69, are unverified. An installer finding your folder does not confirm runtime support. There is no native Mac build in this release.
+The installer can locate Steam, EA App, Origin and retail folders. The original v1.0 release checks assembly hashes from **1.67.2.024037**. The v1.1 compatibility results above apply to the development build. There is no native Mac build.
 
 | Existing setup | What to do |
 |---|---|
 | NRaas Overwatch | Keep your package. Overwatch can still perform scheduled cleanup. Check its timing and logs on a copy of your save. |
-| NRaas ErrorTrap or another core mod | Keep the version matching your game. If a mod replaces a targeted assembly, SimFluidity skips optimizations for an unrecognized image. Some features need both original images. |
+| NRaas ErrorTrap or another core mod | Match the mod to your game patch. The original v1.0 release skips optimizations for unrecognized assemblies. Some features need both assemblies. |
 | Smooth Patch / TS3Patch.asi | Keep the existing loader. Confirm that it loads additional ASI files from the base game's Bin folder. |
 | Apex Radiance | Keep its files. Setup treats ApexRadiance.asi as an existing loader marker and skips the optional proxy. |
 | DXVK or ReShade | Keep your graphics files. SimFluidity ships no d3d9.dll and does not replace the graphics wrapper. |

@@ -26,11 +26,18 @@ Tested on the exact same frozen heavy Isla Paradiso save (lower is better):
 [*][b]CheckAndUpdateForHouseboats Average:[/b] 38.3 ms -> [b]7.94 ms (-79.3%)[/b]
 [/list]
 
+[b][u]SimFluidity v1.1 with NRaas[/u][/b]
+On patch 1.67 we ran Isla Paradiso for three minutes at Speed 3 with ErrorTrap v100, Overwatch v123 and MasterController v135. Average frame time was [b]50.36 ms[/b] (16.0% below Vanilla). ErrorTrap logged no script exceptions. Saving and reloading worked.
+
+The v1.1 patcher groups related IL changes into modules and checks method layouts. Offline tests covered [i]TS3.exe[/i] detection in a simulated 1.69 install and all 24 probes with ErrorTrap P169’s [i]ScriptCore.dll[/i]. A live 1.69 test is pending.
+
+[url=https://github.com/costagus/TS3-CoreBridge/blob/main/release/branding/benchmark_v1_1_nraas.svg]Compare Vanilla, v1.0 standalone and v1.1 with NRaas[/url] (gallery image 5)
+
 [b][u]Requirements & Compatibility[/u][/b]
 [list]
 [*][b]OS:[/b] 64-bit Windows running The Sims 3 (Windows 32-bit).
 [*][b]Required Runtimes:[/b] [url=https://dotnet.microsoft.com/download/dotnet/8.0].NET 8 Runtime (Windows x64)[/url] and [url=https://aka.ms/vs/17/release/vc_redist.x86.exe]Visual C++ Redistributable (x86)[/url].
-[*][b]Audited Build:[/b] 1.67.2.024037 (Steam/Retail). Build 1.69 is currently unverified. Base Game compatible (houseboat/boat fixes activate when Island Paradise is present).
+[*][b]Audited Build:[/b] 1.67.2.024037 (Steam/Retail). The v1.1 checks for 1.69 are offline only. Base Game compatible (houseboat/boat fixes activate when Island Paradise is present).
 [*][b]Coexistence:[/b] Designed to coexist with [b]NRaas Overwatch[/b], [b]NRaas ErrorTrap[/b], [b]Smooth Patch (TS3Patch.asi)[/b], [b]Apex Radiance[/b], [b]DXVK[/b], and [b]ReShade[/b]. Does not ship [i]d3d9.dll[/i] and never overwrites an existing [i]version.dll[/i].
 [/list]
 

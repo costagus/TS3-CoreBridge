@@ -42,18 +42,26 @@ In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy sav
 
 ---
 
+## SimFluidity v1.1 and NRaas
+
+In a three-minute run on patch 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135, average frame time was **50.36 ms**, down 16.0% from Vanilla. ErrorTrap logged no script exceptions. We saved and reloaded successfully.
+
+![Isla Paradiso at Speed 3 with Vanilla, v1.0 standalone and v1.1 with three NRaas mods](release/branding/benchmark_v1_1_nraas.svg)
+
+The [v1.1 patcher](docs/09_V1_1_MODULARIZATION_AND_169_NRAAS.md) splits the IL patches into modules and checks method layouts. We tested `TS3.exe` detection in a simulated 1.69 install and verified all 24 probes offline with ErrorTrap P169’s `ScriptCore.dll`. A live 1.69 test is still pending.
+
 ## Requirements & Compatibility
 
 - **OS:** 64-bit Windows running the 32-bit Windows edition of The Sims 3.
 - **Runtimes:**
   - [.NET 8 Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0) (for `CoreBridge.Patcher`)
   - [Microsoft Visual C++ Redistributable (x86)](https://aka.ms/vs/17/release/vc_redist.x86.exe) (for `CoreBridge.Native.asi`)
-- **Audited Game Build:** `1.67.2.024037` (Steam/Retail). Build `1.69` is currently unverified.
+- **Audited Game Build:** `1.67.2.024037` (Steam/Retail). The v1.1 checks for 1.69 are offline only.
 
 | Existing Setup | Coexistence Notes |
 |---|---|
 | **NRaas Overwatch** | Compatible. Keep your package as-is. |
-| **NRaas ErrorTrap** | Compatible. CoreBridge patches defensively and skips unrecognized modified images. |
+| **NRaas ErrorTrap** | Match ErrorTrap to your game patch. The v1.1 run on 1.67 used v100. |
 | **Smooth Patch / `TS3Patch.asi`** | Compatible. Installer detects existing ASI loaders and will **never** overwrite your `version.dll`. |
 | **Apex Radiance** | Compatible. CoreBridge does not hook D3D9 or overwrite Apex Radiance's engine patches. |
 | **DXVK / ReShade** | Compatible. Ships no `d3d9.dll`. |
