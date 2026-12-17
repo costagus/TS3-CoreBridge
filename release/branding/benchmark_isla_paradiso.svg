@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1110" viewBox="0 0 1600 1110" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Isla Paradiso performance comparison — SimFluidity v1.0</title>
+  <desc id="chart-desc">Test G, Speed 3, three minutes. Six pairs of horizontal bars. Shorter times are better. Average frame time fell from 59.95 to 47.10 milliseconds.</desc>
+  <defs>
+    <filter id="chart-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <filter id="chart-facet" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#03442F" flood-opacity="0.46"/>
+    </filter>
+    <linearGradient id="chart-specular" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".12" stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="chart-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <linearGradient id="chart-g1" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFFB2"/>
+      <stop offset="0.5" stop-color="#B7F443"/>
+      <stop offset="1" stop-color="#83DC17"/>
+    </linearGradient>
+    <linearGradient id="chart-g2" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0FF87"/>
+      <stop offset="0.5" stop-color="#71DC2F"/>
+      <stop offset="1" stop-color="#209C28"/>
+    </linearGradient>
+    <linearGradient id="chart-g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#CEFF63"/>
+      <stop offset="0.5" stop-color="#5ADB23"/>
+      <stop offset="1" stop-color="#0A9935"/>
+    </linearGradient>
+    <linearGradient id="chart-g4" x2="0" y2="1">
+      <stop offset="0" stop-color="#67D926"/>
+      <stop offset="0.5" stop-color="#167734"/>
+      <stop offset="1" stop-color="#004D34"/>
+    </linearGradient>
+    <linearGradient id="chart-g5" x2="1" y2="1">
+      <stop offset="0" stop-color="#42BA19"/>
+      <stop offset="1" stop-color="#015529"/>
+    </linearGradient>
+    <linearGradient id="chart-g6" x2="0" y2="1">
+      <stop offset="0" stop-color="#99E532"/>
+      <stop offset="0.5" stop-color="#2B9F15"/>
+      <stop offset="1" stop-color="#056633"/>
+    </linearGradient>
+    <g id="chart-gem">
+      <path d="M0-66 34 0 0 66-34 0Z" fill="#279A24" stroke="#176A34" stroke-opacity=".56" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-66-34 0H-16Z" fill="url(#chart-g2)"/>
+      <path d="M0-66 16 0H34Z" fill="url(#chart-g3)"/>
+      <path d="M0-66-17 0H17Z" fill="url(#chart-g1)"/>
+      <path d="M-34 0H-16L0 66Z" fill="url(#chart-g4)"/>
+      <path d="M34 0H16L0 66Z" fill="url(#chart-g5)"/>
+      <path d="M-17 0H17L0 66Z" fill="url(#chart-g6)"/>
+      <path d="M0-66-15 0-5 0 11-22Z" fill="white" opacity=".32"/>
+      <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+    </g>
+    <radialGradient id="chart-inside" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".915" stop-color="#93E6FF" stop-opacity=".32"/>
+      <stop offset=".99" stop-color="#003675" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#032657" stop-opacity=".65"/>
+    </radialGradient>
+    <linearGradient id="chart-ocean" x2="0" y2="1">
+      <stop offset="0" stop-color="#498BD2"/>
+      <stop offset="0.333" stop-color="#2775BE"/>
+      <stop offset=".78" stop-color="#286EC1"/>
+      <stop offset="1" stop-color="#113A82"/>
+    </linearGradient>
+    <radialGradient id="chart-sphere" cy=".43">
+      <stop offset="0" stop-color="#80F4FF" stop-opacity=".99"/>
+      <stop offset=".46" stop-color="#2ED8FC" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#2F9BEE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chart-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F3FFFF"/>
+      <stop offset=".91" stop-color="#BEE7F4"/>
+      <stop offset="1" stop-color="#F9FFFF"/>
+    </linearGradient>
+    <g id="chart-lens">
+      <circle r="90" fill="url(#chart-edge)" stroke="#95B5CE" stroke-width="1"/>
+      <circle r="84" fill="url(#chart-ocean)" stroke="#13497C" stroke-width="1.8"/>
+      <circle r="82" fill="url(#chart-sphere)"/>
+      <circle r="81" fill="url(#chart-inside)" opacity=".76"/>
+      <path d="M-73-12C-72-55-36-80 0-80 36-80 63-57 62-36 60-5 22-1-2-2S-73 8-73-12" fill="url(#chart-specular)" opacity=".92"/>
+      <path d="M-76-26C-59-78-13-83 12-78-41-79-55-52-76-26" fill="white" opacity=".55"/>
+      <path d="M-60 52Q0 107 62 49C32 88-28 93-60 52" fill="#B4F1FF" opacity=".48"/>
+    </g>
+    <g id="chart-arch">
+      <path d="M-68 32Q0-1 68 32L65 39 50 33V54H40C35 36 18 24 0 24S-35 36-40 54H-50V33L-65 39Z" fill="url(#chart-milk)" stroke="#F4FCFF" stroke-linejoin="round" stroke-width="1.3"/>
+      <path d="M-66 32Q0 1 66 32Q0 6-66 32Z" fill="white"/>
+    </g>
+    <linearGradient id="chart-sky" x2="1" y2="1">
+      <stop offset="0" stop-color="#19498C"/>
+      <stop offset=".5" stop-color="#1B5EBF"/>
+      <stop offset="1" stop-color="#2578C9"/>
+    </linearGradient>
+    <linearGradient id="chart-green" x2="1" y2="0">
+      <stop offset="0" stop-color="#17A2B8"/>
+      <stop offset="0.5" stop-color="#1EBB95"/>
+      <stop offset="1" stop-color="#39C939"/>
+    </linearGradient>
+    <linearGradient id="chart-blueBar" x2="1" y2="0">
+      <stop offset="0" stop-color="#1B5EBF"/>
+      <stop offset="1" stop-color="#2B7DE9"/>
+    </linearGradient>
+    <style>
+      text {font-family:'Trebuchet MS',Arial,sans-serif;fill:#113869}
+      .label {font-weight:bold;font-size:26px}
+      .small {font-size:21px;fill:#476589}
+      .value {font-size:25px;font-weight:bold;text-anchor:end}
+      .gain {font-size:31px;fill:#116835;font-weight:bold;text-anchor:middle}
+      .white {fill:#fff}
+    </style>
+  </defs>
+  <rect width="1600" height="1110" fill="white"/>
+  <path d="M0 0H1600V155H0Z" fill="url(#chart-sky)"/>
+  <path d="M0 0H1600V40C1105 5 381 38 0 133Z" fill="url(#chart-specular)" opacity=".57"/>
+  <path d="M0 4H1600M0 150H1600" stroke="#D1F6FF" stroke-opacity=".44" stroke-width="3"/>
+  <g transform="translate(84 77) scale(.665)" filter="url(#chart-depth)">
+    <use xlink:href="#chart-lens"/>
+    <use xlink:href="#chart-gem" transform="translate(0 -2)" filter="url(#chart-facet)"/>
+    <use xlink:href="#chart-arch" filter="url(#chart-depth)"/>
+  </g>
+  <text x="153" y="69" class="white" font-size="48" font-weight="bold">Isla Paradiso at Speed 3</text>
+  <text x="155" y="113" class="white" font-size="24">Heavy save   /   3 minutes   /   Test G</text>
+  <text x="1535" y="69" text-anchor="end" class="white" font-weight="bold" font-size="29">TS3 CoreBridge</text>
+  <text x="1535" y="111" text-anchor="end" class="white" font-size="25">SimFluidity v1.0</text>
+  <g font-size="23" font-weight="bold">
+    <text x="62" y="212">Lower times are better</text>
+    <rect x="505" y="193" width="42" height="19" rx="9" fill="url(#chart-blueBar)"/><text x="560" y="211">Vanilla</text>
+    <rect x="723" y="193" width="42" height="19" rx="9" fill="url(#chart-green)"/><text x="779" y="211">SimFluidity v1.0</text>
+    <text x="1280" y="211" text-anchor="end">Time</text><text x="1438" y="211" text-anchor="middle">Change</text>
+  </g>
+  <g transform="translate(0 241)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#f0f7ff"/>
+    <text x="62" y="51" class="label">Avg Frame-Time</text>
+    <text x="62" y="82" class="small">Mean interval</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="459.61" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">59.95 ms</text><text class="value" x="1280" y="84" style="fill:#117235">47.10 ms</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="53" class="gain">−21.4%</text><text x="1438" y="81" font-size="21" font-weight="bold" text-anchor="middle" style="fill:#116835">+27% FPS*</text>
+  </g>
+  <g transform="translate(0 355)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#fff"/>
+    <text x="62" y="51" class="label">1% Low (Global)</text>
+    <text x="62" y="82" class="small">Mean of the slowest 1%</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="211.48" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">1,689.3 ms</text><text class="value" x="1280" y="84" style="fill:#117235">610.7 ms</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="68" class="gain">−63.8%</text>
+  </g>
+  <g transform="translate(0 469)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#f0f7ff"/>
+    <text x="62" y="51" class="label">Worst Freeze Spike</text>
+    <text x="62" y="82" class="small">Longest recorded pause</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="214.25" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">&gt;5,663 ms</text><text class="value" x="1280" y="84" style="fill:#117235">2,074 ms</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="53" class="gain">&gt;3.58 s</text><text x="1438" y="81" font-size="21" font-weight="bold" text-anchor="middle" style="fill:#116835">shorter</text>
+  </g>
+  <g transform="translate(0 583)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#fff"/>
+    <text x="62" y="51" class="label">Total Routing C++ CPU</text>
+    <text x="62" y="82" class="small">Per 10,000 simulation ticks †</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="206.75" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">44.31 s</text><text class="value" x="1280" y="84" style="fill:#117235">15.66 s</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="68" class="gain">−64.7%</text>
+  </g>
+  <g transform="translate(0 697)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#f0f7ff"/>
+    <text x="62" y="51" class="label">Route.PlanFromPoint</text>
+    <text x="62" y="82" class="small">Average per call</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="46.12" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">361.5 ms</text><text class="value" x="1280" y="84" style="fill:#117235">28.5 ms</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="68" class="gain">−92.1%</text>
+  </g>
+  <g transform="translate(0 811)">
+    <rect x="35" width="1530" height="114" rx="16" fill="#fff"/>
+    <text x="62" y="51" class="label" style="font-size:24px">CheckAndUpdateForHouseboats</text>
+    <text x="62" y="82" class="small">Average per call</text>
+    <rect x="505" y="27" width="585" height="24" rx="12" fill="url(#chart-blueBar)"/>
+    <rect x="505" y="63" width="121.28" height="24" rx="12" fill="url(#chart-green)"/>
+    <text class="value" x="1280" y="48">38.3 ms</text><text class="value" x="1280" y="84" style="fill:#117235">7.94 ms</text>
+    <rect x="1342" y="18" width="192" height="78" rx="18" fill="#def7e6"/>
+    <text x="1438" y="68" class="gain">−79.3%</text>
+  </g>
+  <path d="M62 940H1538" stroke="#cfdef0" stroke-width="2"/>
+  <g class="small">
+    <text x="62" y="976" class="small">Each row uses its own Vanilla baseline. For the freeze spike, the Vanilla bar shows the reported lower bound.</text>
+    <text x="62" y="1013" class="small">* FPS is an estimate from inverse mean frame time. CoreBridge samples simulation timing, not displayed frames.</text>
+    <text x="62" y="1050" class="small">† The routing counter includes callbacks and nested work. It does not isolate native CPU time. Results vary by save and PC.</text>
+  </g>
+  <path d="M0 1105H1600" stroke="#1B5EBF" stroke-width="10"/>
+</svg>

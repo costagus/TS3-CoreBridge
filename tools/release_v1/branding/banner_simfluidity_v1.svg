@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+  <title id="title">TS3 CoreBridge — SimFluidity v1.0</title>
+  <desc id="desc">Zero-Placebo Simulation &amp; Routing Engine Optimizer for The Sims 3. A faceted green plumbob floats above a sunlit blue bay.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1=".35" x2="1" y2=".65"><stop stop-color="#1B5EBF"/><stop offset="1" stop-color="#2B7DE9"/></linearGradient>
+    <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#033c99" stop-opacity=".24"/><stop offset=".58" stop-color="#0854ad" stop-opacity="0"/><stop offset="1" stop-color="#82e9ff" stop-opacity=".69"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#dcffff" stop-opacity=".92"/><stop offset=".5" stop-color="#86f6ff" stop-opacity=".45"/><stop offset="1" stop-color="#83dfff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lime" x2=".4" y2="1"><stop stop-color="#f6ffad"/><stop offset=".68" stop-color="#99f841"/><stop offset="1" stop-color="#39C939"/></linearGradient>
+    <linearGradient id="emerald" x2=".8" y2="1"><stop stop-color="#60f345"/><stop offset="1" stop-color="#008848"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#46bfdc"/><stop offset="1" stop-color="#1877bf"/></linearGradient>
+    <path id="spark" d="M0-23 Q2-3 17 0 Q2 2 0 23 Q-2 3-17 0 Q-2-3 0-23Z" fill="white"/>
+    <path id="cloud" d="M0 0q8-17 40-14q17-44 71-23q30-9 47 12q50-1 64 25Z" fill="white"/>
+    <g id="palm" fill="#1267aa">
+      <path d="M0 0q6-54-19-91Q1-65 9 0Z"/>
+      <path d="M-18-87q-39-23-53 9q24-11 53-9q-31-2-30 31q9-19 30-31q-32-31-43-17q19-8 43 17q-10-32 20-37q-18 10-20 37q27-38 56-12q-26-9-56 12q48-8 48 28q-16-24-48-28q27 15 18 37q0-17-18-37"/>
+    </g>
+  </defs>
+  <rect width="1600" height="420" fill="url(#blue)"/>
+  <rect width="1600" height="420" fill="url(#haze)"/>
+  <path d="M0 0H1600V24Q945 105 0 39Z" fill="white" opacity=".06"/>
+  <circle cx="202" cy="189" r="248" fill="url(#glow)"/>
+  <g opacity=".19"><use xlink:href="#cloud" transform="translate(1215 98) scale(.9)"/><use xlink:href="#cloud" transform="translate(1392 118) scale(1.2)"/><use xlink:href="#cloud" transform="translate(566 330) scale(.62)"/><use xlink:href="#cloud" transform="translate(-40 261) scale(.65)"/></g>
+  <path fill="#74cfeb" opacity=".67" d="M0 334q133-34 294 1t299 3t350 12q141-48 273-14t384-17v96H0Z"/>
+  <path fill="#398fd0" d="M0 319q101-12 214 29q94-39 202-16t227 24q85-20 197 3l230 21H0ZM990 368q117-42 209-24q60-9 109-6q113-52 292-29v78Z"/>
+  <path fill="url(#sea)" d="M0 360H1600V420H0Z"/>
+  <g stroke="#b5faff" stroke-linecap="round" opacity=".46" stroke-width="3"><path d="M10 370h142m23 0h108m28 0h60m255 16h290m28 0h95m-421-18h51m80 0h235m292 10h90m-238 18h176m-121-28h106"/><path d="M417 402h81m20 0h87m703-2h197"/></g>
+  <g fill="white" opacity=".86"><path d="M1087 359h63l-12 8h-44Zm29-48v43h-25Zm5 12 22 31h-22Z"/><path d="M883 327v22h-15Zm3 7 11 15h-11Zm-23 18h38l-8 4h-24Z"/></g>
+  <path d="M1227 420q46-37 165-45q120-5 208-48v93Z" fill="#1267aa"/>
+  <use xlink:href="#palm" transform="translate(1501 375) scale(1.12)"/>
+  <use xlink:href="#palm" transform="translate(1545 366) scale(-.8 .8)"/>
+  <use xlink:href="#palm" transform="translate(1443 379) scale(.58)"/>
+  <ellipse cx="201" cy="366" rx="92" ry="9" fill="#0d5fb1" opacity=".46"/>
+  <ellipse cx="201" cy="366" rx="59" ry="4" fill="#b3feff" opacity=".59"/>
+  <g transform="translate(201 188)">
+    <circle r="133" fill="none" stroke="#d7faff" stroke-width="2" opacity=".42"/>
+    <circle r="121" fill="#ccfeff" opacity=".10"/>
+    <path d="M0-150 87-6 0 147-87-6Z" fill="#39C939" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M0-150-87-6-39 7Z" fill="#65e648"/>
+    <path d="M0-150-39 7 7 17Z" fill="url(#lime)"/>
+    <path d="M0-150 7 17 49 5Z" fill="#39C939"/>
+    <path d="M0-150 49 5 87-6Z" fill="#14943b"/>
+    <path d="M-87-6 0 147-39 7Z" fill="#0aa04b"/>
+    <path d="M-39 7 0 147 7 17Z" fill="url(#emerald)"/>
+    <path d="M7 17 0 147 49 5Z" fill="#0b993a"/>
+    <path d="M49 5 0 147 87-6Z" fill="#02663e"/>
+    <path d="M-87-6 7 17 87-6M-39 7 0-150 49 5" stroke="#efffa7" stroke-width="2" fill="none" opacity=".68"/>
+    <use xlink:href="#spark" x="-34" y="-57"/><use xlink:href="#spark" x="108" y="-84"/>
+    <use xlink:href="#spark" transform="translate(-121 64) scale(.67)"/>
+    <use xlink:href="#spark" transform="translate(132 -105) scale(.5)"/>
+  </g>
+  <g font-family="Trebuchet MS, Arial, sans-serif" fill="#fff">
+    <g transform="translate(392 114)" font-size="17" font-weight="bold" letter-spacing="3">
+      <path d="M0-6 6-16 12-6 6 4Z" fill="#a8fb63"/><text x="25">THE SIMS 3  /  COMMUNITY MOD</text>
+    </g>
+    <text x="386" y="200" font-weight="bold" font-size="71" letter-spacing="-2" fill="#0c499c" opacity=".73">TS3 CoreBridge — SimFluidity v1.0</text>
+    <text x="386" y="196" font-weight="bold" font-size="71" letter-spacing="-2">TS3 CoreBridge — SimFluidity v1.0</text>
+    <text x="391" y="252" font-size="30">Zero-Placebo Simulation &amp; Routing Engine Optimizer for The Sims 3</text>
+    <path d="M393 282h130" stroke="#aaf75d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

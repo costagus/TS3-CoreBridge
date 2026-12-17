@@ -1,0 +1,131 @@
+![TS3 CoreBridge + SimFluidity v1.0 — Simulation & Routing Optimizer for The Sims 3](branding/banner_corebridge_simfluidity_v1.svg)
+
+# TS3 CoreBridge — SimFluidity v1.0
+
+**Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3**
+
+If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, SimFluidity targets some of the work behind those pauses. It spaces out idle NPC updates, gives Sims a break from repeatedly planning failed routes and fixes a houseboat problem that can leave a boat linked to the wrong port.
+
+In our three-minute Isla Paradiso comparison, the average interval fell from **59.95 to 47.10 ms**. The slowest 1% averaged **610.7 ms**, down from **1,689.3 ms**. The longest pause still lasted just over two seconds.
+
+**Download** `TS3_CoreBridge_SimFluidity_v1.0.zip` · **Platform** Windows x64 · **Audited game build** 1.67.2.024037 · **Preset** 14 optimizations enabled
+
+## Features
+
+- **Fewer idle wake-ups.** Eligible off-screen NPCs with low simulation detail wait 15–25 ticks between idle updates. Staggered wake-ups spread the work across ticks.
+- **Fewer repeated route failures.** The mod limits rapid retries toward the same area and reduces extra failure animations out of view. A newly opened path may take a little longer to retry.
+- **Houseboats and ports.** If a docked houseboat fails to leave port, the interaction stops before assigning a new gangway. Eligible NPCs sitting in boats also skip a land-based turning check.
+- **Less temporary work.** SimFluidity avoids unnecessary lists for empty buff and opportunity queues, simplifies motive display updates and skips selected weather-scoring allocations. Route callbacks reuse a follower lookup between adjacent checks.
+- **Alarm scheduling.** Busy lots share a soft dispatch budget of about 15.6 ms per simulation tick. A single long callback can still exceed that budget. Some alarms may run later.
+- **Independent controls.** Each feature has a specific code path and an off switch. The release keeps the game's autonomy clock and the full event dispatch system.
+
+## Real benchmarks
+
+**Test G** compared the same heavy Isla Paradiso save at Speed 3 for three minutes per configuration. Lower times are better. The changes below describe the complete preset, so they cannot establish how much any one toggle contributed.
+
+![Vanilla and SimFluidity benchmark on Isla Paradiso](branding/benchmark_isla_paradiso.svg)
+
+| Measurement | Vanilla | SimFluidity v1.0 | Change |
+|---|---:|---:|---:|
+| Average frame-time interval | 59.95 ms | 47.10 ms | −21.4% |
+| 1% Low, global | 1,689.3 ms | 610.7 ms | −63.8% |
+| Worst freeze spike | >5,663 ms | 2,074 ms | >3.58 s shorter |
+| Total Routing C++ CPU / 10k ticks¹ | 44.31 s | 15.66 s | −64.7% |
+| Route.PlanFromPoint average | 361.5 ms | 28.5 ms | −92.1% |
+| CheckAndUpdateForHouseboats average | 38.3 ms | 7.94 ms | −79.3% |
+
+**How to read the results.** CoreBridge samples simulation timing. Taking the inverse of the mean interval gives about 16.7 versus 21.2 intervals per second, equivalent to **about +27% FPS** by this estimate. There was no separate GPU presentation measurement. The global 1% Low here is the average duration of the slowest 1% of samples, in milliseconds.
+
+¹ The routing label follows the benchmark report. Timing includes callbacks, waits and nested plans, so it cannot isolate native CPU time. Only the routing total in this table is normalized per 10,000 simulation ticks. Hardware, world, weather, population and other mods can all affect your results.
+
+## Requirements and compatibility
+
+Use a **64-bit Windows PC** running the 32-bit Windows edition of The Sims 3. Install the [.NET 8 Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0) for the patcher and the [Microsoft Visual C++ v14 Redistributable for x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) for the native plug-in. The dashboard and .NET SDK are optional.
+
+The installer can locate Steam, EA App, Origin and retail folders. The optimizations recognize specific game assembly hashes from **1.67.2.024037**. Other builds, including 1.69, are unverified. An installer finding your folder does not confirm runtime support. There is no native Mac build in this release.
+
+| Existing setup | What to do |
+|---|---|
+| NRaas Overwatch | Keep your package. Overwatch can still perform scheduled cleanup. Check its timing and logs on a copy of your save. |
+| NRaas ErrorTrap or another core mod | Keep the version matching your game. If a mod replaces a targeted assembly, SimFluidity skips optimizations for an unrecognized image. Some features need both original images. |
+| Smooth Patch / TS3Patch.asi | Keep the existing loader. Confirm that it loads additional ASI files from the base game's Bin folder. |
+| Apex Radiance | Keep its files. Setup treats ApexRadiance.asi as an existing loader marker and skips the optional proxy. |
+| DXVK or ReShade | Keep your graphics files. SimFluidity ships no d3d9.dll and does not replace the graphics wrapper. |
+
+These are coexistence guidelines. The release has not been tested with every combination of mod versions.
+
+## Save safety
+
+CoreBridge patches game assemblies as they load and caches the generated copies. Your installed game assemblies and save files stay in place. New runtime fields use `[Persistable(false)]` so the game excludes them from serialized fields.
+
+**Back up your saves first.** The game checks the code of suspended tasks when resuming a save. Changing a patch or game version may interrupt a pending interaction. The mod can also change the timing of alarms and NPC retries during play. Try a separate **Save As** slot before continuing a long-running household. Removing the mod cannot undo gameplay already saved or repair old port links.
+
+## Easy install
+
+1. Close the game and launcher. Back up your saves, then extract the entire ZIP to its own folder outside the game. Keep this folder for removal.
+2. Run **Install_SimFluidity.bat**. Select your base game or paste its path. Confirm the player folder containing your Mods and Saves, normally `Documents\Electronic Arts\The Sims 3`. If you use OneDrive or a localized player folder, check this path carefully. Setup creates missing mod folders and a default Resource.cfg when needed.
+3. Launch the game normally. Try a copy of your save. Look in `Game\Bin\CoreBridgeCache\corebridge_native.log` for `monoHook=1`. On the first launch, look for new cache files and check for fallback warnings.
+
+Setup checks for `version.dll`, `dinput8.dll`, `TS3Patch.asi` and `ApexRadiance.asi`. If any is present, it leaves the loader alone. Otherwise it adds the included proxy and records ownership. **Never overwrite an existing version.dll.** A marker alone cannot prove that your current loader supports this plug-in.
+
+## Manual install
+
+Use this route if you manage your own files or if setup stops at a linked or cloud-managed folder. Verify the actual destinations first. Stop and review any file conflict.
+
+1. Copy the contents of `Manual_Install\Game\Bin\` into the base game's `Game\Bin\`. Keep the `CoreBridge.Patcher` folder intact. The JSON goes next to `CoreBridge.Native.asi`.
+2. Place `Manual_Install\Mods\Packages\CoreBridge.Managed.package` in the player folder's `Mods\Packages\`. If `Mods\Resource.cfg` is missing, copy `Manual_Install\Resource.cfg` there. Keep existing rules and check for `PackedFile Packages/*.package`.
+3. Only if there is no ASI loader and none of the four markers above, copy `Manual_Install\Optional_ASI_Loader\version.dll` into `Game\Bin\`. The supplied proxy loads CoreBridge only. Keep a record of every file you add.
+
+The two small files in `CoreBridge.Patcher\refs` contain only type information generated for the patcher. Keep them there. They contain no game implementation and must never replace game files.
+
+## Configuration guide
+
+Close the game, make a backup and edit **Game\Bin\corebridge_patches.json**. Save as UTF-8 without BOM. Use lowercase JSON booleans and keep `simFluidityRevision` at 5. Restart after each change. The new configuration gets its own cache key.
+
+| Setting | Default | What it controls |
+|---|---:|---|
+| `lowLodSleepTicks` | 15 | Base sleep for eligible low-detail NPCs. |
+| `lowLodSleepJitter` | true | Adds 0–10 ticks. When enabled with a base of zero, it uses 15. |
+| `motiveLerp` | true | Updates the 11 supported motive displays without copying the full list. |
+| `rainHail` | true | Skips disposable interaction creation for selected NPC weather checks. |
+| `offCameraRouteFailSkip` | true | Replaces eligible off-camera reactions with a 60-tick wait. |
+| `houseboatHelmLeavePortFix` | true | Stops port reassignment after a failed departure. |
+| `boatTurnJigSkip` | true | Skips a land turning test for eligible seated boat NPCs. |
+| `lotReactionsIdleSkip` | true | Reduces work for empty or single-entry reaction lists. |
+| `routeStormBackoff` | true | Adds a longer wait after repeated failures at the same destination. |
+| `alarmFrameBudget` | true | Shares alarm dispatch time across lots. |
+| `routePlanStormBreaker` | true | Temporarily pauses repeated failed plans to nearby destinations. |
+| `routeCallbackFollowerReuse` | true | Reuses a follower lookup within each route callback. |
+| `emptyDelayedBuffsSkip` | true | Skips copying an empty delayed-buff list. Active buffs still update. |
+| `emptyOpportunitiesSkip` | true | Skips empty queues while preserving travel callbacks and rejection expiry. |
+
+To restore the original NPC wake-up schedule, set both `lowLodSleepTicks` to `0` and `lowLodSleepJitter` to `false`. Leave the 24 probes and assembly list intact. The top-level `enabled` switch controls assembly patching. Turning it off leaves the installed plug-in and managed package on disk.
+
+## FAQ
+
+**Will this fix every freeze?**  
+No. Large callbacks, complex routes, content and unrelated mods can still cause stalls. If an NPC takes too long to retry a newly opened route, test with `routePlanStormBreaker` off first. Compare the same save and camera position.
+
+**Does it slow down my selected Sim?**  
+The NPC sleep and retry guards exclude the active Sim and selectable Sims at decision time. A sleep already in progress can finish after a selection change. Shared alarms may indirectly affect the active household.
+
+**Why is the first launch slower?**  
+The patcher creates cached copies for the game assemblies and current configuration. It may run again after edits. The game account needs write access to the cache directory.
+
+**What if there is no log?**  
+Check the two runtimes, the base game path and the loader. A loose ASI file is a plug-in, not proof of a working loader. If the log reports `monoHook=0`, check your game build. If it reports a fallback, check the patcher folder and JSON. Keep your original loader in place.
+
+**How do I uninstall?**  
+Close the game and launcher. For automatic installation, run **Uninstall_SimFluidity.bat** with the original folders. Keep `Game\Bin\CoreBridge.SimFluidity.install.json` until then. The uninstaller checks recorded hashes, preserves changed files and cleans newly generated default cache entries. It retains the mod configuration when other mods need it. Review any files it reports as modified.
+
+For manual installation, remove only what you copied. Remove the proxy only if you added it yourself. Leave other loaders, mods, shared settings and saves untouched.
+
+## Changelog v1.0
+
+- First public package with the revision 5 preset, 14 enabled options and 24 profiling points.
+- Added follower lookup reuse and fast paths for empty buff and opportunity queues.
+- Protected the Go Home timer against invalid or restored timestamps and tightened NPC eligibility checks.
+- Removed the experimental autonomy budget after it regressed performance.
+- Added loader-aware installation, file receipts, selective removal and a separate manual loader option.
+
+Independent community project. The Sims 3 belongs to its respective rights holders. This project is not affiliated with or endorsed by Electronic Arts.

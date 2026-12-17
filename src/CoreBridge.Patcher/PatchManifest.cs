@@ -1,0 +1,170 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace CoreBridge.Patcher;
+
+public enum ProbeKind
+{
+    MethodTiming,
+    LoopIteration,
+    QueryHistogram,
+    RoutePlan,
+    RouteEvent,
+    SpinWait
+}
+
+public sealed class ProbeDefinition
+{
+    [JsonPropertyName("probeId")]
+    public uint ProbeId { get; set; }
+
+    [JsonPropertyName("group")]
+    public string Group { get; set; } = string.Empty;
+
+    [JsonPropertyName("assembly")]
+    public string Assembly { get; set; } = string.Empty;
+
+    [JsonPropertyName("typeName")]
+    public string TypeName { get; set; } = string.Empty;
+
+    [JsonPropertyName("methodName")]
+    public string MethodName { get; set; } = string.Empty;
+
+    [JsonPropertyName("parameterTypes")]
+    public List<string> ParameterTypes { get; set; } = new();
+
+    [JsonPropertyName("probeKind")]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ProbeKind ProbeKind { get; set; }
+
+    [JsonPropertyName("routeEventKind")]
+    public uint RouteEventKind { get; set; }
+
+    [JsonPropertyName("enabled")]
+    public bool Enabled { get; set; } = true;
+}
+
+public sealed class PatchManifest
+{
+    // Bump in the shipped JSON when the IL transforms or audited definitions change.
+    // Both native and managed caches hash the complete manifest bytes.
+    [JsonPropertyName("simFluidityRevision")]
+    public int SimFluidityRevision { get; set; } = 5;
+
+    [JsonPropertyName("lowLodSleepTicks")]
+    public uint LowLodSleepTicks { get; set; }
+
+    [JsonPropertyName("motiveLerp")]
+    public bool MotiveLerp { get; set; }
+
+    [JsonPropertyName("rainHail")]
+    public bool RainHail { get; set; }
+
+    [JsonPropertyName("offCameraRouteFailSkip")]
+    public bool OffCameraRouteFailSkip { get; set; }
+
+    [JsonPropertyName("houseboatHelmLeavePortFix")]
+    public bool HouseboatHelmLeavePortFix { get; set; }
+
+    [JsonPropertyName("boatTurnJigSkip")]
+    public bool BoatTurnJigSkip { get; set; }
+
+    [JsonPropertyName("lotReactionsIdleSkip")]
+    public bool LotReactionsIdleSkip { get; set; }
+
+    [JsonPropertyName("routeStormBackoff")]
+    public bool RouteStormBackoff { get; set; }
+
+    [JsonPropertyName("alarmFrameBudget")]
+    public bool AlarmFrameBudget { get; set; }
+
+    [JsonPropertyName("lowLodSleepJitter")]
+    public bool LowLodSleepJitter { get; set; }
+
+    [JsonPropertyName("routePlanStormBreaker")]
+    public bool RoutePlanStormBreaker { get; set; }
+
+    [JsonPropertyName("routeCallbackFollowerReuse")]
+    public bool RouteCallbackFollowerReuse { get; set; }
+
+    [JsonPropertyName("emptyDelayedBuffsSkip")]
+    public bool EmptyDelayedBuffsSkip { get; set; }
+
+    [JsonPropertyName("emptyOpportunitiesSkip")]
+    public bool EmptyOpportunitiesSkip { get; set; }
+
+    internal bool HasWave5 => RouteCallbackFollowerReuse || EmptyDelayedBuffsSkip || EmptyOpportunitiesSkip;
+
+    internal bool HasWave4 => LowLodSleepJitter || RoutePlanStormBreaker;
+
+    internal bool HasWave3 => RouteStormBackoff || AlarmFrameBudget;
+
+    internal bool HasWave2 => OffCameraRouteFailSkip || HouseboatHelmLeavePortFix ||
+        BoatTurnJigSkip || LotReactionsIdleSkip;
+
+    [JsonPropertyName("schemaVersion")]
+    public int SchemaVersion { get; set; } = 1;
+
+    [JsonPropertyName("enabled")]
+    public bool Enabled { get; set; } = true;
+
+    [JsonPropertyName("targetAssemblies")]
+    public List<string> TargetAssemblies { get; set; } = new();
+
+    [JsonPropertyName("probes")]
+    public List<ProbeDefinition> Probes { get; set; } = new();
+
+    public static PatchManifest LoadFromBytes(byte[] jsonBytes)
+    {
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true
+        };
+
+        PatchManifest? manifest = JsonSerializer.Deserialize<PatchManifest>(jsonBytes, options);
+        if (manifest is null)
+        {
+            throw new InvalidDataException("Patch manifest deserialized to null.");
+        }
+
+        if (manifest.SchemaVersion != 1)
+        {
+            throw new InvalidDataException($"Unsupported manifest schemaVersion: {manifest.SchemaVersion}.");
+        }
+
+        // Revision 2 with offCameraRouteFailSkip could reuse the instant-return cache.
+        int minimumRevision = manifest.HasWave5 ? 5 : manifest.HasWave4 ? 4 : manifest.HasWave3 || manifest.OffCameraRouteFailSkip ? 3 :
+            manifest.HasWave2 ? 2 : 1;
+        if (manifest.SimFluidityRevision < minimumRevision || manifest.SimFluidityRevision > 5)
+        {
+            throw new InvalidDataException($"Unsupported simFluidityRevision: {manifest.SimFluidityRevision}.");
+        }
+
+        return manifest;
+    }
+
+    public static bool AssemblyNameMatches(string configuredName, string targetAssemblyName)
+    {
+        if (string.IsNullOrWhiteSpace(configuredName) || string.IsNullOrWhiteSpace(targetAssemblyName))
+        {
+            return false;
+        }
+
+        string a = NormalizeAssemblyName(configuredName);
+        string b = NormalizeAssemblyName(targetAssemblyName);
+        return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string NormalizeAssemblyName(string name)
+    {
+        string fileName = Path.GetFileName(name.Trim());
+        if (fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
+            fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+        {
+            return Path.GetFileNameWithoutExtension(fileName);
+        }
+        return fileName;
+    }
+}

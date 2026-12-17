@@ -1,0 +1,232 @@
+using Mono.Cecil;
+
+namespace CoreBridge.Patcher;
+
+public sealed class PatchResult
+{
+    public int MatchedProbes { get; init; }
+    public int PatchedProbes { get; init; }
+    public int SkippedProbes { get; init; }
+    public List<string> AppliedOptimizations { get; } = new();
+    public List<string> Warnings { get; } = new();
+    public required byte[] OutputBytes { get; init; }
+}
+
+public static class AssemblyPatcher
+{
+    public static PatchResult Patch(
+        byte[] inputBytes,
+        string inputPath,
+        string? assemblyNameOverride,
+        string? refDir,
+        PatchManifest manifest)
+    {
+        bool optimize = manifest.Enabled &&
+            (manifest.LowLodSleepTicks != 0 || manifest.MotiveLerp || manifest.RainHail ||
+             manifest.HasWave2 || manifest.HasWave3 || manifest.HasWave4 || manifest.HasWave5);
+        try
+        {
+            return PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, optimize);
+        }
+        catch (Exception ex) when (optimize && ex is InvalidDataException or InvalidOperationException)
+        {
+            // Discard the entire modified module, including any partially emitted probes.
+            var fallback = PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, false);
+            fallback.Warnings.Add($"[SimFluidity] Reverted to profiler only: {ex.Message}");
+            return fallback;
+        }
+    }
+
+    private static PatchResult PatchCore(byte[] inputBytes, string inputPath, string? assemblyNameOverride,
+        string? refDir, PatchManifest manifest, bool optimize)
+    {
+        using var resolver = new Clr2AssemblyResolver(inputPath, refDir);
+        using var inStream = new MemoryStream(inputBytes, writable: false);
+        var readerParams = new ReaderParameters
+        {
+            AssemblyResolver = resolver,
+            ReadSymbols = false,
+            InMemory = true
+        };
+
+        using AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly(inStream, readerParams);
+        ModuleDefinition module = assembly.MainModule;
+
+        string effectiveAssemblyName = !string.IsNullOrWhiteSpace(assemblyNameOverride)
+            ? assemblyNameOverride
+            : (!string.IsNullOrWhiteSpace(assembly.Name.Name)
+                ? assembly.Name.Name + ".dll"
+                : Path.GetFileName(inputPath));
+
+        var warnings = new List<string>();
+
+        if (!manifest.Enabled || module.GetType(NativeStubEmitter.StubFullName) is not null)
+        {
+            var unchanged = new PatchResult { OutputBytes = inputBytes };
+            if (manifest.Enabled)
+                unchanged.Warnings.Add("Already instrumented; use the original image to change the manifest.");
+            return unchanged;
+        }
+
+        List<ProbeDefinition> targetProbes = manifest.Probes
+            .Where(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly, effectiveAssemblyName))
+            .ToList();
+
+        // Match the original IL before MethodInstrumenter rewrites Sleep and wraps returns.
+        List<string> optimizations = optimize
+            ? SimFluidityPatches.Apply(module, effectiveAssemblyName, inputBytes, manifest, warnings, resolver)
+            : new();
+
+        if (targetProbes.Count == 0 && optimizations.Count == 0)
+        {
+            bool isListedTarget = manifest.TargetAssemblies.Any(a =>
+                PatchManifest.AssemblyNameMatches(a, effectiveAssemblyName));
+            var unchanged = new PatchResult { OutputBytes = inputBytes };
+            if (!isListedTarget)
+                warnings.Add($"Assembly '{effectiveAssemblyName}' has no matching enabled probes in manifest; passing through unchanged.");
+            unchanged.Warnings.AddRange(warnings);
+            return unchanged;
+        }
+
+        MethodInstrumenter? instrumenter = null;
+
+        bool checkGoHome = false;
+        int matched = 0;
+        int patched = 0;
+        int skipped = 0;
+
+        foreach (ProbeDefinition probe in targetProbes)
+        {
+            TypeDefinition? targetType = FindType(module, probe.TypeName);
+            if (targetType is null)
+            {
+                warnings.Add($"[Probe {probe.ProbeId}] Type '{probe.TypeName}' not found in '{effectiveAssemblyName}'; skipping.");
+                skipped++;
+                continue;
+            }
+
+            MethodDefinition? targetMethod = FindMethod(targetType, probe.MethodName, probe.ParameterTypes);
+            if (targetMethod is null)
+            {
+                string sig = string.Join(", ", probe.ParameterTypes);
+                warnings.Add($"[Probe {probe.ProbeId}] Method '{probe.TypeName}::{probe.MethodName}({sig})' not found; skipping.");
+                skipped++;
+                continue;
+            }
+
+            matched++;
+            instrumenter ??= new MethodInstrumenter(module, resolver,
+                NativeStubEmitter.EnsureNativeStub(module, resolver), warnings.Add);
+            try
+            {
+                if (instrumenter.Instrument(targetMethod, probe))
+                {
+                    patched++;
+                    checkGoHome |= probe.ProbeId == 23 && probe.ProbeKind == ProbeKind.RouteEvent &&
+                        probe.TypeName == "Sims3.Gameplay.Core.GoHome" && probe.MethodName == "Run";
+                }
+                else
+                {
+                    skipped++;
+                }
+            }
+            catch (Exception ex) when (optimizations.Count == 0)
+            {
+                warnings.Add($"[Probe {probe.ProbeId}] Exception instrumenting '{targetMethod.FullName}': {ex.Message}; skipping.");
+                skipped++;
+            }
+        }
+
+        // Guard against accidental host .NET 8 System.Private.CoreLib reference injection
+        foreach (AssemblyNameReference asmRef in module.AssemblyReferences)
+        {
+            if (string.Equals(asmRef.Name, "System.Private.CoreLib", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException("Patched module unexpectedly references System.Private.CoreLib.");
+            }
+        }
+
+        using var outStream = new MemoryStream();
+        assembly.Write(outStream);
+        if (optimizations.Count != 0 || checkGoHome)
+        {
+            outStream.Position = 0;
+            using var written = ModuleDefinition.ReadModule(outStream, readerParams);
+            if (optimizations.Count != 0)
+                SimFluidityPatches.Validate(written, manifest);
+            if (checkGoHome)
+                MethodInstrumenter.ValidateGoHome(written);
+        }
+
+        var result = new PatchResult
+        {
+            MatchedProbes = matched,
+            PatchedProbes = patched,
+            SkippedProbes = skipped,
+            OutputBytes = outStream.ToArray()
+        };
+        result.Warnings.AddRange(warnings);
+        result.AppliedOptimizations.AddRange(optimizations);
+        return result;
+    }
+
+    private static TypeDefinition? FindType(ModuleDefinition module, string typeName)
+    {
+        TypeDefinition? direct = module.GetType(typeName);
+        if (direct is not null)
+        {
+            return direct;
+        }
+
+        // Support nested type lookup if '/' syntax is used across deep nesting
+        string[] parts = typeName.Split('/');
+        if (parts.Length <= 1)
+        {
+            return null;
+        }
+
+        TypeDefinition? current = module.GetType(parts[0]);
+        for (int i = 1; i < parts.Length && current is not null; i++)
+        {
+            string nestedName = parts[i];
+            current = current.NestedTypes.FirstOrDefault(nt => string.Equals(nt.Name, nestedName, StringComparison.Ordinal));
+        }
+        return current;
+    }
+
+    private static MethodDefinition? FindMethod(
+        TypeDefinition type,
+        string methodName,
+        IReadOnlyList<string> parameterTypes)
+    {
+        foreach (MethodDefinition method in type.Methods)
+        {
+            if (!string.Equals(method.Name, methodName, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (method.Parameters.Count != parameterTypes.Count)
+            {
+                continue;
+            }
+
+            bool allMatch = true;
+            for (int i = 0; i < parameterTypes.Count; i++)
+            {
+                if (!string.Equals(method.Parameters[i].ParameterType.FullName, parameterTypes[i], StringComparison.Ordinal))
+                {
+                    allMatch = false;
+                    break;
+                }
+            }
+
+            if (allMatch)
+            {
+                return method;
+            }
+        }
+
+        return null;
+    }
+}

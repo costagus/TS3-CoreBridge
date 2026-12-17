@@ -1,0 +1,56 @@
+[center][size=5][b]TS3 CoreBridge — SimFluidity v1.0[/b][/size]
+[b]Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3[/b][/center]
+
+If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, [b]SimFluidity[/b] targets the real simulation and routing bottlenecks behind those pauses. Built on top of the modular [b]TS3 CoreBridge[/b] framework, it spaces out idle off-screen NPC updates, breaks repeated route-failure loops, fixes a houseboat port-departure bug, and eliminates redundant per-tick allocations.
+
+In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy save, Speed 3), average frame-time interval fell from [b]59.95 ms to 47.10 ms[/b] (~+27% FPS est.), global [b]1% Low[/b] improved from [b]1,689.3 ms to 610.7 ms (-63.8%)[/b], worst freeze spikes dropped from [b]>5.6 seconds to 2.0 seconds[/b], and total routing CPU cost fell by [b]-64.7%[/b].
+
+[size=4][b]Key Features[/b][/size]
+[list]
+[*][b]Fewer Idle Wake-Ups:[/b] Eligible off-screen NPCs with low simulation detail wait 15–25 ticks between idle updates, with staggered jitter to prevent synchronized lag spikes.
+[*][b]Route Storm Protection:[/b] Limits rapid repeated route planning toward the same blocked area and replaces eligible off-camera route-failure reactions with a cooperative wait.
+[*][b]Houseboat & Boat Fixes:[/b] Stops broken port reassignment after a failed houseboat departure ([i]LeavePort[/i]) and skips unnecessary land-based turning tests for eligible NPCs seated in boats.
+[*][b]Lower GC Churn:[/b] Eliminates unnecessary temporary list allocations for empty delayed-buff and opportunity queues, simplifies motive display updates, skips redundant weather-scoring allocations, and reuses follower lookups across adjacent route callbacks.
+[*][b]Soft Alarm Budgeting:[/b] Busy lots share a soft dispatch budget (~15.6 ms per simulation tick) so alarm bursts spread across frames.
+[*][b]100% Configurable:[/b] All 14 verified optimizations have independent toggles in [i]corebridge_patches.json[/i].
+[/list]
+
+[size=4][b]Real Benchmarks (Isla Paradiso, Speed 3, 3 Minutes)[/b][/size]
+Tested on the exact same frozen heavy Isla Paradiso save (lower is better):
+[list]
+[*][b]Average Frame-Time Interval:[/b] 59.95 ms -> [b]47.10 ms (-21.4% / ~+27% FPS est.)[/b]
+[*][b]1% Low (Global):[/b] 1,689.3 ms -> [b]610.7 ms (-63.8%)[/b]
+[*][b]Worst Freeze Spike:[/b] >5,663 ms -> [b]2,074 ms[/b]
+[*][b]Total Routing C++ CPU / 10k ticks:[/b] 44.31 s -> [b]15.66 s (-64.7%)[/b]
+[*][b]Route.PlanFromPoint Average:[/b] 361.5 ms -> [b]28.5 ms (-92.1%)[/b]
+[*][b]CheckAndUpdateForHouseboats Average:[/b] 38.3 ms -> [b]7.94 ms (-79.3%)[/b]
+[/list]
+
+[size=4][b]Requirements & Compatibility[/b][/size]
+[list]
+[*][b]OS:[/b] 64-bit Windows running The Sims 3 (Windows 32-bit).
+[*][b]Required Runtimes:[/b] [url=https://dotnet.microsoft.com/download/dotnet/8.0].NET 8 Runtime (Windows x64)[/url] and [url=https://aka.ms/vs/17/release/vc_redist.x86.exe]Visual C++ Redistributable (x86)[/url].
+[*][b]Audited Build:[/b] 1.67.2.024037 (Steam/Retail). Build 1.69 is currently unverified.
+[*][b]Coexistence:[/b] Designed to coexist with [b]NRaas Overwatch[/b], [b]NRaas ErrorTrap[/b], [b]Smooth Patch (TS3Patch.asi)[/b], [b]Apex Radiance[/b], [b]DXVK[/b], and [b]ReShade[/b]. Does not ship [i]d3d9.dll[/i] and never overwrites an existing [i]version.dll[/i].
+[/list]
+
+[size=4][b]Save Safety[/b][/size]
+Original game files are never modified (assemblies are patched in memory with a SHA-256 disk cache). All 15 transient runtime fields use [i][Persistable(false)][/i] so they are never serialized into your saves. As always, back up your saves and test on a separate [b]Save As[/b] slot first.
+
+[size=4][b]Installation[/b][/size]
+[b]Easy Install (Recommended):[/b]
+[list=1]
+[*]Close The Sims 3 and Launcher, and back up your saves.
+[*]Extract [i]TS3_CoreBridge_SimFluidity_v1.0.zip[/i] to a folder outside the game.
+[*]Double-click [b]Install_SimFluidity.bat[/b] — it auto-detects your Steam/EA App/Retail game folder and Mods folder, and preserves any existing ASI loader ([i]version.dll[/i]).
+[*]To uninstall cleanly at any time, run [b]Uninstall_SimFluidity.bat[/b].
+[/list]
+[b]Manual Install:[/b] Instructions are included in [i]README.txt[/i] inside the ZIP.
+
+[size=4][b]Source Code & Support[/b][/size]
+[list]
+[*][b]GitHub (Open Source & Releases):[/b] [url=https://github.com/costagus/TS3-CoreBridge]https://github.com/costagus/TS3-CoreBridge[/url]
+[*][b]Support Future CoreBridge Modules on Ko-fi:[/b] [url=https://ko-fi.com/costagus]https://ko-fi.com/costagus[/url]
+[/list]
+
+[i]Independent community project by costagus. Not affiliated with or endorsed by Electronic Arts.[/i]

@@ -1,0 +1,53 @@
+# ==============================================================================
+# TS3 CoreBridge — Strict Copyright-Safe .gitignore
+# NEVER commit game files, extracted EA DLLs, decompiled game code, or saves.
+# ==============================================================================
+
+# The Sims 3 game installation & extracted/decompiled EA assets
+The Sims 3/
+extracted/
+decompiled/
+re_ghidra/
+_test_profile/
+reports/
+build/
+
+# Release binaries & archives (attach these to GitHub Releases, not git history)
+release/*.zip
+release/*.sha256
+release/TS3_CoreBridge_SimFluidity_v1.0/
+
+# Build outputs (.NET & C++/CMake) & local RE tools
+NuGet/
+tools/ghidra_*/
+**/bin/
+**/obj/
+**/out/
+**/.vs/
+**/.vscode/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.vcxproj*
+*.sln.iml
+*.user
+*.suo
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+*.dll
+*.exe
+*.asi
+*.package
+*.sims3
+*.log
+*.tmp
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

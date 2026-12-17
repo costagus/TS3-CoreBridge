@@ -1,0 +1,12 @@
+Optional ASI loader for TS3 CoreBridge
+
+Use this proxy only if Game\Bin has no ASI loader and none of these files
+is present: version.dll, dinput8.dll, TS3Patch.asi, ApexRadiance.asi.
+
+For a clean manual setup, copy version.dll into Game\Bin alongside
+CoreBridge.Native.asi. Never replace a DLL. If a loader marker exists,
+keep the original files and verify that your loader supports additional
+ASI plug-ins. The optional proxy loads CoreBridge.Native.asi only.
+
+If you used Install_SimFluidity.bat, setup already made this choice.
+Do not copy the proxy again.

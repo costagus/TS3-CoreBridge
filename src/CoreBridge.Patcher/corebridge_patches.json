@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "simFluidityRevision": 5,
+  "lowLodSleepTicks": 0,
+  "motiveLerp": false,
+  "rainHail": false,
+  "offCameraRouteFailSkip": false,
+  "houseboatHelmLeavePortFix": false,
+  "boatTurnJigSkip": false,
+  "lotReactionsIdleSkip": false,
+  "routeStormBackoff": false,
+  "alarmFrameBudget": false,
+  "lowLodSleepJitter": false,
+  "routePlanStormBreaker": false,
+  "routeCallbackFollowerReuse": false,
+  "emptyDelayedBuffsSkip": false,
+  "emptyOpportunitiesSkip": false,
+  "targetAssemblies": [
+    "ScriptCore.dll",
+    "Sims3GameplaySystems.dll"
+  ],
+  "probes": [
+    {
+      "probeId": 1,
+      "group": "TickAlarms",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Utilities.AlarmManager",
+      "methodName": "Simulate",
+      "parameterTypes": [],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 2,
+      "group": "TickAlarms",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Core.LotManager",
+      "methodName": "CleanUpLotsAndInventories",
+      "parameterTypes": [],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 3,
+      "group": "TickAlarms",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.EventSystem.EventTracker",
+      "methodName": "ProcessEvent",
+      "parameterTypes": [
+        "Sims3.Gameplay.EventSystem.Event"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 4,
+      "group": "GcChurn30Hz",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Autonomy.Motives",
+      "methodName": "UpdateMotiveLerp",
+      "parameterTypes": [
+        "System.Single"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 5,
+      "group": "GcChurn30Hz",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Core.Lot",
+      "methodName": "UpdateReactions",
+      "parameterTypes": [
+        "System.Single",
+        "System.Boolean"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 6,
+      "group": "GcChurn30Hz",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Autonomy.ReactionBroadcaster",
+      "methodName": "PulseSims",
+      "parameterTypes": [
+        "System.Single",
+        "System.Boolean"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 7,
+      "group": "GcChurn6Hz",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Autonomy.Autonomy",
+      "methodName": "Update",
+      "parameterTypes": [],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 8,
+      "group": "AutonomySim",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Actors.SimUpdate",
+      "methodName": "Simulate",
+      "parameterTypes": [],
+      "probeKind": "LoopIteration",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 9,
+      "group": "AutonomySim",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Actors.SimUpdate",
+      "methodName": "CalculateSimEnvironmentScore",
+      "parameterTypes": [],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 10,
+      "group": "AutonomyLocal",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Autonomy.Autonomy",
+      "methodName": "ScoreInteractionsForLocalAutonomy",
+      "parameterTypes": [
+        "Sims3.Gameplay.Autonomy.CommodityKind"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 11,
+      "group": "AutonomySocial",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Socializing.ActionData",
+      "methodName": "Test",
+      "parameterTypes": [
+        "Sims3.Gameplay.Actors.Sim",
+        "Sims3.Gameplay.Actors.Sim",
+        "System.Boolean",
+        "Sims3.Gameplay.Socializing.ActiveTopic",
+        "Sims3.SimIFace.GreyedOutTooltipCallback&",
+        "Sims3.Gameplay.Socializing.ActionData/ChecksToSkip",
+        "System.Boolean"
+      ],
+      "probeKind": "MethodTiming",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 12,
+      "group": "Queries",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Queries",
+      "methodName": "GetObjects",
+      "parameterTypes": [
+        "System.Type"
+      ],
+      "probeKind": "QueryHistogram",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 13,
+      "group": "Queries",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Queries",
+      "methodName": "GetObjects",
+      "parameterTypes": [
+        "System.Type",
+        "System.UInt64",
+        "System.Int32"
+      ],
+      "probeKind": "QueryHistogram",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 14,
+      "group": "Queries",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Queries",
+      "methodName": "GetObjects",
+      "parameterTypes": [
+        "System.Type",
+        "Sims3.SimIFace.Vector3",
+        "System.Single"
+      ],
+      "probeKind": "QueryHistogram",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 15,
+      "group": "Queries",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Queries",
+      "methodName": "GetGlobalObjects",
+      "parameterTypes": [
+        "System.Type"
+      ],
+      "probeKind": "QueryHistogram",
+      "routeEventKind": 0,
+      "enabled": true
+    },
+    {
+      "probeId": 16,
+      "group": "Routing",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Route",
+      "methodName": "Plan",
+      "parameterTypes": [],
+      "probeKind": "RoutePlan",
+      "routeEventKind": 1,
+      "enabled": true
+    },
+    {
+      "probeId": 17,
+      "group": "Routing",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Route",
+      "methodName": "PlanFromPoint",
+      "parameterTypes": [
+        "Sims3.SimIFace.Vector3"
+      ],
+      "probeKind": "RoutePlan",
+      "routeEventKind": 1,
+      "enabled": true
+    },
+    {
+      "probeId": 18,
+      "group": "Routing",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Route",
+      "methodName": "Replan",
+      "parameterTypes": [],
+      "probeKind": "RoutePlan",
+      "routeEventKind": 2,
+      "enabled": true
+    },
+    {
+      "probeId": 19,
+      "group": "Routing",
+      "assembly": "ScriptCore.dll",
+      "typeName": "ScriptCore.Route",
+      "methodName": "ReplanFromPoint",
+      "parameterTypes": [
+        "Sims3.SimIFace.Vector3"
+      ],
+      "probeKind": "RoutePlan",
+      "routeEventKind": 2,
+      "enabled": true
+    },
+    {
+      "probeId": 20,
+      "group": "RoutingIP",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Actors.SimRoutingComponent",
+      "methodName": "CheckAndUpdateForHouseboats",
+      "parameterTypes": [
+        "Sims3.SimIFace.Route"
+      ],
+      "probeKind": "RouteEvent",
+      "routeEventKind": 5,
+      "enabled": true
+    },
+    {
+      "probeId": 21,
+      "group": "RoutingSubway",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Actors.SimRoutingComponent",
+      "methodName": "CheckAndUpdateRouteForStations",
+      "parameterTypes": [
+        "Sims3.SimIFace.Route"
+      ],
+      "probeKind": "RouteEvent",
+      "routeEventKind": 6,
+      "enabled": true
+    },
+    {
+      "probeId": 22,
+      "group": "RoutingFail",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Actors.SimRoutingComponent",
+      "methodName": "DoRouteFailureBehavior",
+      "parameterTypes": [
+        "Sims3.SimIFace.Route"
+      ],
+      "probeKind": "RouteEvent",
+      "routeEventKind": 3,
+      "enabled": true
+    },
+    {
+      "probeId": 23,
+      "group": "RoutingGoHome",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Core.GoHome",
+      "methodName": "Run",
+      "parameterTypes": [],
+      "probeKind": "RouteEvent",
+      "routeEventKind": 4,
+      "enabled": true
+    },
+    {
+      "probeId": 24,
+      "group": "Elevators",
+      "assembly": "Sims3GameplaySystems.dll",
+      "typeName": "Sims3.Gameplay.Objects.Elevator.ElevatorInterior/ElevatorPortalComponent",
+      "methodName": "OnPortalStart",
+      "parameterTypes": [
+        "Sims3.Gameplay.Actors.Sim"
+      ],
+      "probeKind": "SpinWait",
+      "routeEventKind": 7,
+      "enabled": true
+    }
+  ]
+}

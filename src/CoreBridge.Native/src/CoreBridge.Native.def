@@ -1,0 +1,6 @@
+LIBRARY CoreBridge.Native
+EXPORTS
+    CoreBridge_GetAbiVersion
+    CoreBridge_FindAobInBuffer
+    CoreBridge_ReadClrAssemblyName
+    CoreBridge_TestRedirectShGetFolderPathW
