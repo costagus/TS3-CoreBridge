@@ -85,7 +85,7 @@ See [release/MOD_PAGE_EN.md](release/MOD_PAGE_EN.md) for full manual install ins
 
 **TS3 CoreBridge** and **SimFluidity** are free, open-source community projects. If this mod saved your Isla Paradiso save and you'd like to support development of upcoming CoreBridge modules (Memory/Error 12, I/O & Loading), you can buy me a coffee:
 
-- **Ko-fi:** [https://ko-fi.com/costagus](https://ko-fi.com/costagus)
+- **Ko-fi:** [https://ko-fi.com/guscosta](https://ko-fi.com/guscosta)
 - **Mod The Sims:** `costagus`
 
 ---

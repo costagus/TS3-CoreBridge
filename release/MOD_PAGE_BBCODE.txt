@@ -1,11 +1,11 @@
-[center][size=5][b]TS3 CoreBridge — SimFluidity v1.0[/b][/size]
+[center][b][u]TS3 CoreBridge — SimFluidity v1.0[/u][/b]
 [b]Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3[/b][/center]
 
 If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, [b]SimFluidity[/b] targets the real simulation and routing bottlenecks behind those pauses. Built on top of the modular [b]TS3 CoreBridge[/b] framework, it spaces out idle off-screen NPC updates, breaks repeated route-failure loops, fixes a houseboat port-departure bug, and eliminates redundant per-tick allocations.
 
 In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy save, Speed 3), average frame-time interval fell from [b]59.95 ms to 47.10 ms[/b] (~+27% FPS est.), global [b]1% Low[/b] improved from [b]1,689.3 ms to 610.7 ms (-63.8%)[/b], worst freeze spikes dropped from [b]>5.6 seconds to 2.0 seconds[/b], and total routing CPU cost fell by [b]-64.7%[/b].
 
-[size=4][b]Key Features[/b][/size]
+[b][u]Key Features[/u][/b]
 [list]
 [*][b]Fewer Idle Wake-Ups:[/b] Eligible off-screen NPCs with low simulation detail wait 15–25 ticks between idle updates, with staggered jitter to prevent synchronized lag spikes.
 [*][b]Route Storm Protection:[/b] Limits rapid repeated route planning toward the same blocked area and replaces eligible off-camera route-failure reactions with a cooperative wait.
@@ -15,7 +15,7 @@ In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy sav
 [*][b]100% Configurable:[/b] All 14 verified optimizations have independent toggles in [i]corebridge_patches.json[/i].
 [/list]
 
-[size=4][b]Real Benchmarks (Isla Paradiso, Speed 3, 3 Minutes)[/b][/size]
+[b][u]Real Benchmarks (Isla Paradiso, Speed 3, 3 Minutes)[/u][/b]
 Tested on the exact same frozen heavy Isla Paradiso save (lower is better):
 [list]
 [*][b]Average Frame-Time Interval:[/b] 59.95 ms -> [b]47.10 ms (-21.4% / ~+27% FPS est.)[/b]
@@ -26,18 +26,26 @@ Tested on the exact same frozen heavy Isla Paradiso save (lower is better):
 [*][b]CheckAndUpdateForHouseboats Average:[/b] 38.3 ms -> [b]7.94 ms (-79.3%)[/b]
 [/list]
 
-[size=4][b]Requirements & Compatibility[/b][/size]
+[b][u]Requirements & Compatibility[/u][/b]
 [list]
 [*][b]OS:[/b] 64-bit Windows running The Sims 3 (Windows 32-bit).
 [*][b]Required Runtimes:[/b] [url=https://dotnet.microsoft.com/download/dotnet/8.0].NET 8 Runtime (Windows x64)[/url] and [url=https://aka.ms/vs/17/release/vc_redist.x86.exe]Visual C++ Redistributable (x86)[/url].
-[*][b]Audited Build:[/b] 1.67.2.024037 (Steam/Retail). Build 1.69 is currently unverified.
+[*][b]Audited Build:[/b] 1.67.2.024037 (Steam/Retail). Build 1.69 is currently unverified. Base Game compatible (houseboat/boat fixes activate when Island Paradise is present).
 [*][b]Coexistence:[/b] Designed to coexist with [b]NRaas Overwatch[/b], [b]NRaas ErrorTrap[/b], [b]Smooth Patch (TS3Patch.asi)[/b], [b]Apex Radiance[/b], [b]DXVK[/b], and [b]ReShade[/b]. Does not ship [i]d3d9.dll[/i] and never overwrites an existing [i]version.dll[/i].
 [/list]
 
-[size=4][b]Save Safety[/b][/size]
+[b][u]Technical Transparency & Conflicts (For Moderators & Modders)[/u][/b]
+[list]
+[*][b]Modified Assemblies (In-Memory Only):[/b] Patches specific IL methods in [i]ScriptCore.dll[/i] and [i]Sims3GameplaySystems.dll[/i] at load time via Mono hook ([i]mono_image_open_from_data[/i]) with SHA-256 disk caching. Does [b]not[/b] overwrite any EA game files or XML tuning resources.
+[*][b]Why .asi, .dll, and .bat files are included:[/b] [i]CoreBridge.Native.asi[/i] provides the native x86 Mono load hook; [i]CoreBridge.Patcher[/i] (.NET 8 + Mono.Cecil) performs safe IL patching; [i]Install_SimFluidity.bat[/i] / [i]Uninstall_SimFluidity.bat[/i] are optional plain-text installer scripts (manual install instructions are included).
+[*][b]Full Open-Source Code (MIT License):[/b] Every single C++, C#, and PowerShell source file is publicly auditable at [url=https://github.com/costagus/TS3-CoreBridge]https://github.com/costagus/TS3-CoreBridge[/url], including SHA-256 checksums on Release v1.0.0.
+[*][b]Conflicts:[/b] No XML/ITUN conflicts. Never overwrites an existing [i]version.dll[/i].
+[/list]
+
+[b][u]Save Safety[/u][/b]
 Original game files are never modified (assemblies are patched in memory with a SHA-256 disk cache). All 15 transient runtime fields use [i][Persistable(false)][/i] so they are never serialized into your saves. As always, back up your saves and test on a separate [b]Save As[/b] slot first.
 
-[size=4][b]Installation[/b][/size]
+[b][u]Installation[/u][/b]
 [b]Easy Install (Recommended):[/b]
 [list=1]
 [*]Close The Sims 3 and Launcher, and back up your saves.
@@ -47,10 +55,10 @@ Original game files are never modified (assemblies are patched in memory with a 
 [/list]
 [b]Manual Install:[/b] Instructions are included in [i]README.txt[/i] inside the ZIP.
 
-[size=4][b]Source Code & Support[/b][/size]
+[b][u]Source Code & Support[/u][/b]
 [list]
 [*][b]GitHub (Open Source & Releases):[/b] [url=https://github.com/costagus/TS3-CoreBridge]https://github.com/costagus/TS3-CoreBridge[/url]
-[*][b]Support Future CoreBridge Modules on Ko-fi:[/b] [url=https://ko-fi.com/costagus]https://ko-fi.com/costagus[/url]
+[*][b]Support Future CoreBridge Modules on Ko-fi (100% Optional):[/b] [url=https://ko-fi.com/guscosta]https://ko-fi.com/guscosta[/url]
 [/list]
 
 [i]Independent community project by costagus. Not affiliated with or endorsed by Electronic Arts.[/i]
