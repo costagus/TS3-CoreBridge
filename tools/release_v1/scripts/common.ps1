@@ -23,11 +23,11 @@ function Assert-ReleaseConfig([byte[]]$Bytes) {
         throw 'The release JSON must be UTF-8 without a byte order mark.'
     }
     $cfg = $utf8.GetString($Bytes) | ConvertFrom-Json
-    if ($cfg.simFluidityRevision -ne 5 -or $cfg.lowLodSleepTicks -ne 15 -or
+    if ($cfg.simFluidityRevision -ne 6 -or $cfg.lowLodSleepTicks -ne 15 -or
         !$cfg.enabled -or $cfg.probes.Count -ne 24 -or
         ($cfg.probes.probeId -join ',') -ne (1..24 -join ',') -or
         @($cfg.probes | Where-Object { $_.enabled -isnot [bool] -or !$_.enabled }).Count) {
-        throw 'Expected revision 5, a 15-tick base and 24 enabled probes.'
+        throw 'Expected revision 6, a 15-tick base and 24 enabled probes.'
     }
     foreach ($name in $toggleNames) {
         if ($cfg.$name -isnot [bool] -or !$cfg.$name) { throw "Expected $name to be enabled." }

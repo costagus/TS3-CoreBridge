@@ -8,7 +8,7 @@ $templates = Join-Path $PSScriptRoot 'release_v1'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $release = Join-Path $root 'release'
-$name = 'TS3_CoreBridge_SimFluidity_v1.0'
+$name = 'TS3_CoreBridge_SimFluidity_v1.1'
 $bundle = Join-Path $release $name
 $zip = "$bundle.zip"
 $patcher = Join-Path $root 'src\CoreBridge.Patcher'
@@ -80,9 +80,7 @@ if ([Text.Encoding]::ASCII.GetString($dbpf,0,4) -ne 'DBPF') { throw 'Invalid Man
 # Retain original formatting, numeric types and the probe definitions.
 $json = [IO.File]::ReadAllText("$patcher\corebridge_patches.json", $utf8)
 $dev = $json | ConvertFrom-Json
-if ($dev.lowLodSleepTicks -ne 0) { throw 'Expected the development sleep setting to be off.' }
-# The v1.0 installer validates its original revision.
-$json = $json -replace '("simFluidityRevision"\s*:\s*)6\b','${1}5'
+if ($dev.simFluidityRevision -ne 6 -or $dev.lowLodSleepTicks -ne 0) { throw 'Expected revision 6 and the development sleep setting to be off.' }
 $json = $json -replace '("lowLodSleepTicks"\s*:\s*)0\b','${1}15'
 foreach ($key in $toggleNames) {
     if ($dev.$key -isnot [bool] -or $dev.$key) { throw "Expected $key to be off in the development manifest." }
@@ -95,7 +93,7 @@ $generated["$bin\corebridge_patches.json"] = $json
 foreach ($action in 'Install','Uninstall') {
     $scriptName = $action.ToLowerInvariant() + '_simfluidity.ps1'
     $generated["$($action)_SimFluidity.bat"] = (@(
-        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v1.0 - $action",
+        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v1.1 - $action",
         ('"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\' + $scriptName + '" %*'),
         'set "status=%ERRORLEVEL%"','if not "%status%"=="0" echo Setup stopped. Review the message above.',
         'if "%~1"=="" echo Press any key to close this window.',
@@ -163,6 +161,6 @@ try {
 }
 $digest = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$zip.sha256", "$digest  $name.zip" + [Environment]::NewLine, $utf8)
-Write-Host "Verified $($relative.Count) ZIP entries, revision 5, 14 optimizations on, 24 probes, UTF-8 without BOM."
+Write-Host "Verified $($relative.Count) ZIP entries, revision 6, 14 optimizations on, 24 probes, UTF-8 without BOM."
 Write-Host "Release  $zip"
 Write-Host "SHA-256  $digest"
