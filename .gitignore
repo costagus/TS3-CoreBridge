@@ -5,6 +5,7 @@
 
 # The Sims 3 game installation & extracted/decompiled EA assets
 The Sims 3/
+mods-de-outros/
 extracted/
 decompiled/
 re_ghidra/
@@ -16,6 +17,7 @@ build/
 release/*.zip
 release/*.sha256
 release/TS3_CoreBridge_SimFluidity_v1.0/
+release/branding/mts_png/
 
 # Build outputs (.NET & C++/CMake) & local RE tools
 NuGet/
