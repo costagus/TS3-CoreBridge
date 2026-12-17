@@ -29,7 +29,8 @@ foreach ($leaf in 'README.txt','THIRD_PARTY_NOTICES.txt','scripts\common.ps1',
 }
 $public = @(
     'MOD_PAGE_EN.md', 'branding\corebridge_logo.svg', 'branding\simfluidity_badge.svg',
-    'branding\banner_corebridge_simfluidity_v1.svg', 'branding\benchmark_isla_paradiso.svg'
+    'branding\banner_corebridge_simfluidity_v1.svg', 'branding\benchmark_isla_paradiso.svg',
+    'branding\benchmark_v1_1_nraas.svg'
 )
 function Assert-VectorAsset([string]$Path) {
     $source = [IO.File]::ReadAllText($Path, $utf8)
@@ -80,6 +81,8 @@ if ([Text.Encoding]::ASCII.GetString($dbpf,0,4) -ne 'DBPF') { throw 'Invalid Man
 $json = [IO.File]::ReadAllText("$patcher\corebridge_patches.json", $utf8)
 $dev = $json | ConvertFrom-Json
 if ($dev.lowLodSleepTicks -ne 0) { throw 'Expected the development sleep setting to be off.' }
+# The v1.0 installer validates its original revision.
+$json = $json -replace '("simFluidityRevision"\s*:\s*)6\b','${1}5'
 $json = $json -replace '("lowLodSleepTicks"\s*:\s*)0\b','${1}15'
 foreach ($key in $toggleNames) {
     if ($dev.$key -isnot [bool] -or $dev.$key) { throw "Expected $key to be off in the development manifest." }

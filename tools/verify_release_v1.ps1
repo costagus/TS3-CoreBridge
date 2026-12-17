@@ -27,6 +27,19 @@ $binSource = "$manual\Game\Bin"
 Assert-ReleaseConfig ([IO.File]::ReadAllBytes("$binSource\corebridge_patches.json"))
 if ((Test-Path -LiteralPath "$binSource\version.dll") -or
     (Get-ChildItem -LiteralPath $pkg -Recurse -Filter '*.pdb')) { throw 'Unexpected proxy or debug file.' }
+
+function Invoke-FixtureSetup([string]$Action, [string]$RunningGame) {
+    # Model only the temporary installation. Never stop the player's game.
+    function Get-Process {
+        [CmdletBinding()]
+        param([string[]]$Name)
+        if ($RunningGame -and $RunningGame -in $Name) {
+            [pscustomobject]@{ ProcessName = $RunningGame }
+        }
+    }
+    & "$pkg\scripts\${Action}_simfluidity.ps1" -TargetGameDir $game -TargetDocsDir $docs 6>$null
+}
+
 foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRadiance.asi','changed proxy') {
     $case = Join-Path $work $scenario
     $game = "$case\The Sims 3"
@@ -36,7 +49,8 @@ foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRa
     $profile = "$docs\Electronic Arts\The Sims 3"
     $marker = $scenario -in $loaderNames
     [void][IO.Directory]::CreateDirectory($bin)
-    [IO.File]::WriteAllText("$bin\TS3W.exe",'Game fixture')
+    $hostName = if ($scenario -in 'clean','version.dll','ApexRadiance.asi') { 'TS3' } else { 'TS3W' }
+    [IO.File]::WriteAllText("$bin\$hostName.exe",'Game fixture')
     if ($marker) {
         [void][IO.Directory]::CreateDirectory($cache)
         [void][IO.Directory]::CreateDirectory("$profile\Mods\Packages")
@@ -48,7 +62,14 @@ foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRa
         $docs = $profile
     }
     $before = Get-TreeFingerprint $case
-    & "$pkg\scripts\install_simfluidity.ps1" -TargetGameDir $game -TargetDocsDir $docs 6>$null
+    try {
+        Invoke-FixtureSetup 'install' $hostName
+        throw "Installer accepted a running $hostName"
+    } catch {
+        if ($_.Exception.Message -notlike 'Close The Sims 3*') { throw }
+    }
+    if ((Get-TreeFingerprint $case) -cne $before) { throw 'Blocked install changed files.' }
+    Invoke-FixtureSetup 'install'
     $record = [IO.File]::ReadAllText("$bin\$receiptFile") | ConvertFrom-Json
     if ($record.InstalledProxy -eq $marker -or ($record.Files.Key -contains 'version.dll') -eq $marker) {
         throw "Incorrect proxy ownership for $scenario"
@@ -77,7 +98,7 @@ foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRa
         [IO.File]::WriteAllText("$cache\$name",'Test cache')
     }
     if ($scenario -eq 'changed proxy') { [IO.File]::WriteAllText("$bin\version.dll",'Replacement loader') }
-    & "$pkg\scripts\uninstall_simfluidity.ps1" -TargetGameDir $game -TargetDocsDir $docs 6>$null
+    Invoke-FixtureSetup 'uninstall'
     if ($scenario -eq 'changed proxy') {
         if ([IO.File]::ReadAllText("$bin\version.dll") -ne 'Replacement loader') { throw 'Lost replacement loader.' }
         [IO.File]::Delete("$bin\version.dll") # Discard only our replacement fixture before comparing.
