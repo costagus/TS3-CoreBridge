@@ -136,8 +136,8 @@ try {
     $allOn = Join-Path $TempRoot 'all-on.json'
     $config = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
     $flags = @($config.PSObject.Properties | Where-Object { $_.Value -is [bool] -and $_.Name -ne 'enabled' })
-    if ($flags.Count -ne 13 -or $config.lowLodSleepTicks -ne 0 -or $flags.Value -contains $true) {
-        throw 'Expected 14 disabled optimizations in the development preset.'
+    if ($flags.Count -ne 17 -or $config.lowLodSleepTicks -ne 0 -or $flags.Value -contains $true) {
+        throw 'Expected 18 disabled optimizations in the development preset.'
     }
     foreach ($flag in $flags) { $flag.Value = $true }
     $config.lowLodSleepTicks = 15
@@ -157,6 +157,25 @@ try {
     Invoke-StrictPatch $ScriptCoreIn $scOn $allOn
     & $verifierExe.FullName verify-patched --script-core $scOn --gameplay $gpOn --manifest $allOn --ref-dir $RefDir
     if ($LASTEXITCODE) { throw 'All-on verification failed' }
+
+    # Each v1.2 toggle must apply on its own, so a structural mismatch cannot hide behind another flag.
+    foreach ($name in 'nonResidentialLotScanSkip','boundedEnvironmentScores','alarmCatchUp','reactionRoomShortCircuit') {
+        $single = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
+        $single.$name = $true
+        $singlePath = Join-Path $TempRoot "$name.json"
+        [IO.File]::WriteAllText($singlePath, ($single | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
+        $singleOut = Join-Path $OutDir2 "gameplay-$name.dll"
+        $result = Invoke-Patcher @('patch','--strict','--input',$GameplayIn,'--output',$singleOut,'--manifest',$singlePath,'--ref-dir',$RefDir)
+        if ($result.ExitCode -ne 0 -or $result.Stderr -or $result.Stdout -notmatch "SimFluidity: $name applied") {
+            throw "Toggle $name did not apply in strict mode. $($result.Stderr)"
+        }
+        $singleSc = Join-Path $OutDir2 "script-$name.dll"
+        $scResult = Invoke-Patcher @('patch','--strict','--input',$ScriptCoreIn,'--output',$singleSc,'--manifest',$singlePath,'--ref-dir',$RefDir)
+        if ($scResult.ExitCode -ne 0 -or $scResult.Stderr) { throw "ScriptCore strict patch failed with only $name enabled" }
+        & $verifierExe.FullName verify-patched --script-core $singleSc --gameplay $singleOut --manifest $singlePath --ref-dir $RefDir
+        if ($LASTEXITCODE) { throw "Verification failed with only $name enabled" }
+    }
+    Write-Host '[PASS] v1.2 toggles apply individually under --strict.'
 
     $package = Join-Path $Workspace 'mods-de-outros\NRaas_ErrorTrap_P169_V100\NRaas_ErrorTrap.package'
     if (Test-Path -LiteralPath $package -PathType Leaf) {
