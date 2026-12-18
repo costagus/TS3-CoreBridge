@@ -90,17 +90,41 @@ function Get-GameBin([string]$Path) {
     if ([IO.File]::Exists("$root\TS3W.exe") -or [IO.File]::Exists("$root\TS3.exe")) { return $root }
 }
 
+function Select-FolderDialog([string]$Description) {
+    try {
+        $shell = New-Object -ComObject Shell.Application
+        $folder = $shell.BrowseForFolder(0, $Description, 0x240)
+        if ($folder -and $folder.Self -and $folder.Self.Path) { return $folder.Self.Path }
+    } catch { }
+}
+
 function Resolve-InstallFolders([string]$Game, [string]$Docs, [bool]$Removing) {
     $prompt = !$Game -and !$Docs
     if (!$prompt -and (!$Game -or !$Docs)) { throw 'Supply both -TargetGameDir and -TargetDocsDir, or neither.' }
     if ($prompt) {
         $options = @(Get-GameCandidates | ForEach-Object { Get-GameBin $_ } |
             Where-Object { $_ -and (!$Removing -or [IO.File]::Exists("$_\$receiptFile")) } | Sort-Object -Unique)
-        for ($i = 0; $i -lt $options.Count; $i++) { Write-Host ("  [{0}] {1}" -f ($i+1),$options[$i]) }
-        $choice = Read-Host 'Select a number or paste your The Sims 3 installation folder'
-        if ($choice -match '^\d+$' -and [int]$choice -ge 1 -and [int]$choice -le $options.Count) {
-            $Game = $options[[int]$choice-1]
-        } else { $Game = $choice }
+        if ($options.Count -gt 0) {
+            Write-Host 'Detected The Sims 3 installations:'
+            for ($i = 0; $i -lt $options.Count; $i++) { Write-Host ("  [{0}] {1}" -f ($i+1),$options[$i]) }
+            $choice = Read-Host 'Press Enter for [1], type a number, or paste another Sims 3 folder'
+            if ([string]::IsNullOrWhiteSpace($choice)) {
+                $Game = $options[0]
+            } elseif ($choice -match '^\d+$' -and [int]$choice -ge 1 -and [int]$choice -le $options.Count) {
+                $Game = $options[[int]$choice-1]
+            } else {
+                $Game = $choice
+            }
+        } else {
+            Write-Host 'Could not auto-detect your The Sims 3 installation folder.'
+            Write-Host 'Opening folder picker (select the "The Sims 3" folder that contains Game\Bin)...'
+            $picked = Select-FolderDialog 'Select your The Sims 3 installation folder (contains Game\Bin)'
+            if ($picked) {
+                $Game = $picked
+            } else {
+                $Game = Read-Host 'Paste the full path to your The Sims 3 folder (e.g. C:\Games\The Sims 3)'
+            }
+        }
         $Docs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Electronic Arts\The Sims 3'
         Write-Host "Player folder detected at $Docs"
         $custom = Read-Host 'Press Enter to accept, or paste the player folder containing Mods and Saves'
