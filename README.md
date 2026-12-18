@@ -1,16 +1,37 @@
 ![TS3 CoreBridge + SimFluidity v1.0 — Simulation & Routing Optimizer for The Sims 3](release/branding/banner_corebridge_simfluidity_v1.svg)
 
-# TS3 CoreBridge — SimFluidity v1.0
+# TS3 CoreBridge — SimFluidity v1.2
 
 **Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3**
 
 If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, **SimFluidity** targets the simulation and routing work behind those pauses. Built on top of the modular **TS3 CoreBridge** engine, it spaces out idle NPC updates, stops Sims from hammering failed routes in tight loops, fixes a houseboat port-departure bug, and eliminates redundant per-tick allocations.
 
-In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy save, Speed 3), average frame-time interval dropped from **59.95 ms to 47.10 ms**, global **1% Low** improved from **1,689.3 ms to 610.7 ms (-63.8%)**, and total routing CPU cost fell by **-64.7%**.
+With ErrorTrap v100, Overwatch v123 and MasterController v135 installed, average frame time fell from 50.36 ms in v1.1 to 43.27 ms in v1.2. The 95th percentile fell from 113.71 ms to 77.08 ms.
 
-> **[Download SimFluidity v1.0 (Latest Release)](https://github.com/costagus/TS3-CoreBridge/releases/latest)** · **Platform:** Windows x64 · **Audited Build:** `1.67.2.024037` · **Preset:** 14 verified optimizations enabled
+> **[Download the latest published release](https://github.com/costagus/TS3-CoreBridge/releases/latest)** · **Platform:** Windows x64 · **Audited Build:** `1.67.2.024037` · **Preset:** 18 optimizations enabled
 
 ---
+
+## SimFluidity v1.2 with NRaas (revision 7)
+
+- `nonResidentialLotScanSkip` — Skip the nearby lot scan when the outdoor score cannot use its results on a non-residential lot.
+- `boundedEnvironmentScores` — Keep only the highest outdoor scores that can contribute under the current tuning. Preserve ties and the original order of addition.
+- `alarmCatchUp` — Advance overdue repeating alarms directly to the first scheduled tick at or after the current time.
+- `reactionRoomShortCircuit` — Skip both visibility checks when the room test already rules out a reaction.
+
+Both versions ran for three minutes at Speed 3 on the same Isla Paradiso save (baseline_isla_A) with the three NRaas mods above. Times are in milliseconds. Lower is better.
+
+![Isla Paradiso at Speed 3 with NRaas](release/branding/benchmark_v1_2.svg)
+
+| Metric (ms) | Vanilla | v1.1 + NRaas | v1.2 + NRaas | vs v1.1 |
+|---|---:|---:|---:|---:|
+| Average frame time | 59.95 | 50.36 | 43.27 | −14.1% |
+| 1% low (global) | 1,689.3 | 791.9 | 605.15 | −23.6% |
+| P95 frame time | — | 113.71 | 77.08 | −32.2% |
+| CalculateSimEnvironmentScore total | — | 1,271.7 | 352.07 | −72.3% |
+| Autonomy.Update total | — | 97,589 | 46,257 | −52.6% |
+
+Compared with Vanilla, v1.2 reduced average frame time by 27.8% and global 1% low frame time by 64.2%. The longest Autonomy.Update call fell from 5,782 ms in v1.1 to 2,120 ms in v1.2. These runs measure the full preset and cannot isolate the effect of a single switch.
 
 ## Features
 
@@ -23,7 +44,7 @@ In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy sav
 
 ---
 
-## Real Benchmarks (Isla Paradiso — Speed 3, 3 Minutes)
+## v1.0 benchmarks (Isla Paradiso — Speed 3, 3 Minutes)
 
 **Test G** compared the exact same frozen heavy Isla Paradiso save at Speed 3 for three minutes per configuration. Lower is better.
 
@@ -80,7 +101,7 @@ The [v1.1 patcher](docs/09_V1_1_MODULARIZATION_AND_169_NRAAS.md) splits the IL p
 
 ### Easy Install (Recommended)
 1. Close The Sims 3 and Launcher, then back up your saves.
-2. Download **`TS3_CoreBridge_SimFluidity_v1.0.zip`** from [GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/latest) and extract it to a folder outside the game.
+2. Download **`TS3_CoreBridge_SimFluidity_v1.2.zip`** from [GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/latest) and extract it to a folder outside the game.
 3. Double-click **`Install_SimFluidity.bat`** and follow the prompts (it auto-detects Steam/EA App/Retail paths and preserves any existing `version.dll` / ASI loader).
 4. Launch the game normally and enjoy! To uninstall cleanly at any time, run **`Uninstall_SimFluidity.bat`**.
 

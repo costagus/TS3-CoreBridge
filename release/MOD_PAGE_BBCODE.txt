@@ -1,9 +1,28 @@
-[center][b][u]TS3 CoreBridge — SimFluidity v1.0[/u][/b]
+[center][b][u]TS3 CoreBridge — SimFluidity v1.2[/u][/b]
 [b]Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3[/b][/center]
 
 If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, [b]SimFluidity[/b] targets the real simulation and routing bottlenecks behind those pauses. Built on top of the modular [b]TS3 CoreBridge[/b] framework, it spaces out idle off-screen NPC updates, breaks repeated route-failure loops, fixes a houseboat port-departure bug, and eliminates redundant per-tick allocations.
 
-In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy save, Speed 3), average frame-time interval fell from [b]59.95 ms to 47.10 ms[/b] (~+27% FPS est.), global [b]1% Low[/b] improved from [b]1,689.3 ms to 610.7 ms (-63.8%)[/b], worst freeze spikes dropped from [b]>5.6 seconds to 2.0 seconds[/b], and total routing CPU cost fell by [b]-64.7%[/b].
+With ErrorTrap v100, Overwatch v123 and MasterController v135 installed, average frame time fell from 50.36 ms in v1.1 to 43.27 ms in v1.2. The 95th percentile fell from 113.71 ms to 77.08 ms.
+
+[b][u]SimFluidity v1.2 with NRaas (revision 7)[/u][/b]
+[list]
+[*][b]nonResidentialLotScanSkip[/b] — Skip the nearby lot scan when the outdoor score cannot use its results on a non-residential lot.
+[*][b]boundedEnvironmentScores[/b] — Keep only the highest outdoor scores that can contribute under the current tuning. Preserve ties and the original order of addition.
+[*][b]alarmCatchUp[/b] — Advance overdue repeating alarms directly to the first scheduled tick at or after the current time.
+[*][b]reactionRoomShortCircuit[/b] — Skip both visibility checks when the room test already rules out a reaction.
+[/list]
+Both versions ran for three minutes at Speed 3 on the same Isla Paradiso save (baseline_isla_A) with the three NRaas mods above. Times are in milliseconds. Lower is better.
+[list]
+[*]Average frame time — Vanilla 59.95, v1.1 50.36, v1.2 [b]43.27[/b] (−14.1% vs v1.1)
+[*]1% low (global) — Vanilla 1,689.3, v1.1 791.9, v1.2 [b]605.15[/b] (−23.6% vs v1.1)
+[*]P95 frame time — v1.1 113.71, v1.2 [b]77.08[/b] (−32.2% vs v1.1)
+[*]CalculateSimEnvironmentScore total — v1.1 1,271.7, v1.2 [b]352.07[/b] (−72.3% vs v1.1)
+[*]Autonomy.Update total — v1.1 97,589, v1.2 [b]46,257[/b] (−52.6% vs v1.1)
+[/list]
+Compared with Vanilla, v1.2 reduced average frame time by 27.8% and global 1% low frame time by 64.2%. The longest Autonomy.Update call fell from 5,782 ms in v1.1 to 2,120 ms in v1.2. These runs measure the full preset and cannot isolate the effect of a single switch.
+
+[url=https://github.com/costagus/TS3-CoreBridge/blob/main/release/branding/benchmark_v1_2.svg]View the v1.2 benchmark[/url] (gallery image 6)
 
 [b][u]Key Features[/u][/b]
 [list]
@@ -12,10 +31,10 @@ In our apples-to-apples 3-minute Isla Paradiso comparison (same frozen heavy sav
 [*][b]Houseboat & Boat Fixes:[/b] Stops broken port reassignment after a failed houseboat departure ([i]LeavePort[/i]) and skips unnecessary land-based turning tests for eligible NPCs seated in boats.
 [*][b]Lower GC Churn:[/b] Eliminates unnecessary temporary list allocations for empty delayed-buff and opportunity queues, simplifies motive display updates, skips redundant weather-scoring allocations, and reuses follower lookups across adjacent route callbacks.
 [*][b]Soft Alarm Budgeting:[/b] Busy lots share a soft dispatch budget (~15.6 ms per simulation tick) so alarm bursts spread across frames.
-[*][b]100% Configurable:[/b] All 14 verified optimizations have independent toggles in [i]corebridge_patches.json[/i].
+[*][b]100% Configurable:[/b] All 18 optimizations have independent toggles in [i]corebridge_patches.json[/i].
 [/list]
 
-[b][u]Real Benchmarks (Isla Paradiso, Speed 3, 3 Minutes)[/u][/b]
+[b][u]v1.0 benchmarks (Isla Paradiso, Speed 3, 3 Minutes)[/u][/b]
 Tested on the exact same frozen heavy Isla Paradiso save (lower is better):
 [list]
 [*][b]Average Frame-Time Interval:[/b] 59.95 ms -> [b]47.10 ms (-21.4% / ~+27% FPS est.)[/b]
@@ -56,7 +75,7 @@ Original game files are never modified (assemblies are patched in memory with a 
 [b]Easy Install (Recommended):[/b]
 [list=1]
 [*]Close The Sims 3 and Launcher, and back up your saves.
-[*]Extract [i]TS3_CoreBridge_SimFluidity_v1.0.zip[/i] to a folder outside the game.
+[*]Extract [i]TS3_CoreBridge_SimFluidity_v1.2.zip[/i] to a folder outside the game.
 [*]Double-click [b]Install_SimFluidity.bat[/b] — it auto-detects your Steam/EA App/Retail game folder and Mods folder, and preserves any existing ASI loader ([i]version.dll[/i]).
 [*]To uninstall cleanly at any time, run [b]Uninstall_SimFluidity.bat[/b].
 [/list]

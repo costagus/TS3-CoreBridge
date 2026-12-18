@@ -1,14 +1,35 @@
 ![TS3 CoreBridge + SimFluidity v1.0 — Simulation & Routing Optimizer for The Sims 3](branding/banner_corebridge_simfluidity_v1.svg)
 
-# TS3 CoreBridge — SimFluidity v1.0
+# TS3 CoreBridge — SimFluidity v1.2
 
 **Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3**
 
 If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, SimFluidity targets some of the work behind those pauses. It spaces out idle NPC updates, gives Sims a break from repeatedly planning failed routes and fixes a houseboat problem that can leave a boat linked to the wrong port.
 
-In our three-minute Isla Paradiso comparison, the average interval fell from **59.95 to 47.10 ms**. The slowest 1% averaged **610.7 ms**, down from **1,689.3 ms**. The longest pause still lasted just over two seconds.
+With ErrorTrap v100, Overwatch v123 and MasterController v135 installed, average frame time fell from 50.36 ms in v1.1 to 43.27 ms in v1.2. The 95th percentile fell from 113.71 ms to 77.08 ms.
 
-**Download** `TS3_CoreBridge_SimFluidity_v1.0.zip` · **Platform** Windows x64 · **Audited game build** 1.67.2.024037 · **Preset** 14 optimizations enabled
+**Download** `TS3_CoreBridge_SimFluidity_v1.2.zip` · **Platform** Windows x64 · **Audited game build** 1.67.2.024037 · **Preset** 18 optimizations enabled
+
+## SimFluidity v1.2 with NRaas (revision 7)
+
+- `nonResidentialLotScanSkip` — Skip the nearby lot scan when the outdoor score cannot use its results on a non-residential lot.
+- `boundedEnvironmentScores` — Keep only the highest outdoor scores that can contribute under the current tuning. Preserve ties and the original order of addition.
+- `alarmCatchUp` — Advance overdue repeating alarms directly to the first scheduled tick at or after the current time.
+- `reactionRoomShortCircuit` — Skip both visibility checks when the room test already rules out a reaction.
+
+Both versions ran for three minutes at Speed 3 on the same Isla Paradiso save (baseline_isla_A) with the three NRaas mods above. Times are in milliseconds. Lower is better.
+
+![Isla Paradiso at Speed 3 with NRaas](branding/benchmark_v1_2.svg)
+
+| Metric (ms) | Vanilla | v1.1 + NRaas | v1.2 + NRaas | vs v1.1 |
+|---|---:|---:|---:|---:|
+| Average frame time | 59.95 | 50.36 | 43.27 | −14.1% |
+| 1% low (global) | 1,689.3 | 791.9 | 605.15 | −23.6% |
+| P95 frame time | — | 113.71 | 77.08 | −32.2% |
+| CalculateSimEnvironmentScore total | — | 1,271.7 | 352.07 | −72.3% |
+| Autonomy.Update total | — | 97,589 | 46,257 | −52.6% |
+
+Compared with Vanilla, v1.2 reduced average frame time by 27.8% and global 1% low frame time by 64.2%. The longest Autonomy.Update call fell from 5,782 ms in v1.1 to 2,120 ms in v1.2. These runs measure the full preset and cannot isolate the effect of a single switch.
 
 ## Features
 
@@ -19,7 +40,7 @@ In our three-minute Isla Paradiso comparison, the average interval fell from **5
 - **Alarm scheduling.** Busy lots share a soft dispatch budget of about 15.6 ms per simulation tick. A single long callback can still exceed that budget. Some alarms may run later.
 - **Independent controls.** Each feature has a specific code path and an off switch. The release keeps the game's autonomy clock and the full event dispatch system.
 
-## Real benchmarks
+## v1.0 benchmarks
 
 **Test G** compared the same heavy Isla Paradiso save at Speed 3 for three minutes per configuration. Lower times are better. The changes below describe the complete preset, so they cannot establish how much any one toggle contributed.
 
@@ -50,7 +71,7 @@ In v1.1 the patcher groups related IL changes into modules and checks method lay
 
 Use a **64-bit Windows PC** running the 32-bit Windows edition of The Sims 3. Install the [.NET 8 Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0) for the patcher and the [Microsoft Visual C++ v14 Redistributable for x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) for the native plug-in. The dashboard and .NET SDK are optional.
 
-The installer can locate Steam, EA App, Origin and retail folders. The original v1.0 release checks assembly hashes from **1.67.2.024037**. The v1.1 compatibility results above apply to the development build. There is no native Mac build.
+The installer can locate Steam, EA App, Origin and retail folders. The original v1.0 release checks assembly hashes from **1.67.2.024037**. There is no native Mac build.
 
 | Existing setup | What to do |
 |---|---|
@@ -88,7 +109,7 @@ The two small files in `CoreBridge.Patcher\refs` contain only type information g
 
 ## Configuration guide
 
-Close the game, make a backup and edit **Game\Bin\corebridge_patches.json**. Save as UTF-8 without BOM. Use lowercase JSON booleans and keep `simFluidityRevision` at 5. Restart after each change. The new configuration gets its own cache key.
+Close the game, make a backup and edit **Game\Bin\corebridge_patches.json**. Save as UTF-8 without BOM. Use lowercase JSON booleans and keep `simFluidityRevision` at 7. Restart after each change. The new configuration gets its own cache key.
 
 | Setting | Default | What it controls |
 |---|---:|---|
@@ -106,6 +127,10 @@ Close the game, make a backup and edit **Game\Bin\corebridge_patches.json**. Sav
 | `routeCallbackFollowerReuse` | true | Reuses a follower lookup within each route callback. |
 | `emptyDelayedBuffsSkip` | true | Skips copying an empty delayed-buff list. Active buffs still update. |
 | `emptyOpportunitiesSkip` | true | Skips empty queues while preserving travel callbacks and rejection expiry. |
+| `nonResidentialLotScanSkip` | true | Skips the unused lot scan on non-residential lots. |
+| `boundedEnvironmentScores` | true | Limits outdoor sorting when tuning permits a cutoff. |
+| `alarmCatchUp` | true | Computes the next due tick for overdue repeating alarms. |
+| `reactionRoomShortCircuit` | true | Skips visibility checks after a failed room test. |
 
 To restore the original NPC wake-up schedule, set both `lowLodSleepTicks` to `0` and `lowLodSleepJitter` to `false`. Leave the 24 probes and assembly list intact. The top-level `enabled` switch controls assembly patching. Turning it off leaves the installed plug-in and managed package on disk.
 
