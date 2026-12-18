@@ -8,7 +8,7 @@ $templates = Join-Path $PSScriptRoot 'release_v1'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $release = Join-Path $root 'release'
-$name = 'TS3_CoreBridge_SimFluidity_v1.1'
+$name = 'TS3_CoreBridge_SimFluidity_v1.2'
 $bundle = Join-Path $release $name
 $zip = "$bundle.zip"
 $patcher = Join-Path $root 'src\CoreBridge.Patcher'
@@ -30,7 +30,7 @@ foreach ($leaf in 'README.txt','THIRD_PARTY_NOTICES.txt','scripts\common.ps1',
 $public = @(
     'MOD_PAGE_EN.md', 'branding\corebridge_logo.svg', 'branding\simfluidity_badge.svg',
     'branding\banner_corebridge_simfluidity_v1.svg', 'branding\benchmark_isla_paradiso.svg',
-    'branding\benchmark_v1_1_nraas.svg'
+    'branding\benchmark_v1_1_nraas.svg', 'branding\benchmark_v1_2.svg'
 )
 function Assert-VectorAsset([string]$Path) {
     $source = [IO.File]::ReadAllText($Path, $utf8)
@@ -80,7 +80,7 @@ if ([Text.Encoding]::ASCII.GetString($dbpf,0,4) -ne 'DBPF') { throw 'Invalid Man
 # Retain original formatting, numeric types and the probe definitions.
 $json = [IO.File]::ReadAllText("$patcher\corebridge_patches.json", $utf8)
 $dev = $json | ConvertFrom-Json
-if ($dev.simFluidityRevision -ne 6 -or $dev.lowLodSleepTicks -ne 0) { throw 'Expected revision 6 and the development sleep setting to be off.' }
+if ($dev.simFluidityRevision -ne 7 -or $dev.lowLodSleepTicks -ne 0) { throw 'Expected revision 7 and the development sleep setting to be off.' }
 $json = $json -replace '("lowLodSleepTicks"\s*:\s*)0\b','${1}15'
 foreach ($key in $toggleNames) {
     if ($dev.$key -isnot [bool] -or $dev.$key) { throw "Expected $key to be off in the development manifest." }
@@ -93,7 +93,7 @@ $generated["$bin\corebridge_patches.json"] = $json
 foreach ($action in 'Install','Uninstall') {
     $scriptName = $action.ToLowerInvariant() + '_simfluidity.ps1'
     $generated["$($action)_SimFluidity.bat"] = (@(
-        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v1.1 - $action",
+        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v1.2 - $action",
         ('"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\' + $scriptName + '" %*'),
         'set "status=%ERRORLEVEL%"','if not "%status%"=="0" echo Setup stopped. Review the message above.',
         'if "%~1"=="" echo Press any key to close this window.',
@@ -161,6 +161,6 @@ try {
 }
 $digest = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$zip.sha256", "$digest  $name.zip" + [Environment]::NewLine, $utf8)
-Write-Host "Verified $($relative.Count) ZIP entries, revision 6, 14 optimizations on, 24 probes, UTF-8 without BOM."
+Write-Host "Verified $($relative.Count) ZIP entries, revision 7, 18 optimizations on, 24 probes, UTF-8 without BOM."
 Write-Host "Release  $zip"
 Write-Host "SHA-256  $digest"

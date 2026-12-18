@@ -11,7 +11,8 @@ $toggleNames = @(
     'lowLodSleepJitter', 'motiveLerp', 'rainHail', 'offCameraRouteFailSkip',
     'houseboatHelmLeavePortFix', 'boatTurnJigSkip', 'lotReactionsIdleSkip',
     'routeStormBackoff', 'alarmFrameBudget', 'routePlanStormBreaker',
-    'routeCallbackFollowerReuse', 'emptyDelayedBuffsSkip', 'emptyOpportunitiesSkip'
+    'routeCallbackFollowerReuse', 'emptyDelayedBuffsSkip', 'emptyOpportunitiesSkip',
+    'nonResidentialLotScanSkip', 'boundedEnvironmentScores', 'alarmCatchUp', 'reactionRoomShortCircuit'
 )
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $receiptFile = 'CoreBridge.SimFluidity.install.json'
@@ -23,16 +24,16 @@ function Assert-ReleaseConfig([byte[]]$Bytes) {
         throw 'The release JSON must be UTF-8 without a byte order mark.'
     }
     $cfg = $utf8.GetString($Bytes) | ConvertFrom-Json
-    if ($cfg.simFluidityRevision -ne 6 -or $cfg.lowLodSleepTicks -ne 15 -or
-        !$cfg.enabled -or $cfg.probes.Count -ne 24 -or
+    if ($cfg.simFluidityRevision -ne 7 -or $cfg.lowLodSleepTicks -ne 15 -or
+        $cfg.enabled -isnot [bool] -or !$cfg.enabled -or $cfg.probes.Count -ne 24 -or
         ($cfg.probes.probeId -join ',') -ne (1..24 -join ',') -or
         @($cfg.probes | Where-Object { $_.enabled -isnot [bool] -or !$_.enabled }).Count) {
-        throw 'Expected revision 6, a 15-tick base and 24 enabled probes.'
+        throw 'Expected revision 7, a 15-tick base and 24 enabled probes.'
     }
     foreach ($name in $toggleNames) {
         if ($cfg.$name -isnot [bool] -or !$cfg.$name) { throw "Expected $name to be enabled." }
     }
-    if (@($cfg.PSObject.Properties | Where-Object { $_.Value -is [bool] }).Count -ne 14) {
+    if (@($cfg.PSObject.Properties | Where-Object { $_.Value -is [bool] }).Count -ne 18) {
         throw 'Unexpected release toggle count.'
     }
 }

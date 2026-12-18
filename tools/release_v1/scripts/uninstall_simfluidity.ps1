@@ -2,7 +2,7 @@
 param([string]$TargetGameDir, [string]$TargetDocsDir)
 . "$PSScriptRoot\common.ps1"
 
-Write-Host 'TS3 CoreBridge  |  SimFluidity v1.0  |  Uninstall' -ForegroundColor Cyan
+Write-Host 'TS3 CoreBridge  |  SimFluidity v1.2  |  Uninstall' -ForegroundColor Cyan
 $folders = Resolve-InstallFolders $TargetGameDir $TargetDocsDir $true
 $bin = $folders.Bin
 $receipt = Join-Path $bin $receiptFile
@@ -13,7 +13,7 @@ if (![IO.File]::Exists($receipt)) {
     return
 }
 $record = [IO.File]::ReadAllText($receipt, $utf8) | ConvertFrom-Json
-if ($record.Product -ne 'TS3 CoreBridge SimFluidity v1.0' -or $record.Bin -ne $bin -or
+if ($record.Product -notin @('TS3 CoreBridge SimFluidity v1.0','TS3 CoreBridge SimFluidity v1.2') -or $record.Bin -ne $bin -or
     $record.Player -ne $folders.Player -or $record.InstalledProxy -isnot [bool]) {
     throw 'The installation record does not match these folders. Select the original game and player folders.'
 }

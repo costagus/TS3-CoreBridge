@@ -1,4 +1,4 @@
-TS3 CoreBridge — SimFluidity v1.0
+TS3 CoreBridge — SimFluidity v1.2
 Simulation and routing improvements for The Sims 3 on Windows
 
 BEFORE YOU START
@@ -38,10 +38,10 @@ Read Manual_Install\Optional_ASI_Loader\READ_ME_FIRST.txt before using it.
 Stop at any file conflict. Do not mix manual and automatic installations.
 
 CONFIGURATION AND REMOVAL
-All 14 optimizations ship on. With the game closed, back up and edit
+All 18 optimizations ship on. With the game closed, back up and edit
 Game\Bin\corebridge_patches.json in UTF-8 without BOM. Set a toggle to
 false to disable it. To restore normal NPC sleep, set lowLodSleepTicks
-to 0 AND lowLodSleepJitter to false. Keep revision 5 and the 24 probes.
+to 0 AND lowLodSleepJitter to false. Keep revision 7 and the 24 probes.
 Restart after edits. The first load rebuilds the cache.
 
 Close the game and run Uninstall_SimFluidity.bat for automatic installs.

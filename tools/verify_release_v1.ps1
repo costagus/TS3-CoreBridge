@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path -Parent $PSScriptRoot
-$zip = Join-Path $root 'release\TS3_CoreBridge_SimFluidity_v1.1.zip'
+$zip = Join-Path $root 'release\TS3_CoreBridge_SimFluidity_v1.2.zip'
 if ((Get-FileHash -LiteralPath $zip).Hash -ne ([IO.File]::ReadAllText("$zip.sha256") -split '\s+')[0]) {
     throw 'ZIP checksum mismatch.'
 }

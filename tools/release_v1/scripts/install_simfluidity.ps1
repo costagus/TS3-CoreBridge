@@ -3,7 +3,7 @@
 param([string]$TargetGameDir, [string]$TargetDocsDir)
 . "$PSScriptRoot\common.ps1"
 
-Write-Host 'TS3 CoreBridge  |  SimFluidity v1.0  |  Install' -ForegroundColor Cyan
+Write-Host 'TS3 CoreBridge  |  SimFluidity v1.2  |  Install' -ForegroundColor Cyan
 $folders = Resolve-InstallFolders $TargetGameDir $TargetDocsDir $false
 $bin = $folders.Bin
 $map = Get-PayloadMap $folders
@@ -90,7 +90,7 @@ try {
         Write-Host "Installed  $dest"
     }
     $record = [ordered]@{
-        Product='TS3 CoreBridge SimFluidity v1.0'; Bin=$bin; Player=$folders.Player
+        Product='TS3 CoreBridge SimFluidity v1.2'; Bin=$bin; Player=$folders.Player
         InstalledUtc=[DateTime]::UtcNow.ToString('o'); InstalledProxy=$proxy; ExistingMarkers=$found
         Files=$installed; CreatedFolders=$created; CacheExisted=$cacheExisted; CacheBefore=$previousCache
     }
