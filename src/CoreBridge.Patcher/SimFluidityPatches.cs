@@ -37,12 +37,16 @@ internal static class SimFluidityPatches
         ApplyIf(options.HouseboatHelmLeavePortFix, "houseboatHelmLeavePortFix", HouseboatPatches.PatchLeavePort);
         ApplyIf(options.BoatTurnJigSkip, "boatTurnJigSkip", HouseboatPatches.PatchBoatTurnJig);
         ApplyIf(options.LotReactionsIdleSkip, "lotReactionsIdleSkip", LotPatches.PatchLotReactions);
+        ApplyIf(options.AlarmCatchUp, "alarmCatchUp", AlarmPatches.PatchAlarmCatchUp);
+        ApplyIf(options.BoundedEnvironmentScores, "boundedEnvironmentScores", EnvironmentScorePatches.PatchBoundedScores);
         ApplyIf(options.AlarmFrameBudget, "alarmFrameBudget",
             m => AlarmPatches.PatchAlarmBudget(m, NativeStubEmitter.EnsureNativeStub(m, resolver)));
         ApplyIf(options.RouteCallbackFollowerReuse, "routeCallbackFollowerReuse", RoutingPatches.PatchRouteCallbacks);
         ApplyIf(options.EmptyDelayedBuffsSkip, "emptyDelayedBuffsSkip", GcChurnPatches.PatchDelayedBuffs);
         ApplyIf(options.EmptyOpportunitiesSkip, "emptyOpportunitiesSkip", GcChurnPatches.PatchOpportunities);
         ApplyIf(options.RoutePlanStormBreaker, "routePlanStormBreaker (gameplay)", PlanHistoryPatches.PatchPlanHistory);
+        ApplyIf(options.NonResidentialLotScanSkip, "nonResidentialLotScanSkip", LotScanPatches.PatchNonResidentialScan);
+        ApplyIf(options.ReactionRoomShortCircuit, "reactionRoomShortCircuit", ReactionPatches.PatchRoomShortCircuit);
         return applied;
     }
 }

@@ -47,7 +47,7 @@ public sealed class ProbeDefinition
 public sealed class PatchManifest
 {
     // Bump the JSON too. Both caches hash the original manifest bytes.
-    private const int CurrentRevision = 6;
+    private const int CurrentRevision = 7;
 
     [JsonPropertyName("simFluidityRevision")]
     public int SimFluidityRevision { get; set; } = CurrentRevision;
@@ -94,6 +94,21 @@ public sealed class PatchManifest
     [JsonPropertyName("emptyOpportunitiesSkip")]
     public bool EmptyOpportunitiesSkip { get; set; }
 
+    [JsonPropertyName("nonResidentialLotScanSkip")]
+    public bool NonResidentialLotScanSkip { get; set; }
+
+    [JsonPropertyName("boundedEnvironmentScores")]
+    public bool BoundedEnvironmentScores { get; set; }
+
+    [JsonPropertyName("alarmCatchUp")]
+    public bool AlarmCatchUp { get; set; }
+
+    [JsonPropertyName("reactionRoomShortCircuit")]
+    public bool ReactionRoomShortCircuit { get; set; }
+
+    internal bool HasWave6 => NonResidentialLotScanSkip || BoundedEnvironmentScores ||
+        AlarmCatchUp || ReactionRoomShortCircuit;
+
     internal bool HasWave5 => RouteCallbackFollowerReuse || EmptyDelayedBuffsSkip || EmptyOpportunitiesSkip;
 
     internal bool HasWave4 => LowLodSleepJitter || RoutePlanStormBreaker;
@@ -136,7 +151,7 @@ public sealed class PatchManifest
         }
 
         // Revision 2 with offCameraRouteFailSkip could reuse the instant-return cache.
-        int minimumRevision = manifest.HasWave5 ? 5 : manifest.HasWave4 ? 4 : manifest.HasWave3 || manifest.OffCameraRouteFailSkip ? 3 :
+        int minimumRevision = manifest.HasWave6 ? 7 : manifest.HasWave5 ? 5 : manifest.HasWave4 ? 4 : manifest.HasWave3 || manifest.OffCameraRouteFailSkip ? 3 :
             manifest.HasWave2 ? 2 : 1;
         if (manifest.SimFluidityRevision < minimumRevision || manifest.SimFluidityRevision > CurrentRevision)
         {

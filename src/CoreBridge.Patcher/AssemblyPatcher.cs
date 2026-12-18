@@ -25,7 +25,7 @@ public static class AssemblyPatcher
     {
         bool optimize = manifest.Enabled &&
             (manifest.LowLodSleepTicks != 0 || manifest.MotiveLerp || manifest.RainHail ||
-             manifest.HasWave2 || manifest.HasWave3 || manifest.HasWave4 || manifest.HasWave5);
+             manifest.HasWave2 || manifest.HasWave3 || manifest.HasWave4 || manifest.HasWave5 || manifest.HasWave6);
         try
         {
             return PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, optimize);

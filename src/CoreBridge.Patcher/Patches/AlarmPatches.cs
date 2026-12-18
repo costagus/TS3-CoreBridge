@@ -11,6 +11,102 @@ internal static class AlarmPatches
 {
     internal const string AlarmManager = Gameplay + "Utilities.AlarmManager";
 
+    // The original first addition is cheap. Only enter this path if another period is due.
+    private static long CatchUp(long due, long now, long period)
+    {
+        if (period <= 0 || due >= now || (due < 0 && now > long.MaxValue + due))
+            return due;
+
+        long steps = 1 + (now - due - 1) / period;
+        if (steps > long.MaxValue / period)
+            return due;
+        long advance = steps * period;
+        return due > long.MaxValue - advance ? due : due + advance;
+    }
+
+    internal static void PatchAlarmCatchUp(ModuleDefinition module)
+    {
+        const string clock = Gameplay + "Utilities.SimClock";
+        const string date = Gameplay + "Utilities.DateAndTime";
+        const string timer = AlarmManager + "/Timer";
+        const string unit = Gameplay + "Utilities.TimeUnit";
+        const string queue = "Sims3.Collections.PriorityQueue";
+        var owner = module.RequireType(AlarmManager);
+        var body = InstanceMethod(owner, "Simulate", "System.Void").Body;
+        body.SimplifyMacros();
+        var code = body.Instructions;
+        var convert = code.Single(i => Calls(i, clock, "ConvertToTicks"));
+        int start = code.IndexOf(convert) - 4;
+        if (start < 5 || start + 32 > code.Count)
+            throw new InvalidDataException("Incomplete repeating timer block.");
+
+        var block = code.Skip(start).Take(32).ToArray();
+        Code[] expected =
+        {
+            Code.Ldloc, Code.Ldfld, Code.Ldloc, Code.Callvirt, Code.Call, Code.Stloc,
+            Code.Ldloc, Code.Ldflda, Code.Ldfld, Code.Ldloc, Code.Add, Code.Stloc, Code.Br,
+            Code.Ldloc, Code.Ldloc, Code.Add, Code.Stloc,
+            Code.Ldloc, Code.Ldloca, Code.Ldfld, Code.Blt,
+            Code.Ldloc, Code.Ldloc, Code.Newobj, Code.Stfld,
+            Code.Ldarg, Code.Ldfld, Code.Ldloc, Code.Ldflda, Code.Ldfld, Code.Ldloc, Code.Callvirt
+        };
+        bool Same(params int[] indices) => indices.All(i => block[i].Operand == block[indices[0]].Operand);
+        if (!block.Select(i => i.OpCode.Code).SequenceEqual(expected) ||
+            !Same(0, 2, 6, 21, 27, 30) || !Same(5, 9, 14) || !Same(11, 13, 16, 17, 22) ||
+            !Same(7, 24, 28) || !Same(8, 19, 29) ||
+            block[12].Operand != block[17] || block[20].Operand != block[13] ||
+            code[start - 1].OpCode != OpCodes.Brfalse || !Calls(code[start - 4], timer, "get_Repeating") ||
+            code[start - 5].Operand != block[0].Operand ||
+            block[0].Operand is not VariableDefinition { VariableType.FullName: timer } alarm ||
+            block[1].Operand is not FieldReference { DeclaringType.FullName: timer, Name: "RepeatLength", FieldType.MetadataType: MetadataType.Single } ||
+            block[3].Operand is not MethodReference { FullName: unit + " " + timer + "::get_UnitOfTime()" } ||
+            convert.Operand is not MethodReference { FullName: "System.Int64 " + clock + "::ConvertToTicks(System.Single," + unit + ")" } ||
+            block[5].Operand is not VariableDefinition { VariableType.MetadataType: MetadataType.Int64 } period ||
+            block[11].Operand is not VariableDefinition { VariableType.MetadataType: MetadataType.Int64 } next ||
+            period == next || block[7].Operand is not FieldReference { DeclaringType.FullName: timer, Name: "AlarmDateAndTime", FieldType.FullName: date } ||
+            block[8].Operand is not FieldReference { DeclaringType.FullName: date, Name: "Ticks", FieldType.MetadataType: MetadataType.Int64 } ticks ||
+            block[18].Operand is not VariableDefinition { VariableType.FullName: date } now ||
+            code[0].OpCode != OpCodes.Call || code[0].Operand is not MethodReference { FullName: date + " " + clock + "::CurrentTime()" } ||
+            code[1].OpCode != OpCodes.Stloc || code[1].Operand != now ||
+            block[23].Operand is not MethodReference { FullName: "System.Void " + date + "::.ctor(System.Int64)" } ||
+            block[25].Operand != body.ThisParameter ||
+            block[26].Operand is not FieldReference { DeclaringType.FullName: AlarmManager, Name: "mTimerQueue", FieldType.FullName: queue } ||
+            block[31].Operand is not MethodReference { FullName: "System.Void " + queue + "::Add(System.Int64,System.Object)" })
+            throw new InvalidDataException("Unexpected repeating alarm loop.");
+
+        var catchUp = GameplayKernel.Emit(owner, typeof(AlarmPatches), nameof(CatchUp));
+        var il = body.GetILProcessor();
+        var stock = block[12];
+        var commit = block[21];
+        void Insert(Instruction i) => il.InsertBefore(stock, i);
+        Insert(il.Create(OpCodes.Ldloc, next));
+        Insert(il.Create(OpCodes.Ldloca, now));
+        Insert(il.Create(OpCodes.Ldfld, ticks));
+        Insert(il.Create(OpCodes.Bge, commit));
+
+        // Returning the original due tick requests EA's unmodified loop, including bad periods.
+        var due = new VariableDefinition(module.TypeSystem.Int64);
+        body.Variables.Add(due);
+        Insert(il.Create(OpCodes.Ldloc, alarm));
+        Insert(il.Create(OpCodes.Ldflda, (FieldReference)block[7].Operand));
+        Insert(il.Create(OpCodes.Ldfld, ticks));
+        Insert(il.Create(OpCodes.Dup));
+        Insert(il.Create(OpCodes.Stloc, due));
+        Insert(il.Create(OpCodes.Ldloca, now));
+        Insert(il.Create(OpCodes.Ldfld, ticks));
+        Insert(il.Create(OpCodes.Ldloc, period));
+        Insert(il.Create(OpCodes.Call, catchUp));
+        Insert(il.Create(OpCodes.Dup));
+        Insert(il.Create(OpCodes.Ldloc, due));
+        var success = il.Create(OpCodes.Stloc, next);
+        Insert(il.Create(OpCodes.Bne_Un, success));
+        Insert(il.Create(OpCodes.Pop));
+        Insert(il.Create(OpCodes.Br, stock));
+        Insert(success);
+        Insert(il.Create(OpCodes.Br, commit));
+        body.OptimizeMacros();
+    }
+
     internal static void PatchAlarmBudget(ModuleDefinition module, NativeStubMethods stub)
     {
         var manager = module.RequireType(AlarmManager);

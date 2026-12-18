@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "simFluidityRevision": 6,
+  "simFluidityRevision": 7,
   "lowLodSleepTicks": 0,
   "motiveLerp": false,
   "rainHail": false,
@@ -16,6 +16,10 @@
   "routeCallbackFollowerReuse": false,
   "emptyDelayedBuffsSkip": false,
   "emptyOpportunitiesSkip": false,
+  "nonResidentialLotScanSkip": false,
+  "boundedEnvironmentScores": false,
+  "alarmCatchUp": false,
+  "reactionRoomShortCircuit": false,
   "targetAssemblies": [
     "ScriptCore.dll",
     "Sims3GameplaySystems.dll"
