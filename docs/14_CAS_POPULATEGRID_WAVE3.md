@@ -42,7 +42,15 @@ The filter optimization assumes content metadata is stable within one synchronou
 
 ## Probe map
 
-IDs 1–30 retain their meaning. All new probes time only clothing call sites. 31 and 32 wrap calls from PopulateGrid. Probe 32 enters a thread-local, nonpersistent depth counter restored in finally. Nested probes 33–54 emit samples only on that synchronous stack. Reentrant work on the same stack can contribute to inclusive times. Deferred callbacks still execute. The public ItemGrid.BeginPopulating body remains unchanged. Timing uses a guarded copy for clothing to isolate its three end-of-batch call sites.
+IDs 1–30 retain their meaning. All new probes time only clothing call sites. 31 and 32 wrap calls from PopulateGrid. Probe 32 increments a nonpersistent static depth counter and decrements it in finally. Probes 33–54 sample while the counter is positive. This assumes serialized CAS UI callbacks. Reentrant work contributes to inclusive times. Concurrent callbacks from a mod could contaminate timings. The counter never controls game logic. Deferred callbacks still execute. The public ItemGrid.BeginPopulating body remains unchanged. Timing uses a guarded copy for clothing to isolate its three end-of-batch call sites.
+
+### December 20 crash investigation
+
+In the 13:33:38 Test A dump, EIP was 0x00EBAB5B, EAX was zero and the faulting read was 0x40. In TS3W.exe (SHA-256 `10B2423E2368E161774462B0EF1960231AD0AF298D564A7BB6A6E78C5E880609`), 0x00EBAB55 calls KERNEL32!TlsGetValue through IAT slot 0x00F95208. The next instruction reads [eax+0x40] before indexing the static storage table. The null pointer is the TLS lookup result. The dump does not establish why it was null or provide the managed field name.
+
+The raw stack gives return address 0x00E56DF9 and argument 0x0100002C (block 0, offset 0x2C). The resolver at 0x00EBAB30 takes this path after a nonzero lookup at 0x00E56DE7. The zero lookup path uses ordinary static storage at 0x00E56DFE. The outer return addresses 0x00E5A48E and 0x00E5A668 follow calls to 0x00E53EB0 and 0x00E59FD0 respectively.
+
+The 13:29 cache contained exactly one ThreadStatic field across the three patched images, CASClothingCategory.CoreBridge_GridDepth. The 02:19 cache contained none. CASMakeup instruction listings matched between runs. This makes the scope field the leading suspect, without proving which field triggered the fault. The verifier rejects injected thread statics and checks receiver signatures, dispatch and cleanup. Retest full-face makeup in a fresh process before interpreting benchmark results.
 
 | ID | Operation | Parent / interpretation |
 |---|---|---|
