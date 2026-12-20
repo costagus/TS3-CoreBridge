@@ -2,6 +2,29 @@
   <title id="cas-title">CAS Index v1.0</title>
   <desc id="cas-description">A crystal clasp on a white hanger above two index tabs, inside a blue glass badge.</desc>
   <defs>
+    <linearGradient id="cas-shade" x2="0" y2="1">
+      <stop stop-color="#042451" stop-opacity=".36"/>
+      <stop offset=".1" stop-color="#083772" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#07437b" stop-opacity="0"/>
+      <stop offset=".955" stop-color="#063054" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#c6ffff" stop-opacity=".43"/>
+    </linearGradient>
+    <radialGradient id="cas-mist" cx=".5" cy=".46" r=".5">
+      <stop stop-color="#f8ffcf" stop-opacity=".55"/>
+      <stop offset=".64" stop-color="#69e6ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#43f8fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cas-shine" cx=".52" cy="0" r=".89">
+      <stop stop-color="white" stop-opacity=".78"/>
+      <stop offset=".47" stop-color="#e8f7ff" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#d9fbff" stop-opacity=".04"/>
+    </radialGradient>
+    <linearGradient id="cas-porcelain" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".39" stop-color="#f9fcff"/>
+      <stop offset=".78" stop-color="#e3eef6"/>
+      <stop offset="1" stop-color="#adcce1"/>
+    </linearGradient>
     <filter id="cas-lift" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
       <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#062F54" flood-opacity="0.32"/>
     </filter>
@@ -14,7 +37,7 @@
     <linearGradient id="cas-rim" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF"/>
       <stop offset=".36" stop-color="#F8FFFF" stop-opacity=".99"/>
-      <stop offset=".78" stop-color="#C8E1EA"/>
+      <stop offset=".78" stop-color="#b6cfdd"/>
       <stop offset=".93" stop-color="#F3FDFF"/>
       <stop offset="1" stop-color="#A5C1CE"/>
     </linearGradient>
@@ -37,9 +60,9 @@
       <stop offset="1" stop-color="#15C99E"/>
     </linearGradient>
     <linearGradient id="cas-g1" x2="0" y2="1">
-      <stop offset="0" stop-color="#FAFFB2"/>
-      <stop offset="0.5" stop-color="#B7F443"/>
-      <stop offset="1" stop-color="#83DC17"/>
+      <stop offset="0" stop-color="#ffffbe"/>
+      <stop offset="0.5" stop-color="#b9ed54"/>
+      <stop offset="1" stop-color="#98da30"/>
     </linearGradient>
     <linearGradient id="cas-g2" x2="1" y2="1">
       <stop offset="0" stop-color="#E0FF87"/>
@@ -48,20 +71,20 @@
     </linearGradient>
     <linearGradient id="cas-g3" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#CEFF63"/>
-      <stop offset="0.5" stop-color="#5ADB23"/>
+      <stop offset="0.5" stop-color="#6dcc36"/>
       <stop offset="1" stop-color="#0A9935"/>
     </linearGradient>
     <linearGradient id="cas-g4" x2="0" y2="1">
-      <stop offset="0" stop-color="#67D926"/>
+      <stop offset="0" stop-color="#58b92d"/>
       <stop offset="0.5" stop-color="#167734"/>
       <stop offset="1" stop-color="#004D34"/>
     </linearGradient>
     <linearGradient id="cas-g5" x2="1" y2="1">
-      <stop offset="0" stop-color="#42BA19"/>
+      <stop offset="0" stop-color="#42a42f"/>
       <stop offset="1" stop-color="#015529"/>
     </linearGradient>
     <linearGradient id="cas-g6" x2="0" y2="1">
-      <stop offset="0" stop-color="#99E532"/>
+      <stop offset="0" stop-color="#9bd846"/>
       <stop offset="0.5" stop-color="#2B9F15"/>
       <stop offset="1" stop-color="#056633"/>
     </linearGradient>
@@ -73,8 +96,12 @@
       <path d="M-34 0H-16L0 66Z" fill="url(#cas-g4)"/>
       <path d="M34 0H16L0 66Z" fill="url(#cas-g5)"/>
       <path d="M-17 0H17L0 66Z" fill="url(#cas-g6)"/>
-      <path d="M0-66-15 0-5 0 11-22Z" fill="white" opacity=".32"/>
+      <path d="M0-66-16 0-2 0 12-17Z" fill="white" opacity=".32"/>
       <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+      <path d="M0-65-16 0-32 0-13 -11Z" fill="white" opacity=".19"/>
+      <path d="M0-65 16 0H32L16-12Z" fill="#045138" opacity=".13"/>
+      <path d="M-16 0 0 64 16 0 0 44Z" fill="#003d24" opacity=".23"/>
+      <path d="M-16 0H16L0-1.5Z" fill="#f5ffb2" opacity=".86"/>
     </g>
     <radialGradient id="cas-pearl">
       <stop offset="0" stop-color="#E1FFFF" stop-opacity=".02"/>
@@ -125,19 +152,24 @@
     <g id="cas-glass">
       <rect x="16" y="15" width="788" height="222" rx="111" fill="url(#cas-rim)" stroke="#7DADCA" stroke-opacity=".46" stroke-width="1.5"/>
       <rect x="24" y="23" width="772" height="206" rx="103" fill="url(#cas-aqua)" stroke="url(#cas-innerLine)" stroke-width="2"/>
-      <path d="M47 99C47 61 83 29 132 29H691C740 29 774 56 765 91 758 116 740 128 706 128Q392 120 105 128C67 129 47 119 47 99" fill="url(#cas-specular)" opacity=".84"/>
+      <rect x="25" y="24" width="770" height="204" rx="102" fill="url(#cas-shade)"/>
+      <path d="M47 99C47 61 83 29 132 29H691C740 29 774 56 765 91 758 116 740 128 706 128Q392 120 105 128C67 129 47 119 47 99" fill="url(#cas-specular)" opacity=".77"/>
       <path d="M56 74Q81 28 135 28H686Q741 28 761 65C740 42 713 34 680 34H139Q85 33 56 74" fill="#ECFFFF" opacity=".55"/>
       <path d="M30 140C44 207 84 222 133 222H690C752 222 785 179 789 136 778 187 746 215 685 215Q349 219 140 215C78 215 44 193 30 140" fill="url(#cas-bottom)" opacity=".54"/>
-      <rect x="20" y="19" width="780" height="214" rx="107" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".85"/>
+      <rect x="20" y="19" width="780" height="214" rx="107" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity=".58"/>
     </g>
     <g id="cas-lens">
-      <circle r="90" fill="url(#cas-edge)" stroke="#95B5CE" stroke-width="1"/>
+      <circle r="90" fill="url(#cas-edge)" stroke="#83adcb" stroke-width="1"/>
       <circle r="84" fill="url(#cas-ocean)" stroke="#13497C" stroke-width="1.8"/>
       <circle r="82" fill="url(#cas-sphere)"/>
       <circle r="81" fill="url(#cas-inside)" opacity=".76"/>
-      <path d="M-73-12C-72-55-36-80 0-80 36-80 63-57 62-36 60-5 22-1-2-2S-73 8-73-12" fill="url(#cas-specular)" opacity=".92"/>
+      <circle cy="1" r="78" opacity=".58" fill="url(#cas-mist)"/>
+      <ellipse cx="0" cy="-36" rx="56" ry="42" fill="url(#cas-shine)"/>
+      <path d="M-76 5A76 76 0 0 1-43-62Q-64-45-68-14Z" fill="#e2fbff" opacity=".25"/>
       <path d="M-76-26C-59-78-13-83 12-78-41-79-55-52-76-26" fill="white" opacity=".55"/>
-      <path d="M-60 52Q0 107 62 49C32 88-28 93-60 52" fill="#B4F1FF" opacity=".48"/>
+      <path d="M-66 42Q0 119 66 42C39 91-39 91-66 42" fill="#B4F1FF" opacity=".48"/>
+      <path d="M-83-22C-63-104 59-111 84-16C54-104-59-100-83-22Z" fill="white" opacity=".88"/>
+      <path d="M-87 7C-81 111 79 117 87 4C73 115-75 108-87 7Z" fill="#78abcd" opacity=".66"/>
     </g>
     <path id="cas-twinkle" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="white"/>
     <g id="cas-name" aria-label="CAS Index" fill-rule="evenodd" fill="url(#cas-milk)">
@@ -151,14 +183,19 @@
       <path transform="translate(420 0)" d="M2 27C-3 20 7 13 12 20L24 35 36 20C41 13 51 20 46 27L31 44 46 62C52 69 42 75 36 69L24 53 11 69C6 75-4 69 2 62L17 44Z"/>
     </g>
     <g id="cas-mark">
+      <circle cy="4" r="55" fill="url(#cas-mist)"/>
+      <path d="M-68 33Q0 78 68 33C51 67 9 84-32 69Z" fill="#82ebff" opacity=".18"/>
+      <path d="M-58 43Q5 82 58 43Q1 89-58 43Z" fill="#9ce8fa" opacity=".55"/>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#cas-facet)">
+        <path d="M-42 39H42M-26 54H26" stroke="#0c4891" stroke-width="10" opacity=".65"/>
         <path d="M-40 39H40" stroke="#7DDEFF" stroke-width="8"/>
         <path d="M-27 54H27" stroke="#B9FF84" stroke-width="7"/>
-        <path d="M-14-40C-14-59 14-60 14-42C14-30 0-30 0-20V-16" stroke="#FFFFFF" stroke-width="10"/>
-        <path d="M-5-16Q0-19 5-16L52 9C60 13 58 24 49 24H-49C-58 24-60 13-52 9Z" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M-14-40C-14-59 14-60 14-42C14-30 0-30 0-20V-16" stroke="url(#cas-porcelain)" stroke-width="10"/>
+        <path d="M-5-16Q0-19 5-16L52 9C60 13 58 24 49 24H-49C-58 24-60 13-52 9Z" stroke="url(#cas-porcelain)" stroke-width="10"/>
       </g>
+      <path d="M-16-42C-13-63 19-61 16-41Q15-34 6-28M-53 8L-4-18Q0-20 4-18L52 8M-46 21H46" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
       <path d="M-39 37H39M-26 52H26" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".64"/>
-      <use xlink:href="#cas-gem" transform="translate(0 5) scale(.416)" filter="url(#cas-depth)"/>
+      <use xlink:href="#cas-gem" transform="translate(0 1) scale(.45)" filter="url(#cas-depth)"/>
       <use xlink:href="#cas-twinkle" transform="translate(42 -31) scale(1.03)"/>
       <use xlink:href="#cas-twinkle" transform="translate(-47 -17) scale(.58)"/>
     </g>
@@ -175,7 +212,7 @@
       </g>
     </g>
   </defs>
-  <use xlink:href="#cas-glass" filter="url(#cas-lift)"/>
+  <g filter="url(#cas-lift)"><use xlink:href="#cas-glass"/></g>
   <use xlink:href="#cas-bubble" transform="translate(705 58) scale(0.51)"/>
   <use xlink:href="#cas-bubble" transform="translate(727 77) scale(0.22)"/>
   <use xlink:href="#cas-bubble" transform="translate(701 186) scale(0.28)"/>
@@ -189,5 +226,5 @@
     <use xlink:href="#cas-name" y="2" stroke="#154983" stroke-width="1" opacity=".72"/>
     <use xlink:href="#cas-name"/>
   </g>
-  <use xlink:href="#cas-version" filter="url(#cas-depth)" aria-label="v1.0"/>
+  <g filter="url(#cas-depth)" aria-label="v1.0"><use xlink:href="#cas-version"/></g>
 </svg>
