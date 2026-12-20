@@ -1,22 +1,227 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="heading">
-<title id="heading">SimFluidity · v1.2.0</title>
-<defs><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54bdff" stop-opacity="1"/><stop offset="0.13" stop-color="#278aea" stop-opacity="1"/><stop offset="0.48" stop-color="#0b59b6" stop-opacity="1"/><stop offset="0.49" stop-color="#03429b" stop-opacity="1"/><stop offset="0.85" stop-color="#076bd1" stop-opacity="1"/><stop offset="1" stop-color="#39aaff" stop-opacity="1"/></linearGradient><linearGradient id="glint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="0.32" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></linearGradient><radialGradient id="bloom" cx=".5" cy="1.07" r=".91"><stop offset="0" stop-color="#50e6ff" stop-opacity=".92"/><stop offset="1" stop-color="#1399ff" stop-opacity="0"/></radialGradient><linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="gel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.44" stop-color="#e7f8ff" stop-opacity="1"/><stop offset="0.49" stop-color="#d1ecff" stop-opacity="1"/><stop offset="0.51" stop-color="#8cc9ff" stop-opacity="1"/><stop offset="1" stop-color="#e6fbff" stop-opacity="1"/></linearGradient><radialGradient id="orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient><filter id="shadow" x="-20%" y="-30%" width="140%" height="165%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#042962" flood-opacity=".38"/></filter></defs>
-<g filter="url(#shadow)"><g transform="translate(49 37)"><rect x="0" y="0" width="754" height="186" rx="93" fill="url(#silver)" stroke="#104784" stroke-width="3"/>
-<rect x="3" y="3" width="748" height="180" rx="90" fill="none" stroke="#fff" stroke-width="3"/>
-<rect x="10" y="10" width="734" height="166" rx="83" fill="url(#ocean)" stroke="#165079" stroke-width="2"/>
-<clipPath id="mask"><rect x="11" y="11" width="732" height="164" rx="82"/></clipPath>
-<g clip-path="url(#mask)">
-<rect width="754" height="186" fill="url(#bloom)"/>
-<path d="M475.02 0h98.02000000000001l-135.78 186h-98.02000000000001Z M588.12 0h18.096l-135.78 186h-18.096Z" fill="#ceffff" opacity=".085"/>
-<path d="M0 0H754V83.7 Q527.8 98.58 0 85.56Z" fill="url(#glint)"/>
-<path d="M0 163.68 C316.68 239.94 640.9 96.72 754 143.22 V186H0Z" fill="#99edff" opacity=".13"/>
-<path d="M0 152.51999999999998 Q437.32 226.92 754 119.04" fill="none" stroke="#b5faff" opacity=".47" stroke-width="2"/>
-</g></g><g transform="translate(135 130) scale(1.18)">
-<circle r="99" fill="url(#silver)" stroke="#093572" stroke-width="2"/>
-<circle r="94" fill="none" stroke="white" stroke-width="2"/>
-<circle r="86" fill="url(#orb)" stroke="#2b68ab" stroke-width="3"/>
-<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#glass)"/>
-<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
-<path fill="#85eeff" d="M-72 9C-38 -39 -18 -30 6 -12S40 12 70 -13Q41 36 4 20T-72 9Z"/><path fill="white" d="M-70 9C-12 -40 -1 59 72 -6C10 74 -14 -10 -70 22Z"/><path fill="#c1faff" d="M-61 36C-23 4 5 70 57 23C4 81 -24 27 -61 45Z"/><g transform="translate(-4 -41) scale(.72)"><path d="M0 -29 16 0 0 29 -16 0Z" fill="#0ab676" stroke="#f4ffff" stroke-width="2"/><path d="M0 -28 -15 0H-5Z" fill="#f4ffcf"/><path d="M0 -28 -5 0H5Z" fill="#80ffbb"/><path d="M0 -28 5 0H15Z" fill="#19e992"/><path d="M-15 0H-5L0 28Z" fill="#32faac"/><path d="M5 0H15L0 28Z" fill="#008663"/></g><g fill="url(#glass)" stroke="white" stroke-width="2"><circle cx="36" cy="-26" r="9"/><circle cx="47" cy="-48" r="4"/><circle cx="-35" cy="-42" r="4"/></g>
-<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g><path aria-label="SimFluidity" transform="translate(268 92.10) scale(0.575209)" fill="url(#snow)" d="M0.38 91.31L0.38 71.31C4 74.35 7.94 76.64 12.19 78.16C16.44 79.68 20.73 80.44 25.06 80.44C27.6 80.44 29.82 80.21 31.72 79.75C33.61 79.29 35.2 78.66 36.47 77.84C37.74 77.03 38.69 76.07 39.31 74.97C39.94 73.86 40.25 72.67 40.25 71.38C40.25 69.63 39.75 68.06 38.75 66.69C37.75 65.31 36.39 64.04 34.66 62.88C32.93 61.71 30.88 60.58 28.5 59.5C26.13 58.42 23.56 57.31 20.81 56.19C13.81 53.27 8.59 49.71 5.16 45.5C1.72 41.29 0 36.21 0 30.25C0 25.58 0.94 21.57 2.81 18.22C4.69 14.86 7.24 12.1 10.47 9.94C13.7 7.77 17.44 6.18 21.69 5.16C25.94 4.14 30.44 3.63 35.19 3.63C39.85 3.63 43.99 3.91 47.59 4.47C51.2 5.03 54.52 5.9 57.56 7.06L57.56 25.75C56.06 24.71 54.43 23.79 52.66 23C50.89 22.21 49.06 21.55 47.19 21.03C45.31 20.51 43.45 20.13 41.59 19.88C39.74 19.63 37.98 19.5 36.31 19.5C34.02 19.5 31.94 19.72 30.06 20.16C28.19 20.59 26.6 21.21 25.31 22C24.02 22.79 23.02 23.74 22.31 24.84C21.6 25.95 21.25 27.19 21.25 28.56C21.25 30.06 21.65 31.41 22.44 32.59C23.23 33.78 24.35 34.91 25.81 35.97C27.27 37.03 29.04 38.07 31.13 39.09C33.21 40.11 35.56 41.17 38.19 42.25C41.77 43.75 44.99 45.34 47.84 47.03C50.7 48.72 53.15 50.63 55.19 52.75C57.23 54.88 58.79 57.3 59.88 60.03C60.96 62.76 61.5 65.94 61.5 69.56C61.5 74.56 60.55 78.76 58.66 82.16C56.76 85.55 54.19 88.3 50.94 90.41C47.69 92.51 43.91 94.02 39.59 94.94C35.28 95.85 30.73 96.31 25.94 96.31C21.02 96.31 16.34 95.9 11.91 95.06C7.47 94.23 3.63 92.98 0.38 91.31ZM84.31 20.63C80.98 20.63 78.25 19.64 76.13 17.66C74 15.68 72.94 13.25 72.94 10.38C72.94 7.42 74 5 76.13 3.13C78.25 1.25 80.98 0.31 84.31 0.31C87.69 0.31 90.43 1.25 92.53 3.13C94.64 5 95.69 7.42 95.69 10.38C95.69 13.38 94.64 15.83 92.53 17.75C90.43 19.67 87.69 20.63 84.31 20.63ZM94.06 94.75L74.31 94.75L74.31 30.75L94.06 30.75ZM212.31 94.75L192.63 94.75L192.63 58.25C192.63 48.96 189.21 44.31 182.38 44.31C179.13 44.31 176.48 45.71 174.44 48.5C172.4 51.29 171.38 54.77 171.38 58.94L171.38 94.75L151.63 94.75L151.63 57.88C151.63 48.83 148.27 44.31 141.56 44.31C138.19 44.31 135.49 45.65 133.47 48.31C131.45 50.98 130.44 54.6 130.44 59.19L130.44 94.75L110.69 94.75L110.69 30.75L130.44 30.75L130.44 40.75L130.69 40.75C132.73 37.33 135.59 34.55 139.28 32.41C142.97 30.26 147 29.19 151.38 29.19C160.42 29.19 166.6 33.17 169.94 41.13C174.81 33.17 181.98 29.19 191.44 29.19C205.35 29.19 212.31 37.77 212.31 54.94ZM281.69 21.56L250.06 21.56L250.06 43.56L279.13 43.56L279.13 59.94L250.06 59.94L250.06 94.75L229.88 94.75L229.88 5.13L281.69 5.13ZM314.25 94.75L294.5 94.75L294.5 0L314.25 0ZM391.69 94.75L372 94.75L372 85L371.69 85C366.81 92.54 360.29 96.31 352.13 96.31C337.29 96.31 329.88 87.33 329.88 69.38L329.88 30.75L349.56 30.75L349.56 67.63C349.56 76.67 353.15 81.19 360.31 81.19C363.85 81.19 366.69 79.95 368.81 77.47C370.94 74.99 372 71.63 372 67.38L372 30.75L391.69 30.75ZM418.31 20.63C414.98 20.63 412.25 19.64 410.13 17.66C408 15.68 406.94 13.25 406.94 10.38C406.94 7.42 408 5 410.13 3.13C412.25 1.25 414.98 0.31 418.31 0.31C421.69 0.31 424.43 1.25 426.53 3.13C428.64 5 429.69 7.42 429.69 10.38C429.69 13.38 428.64 15.83 426.53 17.75C424.43 19.67 421.69 20.63 418.31 20.63ZM428.06 94.75L408.31 94.75L408.31 30.75L428.06 30.75ZM507.31 94.75L487.56 94.75L487.56 85.94L487.31 85.94C482.81 92.85 476.21 96.31 467.5 96.31C459.5 96.31 453.06 93.49 448.19 87.84C443.31 82.2 440.88 74.31 440.88 64.19C440.88 53.6 443.56 45.13 448.94 38.75C454.31 32.38 461.35 29.19 470.06 29.19C478.31 29.19 484.06 32.15 487.31 38.06L487.56 38.06L487.56 0L507.31 0ZM487.94 63.63L487.94 58.81C487.94 54.65 486.73 51.19 484.31 48.44C481.9 45.69 478.75 44.31 474.88 44.31C470.5 44.31 467.08 46.03 464.63 49.47C462.17 52.91 460.94 57.63 460.94 63.63C460.94 69.25 462.13 73.58 464.5 76.63C466.88 79.67 470.17 81.19 474.38 81.19C478.38 81.19 481.64 79.58 484.16 76.38C486.68 73.17 487.94 68.92 487.94 63.63ZM533.94 20.63C530.6 20.63 527.87 19.64 525.75 17.66C523.62 15.68 522.56 13.25 522.56 10.38C522.56 7.42 523.62 5 525.75 3.13C527.87 1.25 530.6 0.31 533.94 0.31C537.31 0.31 540.05 1.25 542.16 3.13C544.26 5 545.31 7.42 545.31 10.38C545.31 13.38 544.26 15.83 542.16 17.75C540.05 19.67 537.31 20.63 533.94 20.63ZM543.69 94.75L523.94 94.75L523.94 30.75L543.69 30.75ZM599 94C596.08 95.54 591.69 96.31 585.81 96.31C571.9 96.31 564.94 89.08 564.94 74.63L564.94 45.31L554.56 45.31L554.56 30.75L564.94 30.75L564.94 16.94L584.63 11.31L584.63 30.75L599 30.75L599 45.31L584.63 45.31L584.63 71.19C584.63 77.85 587.27 81.19 592.56 81.19C594.65 81.19 596.79 80.58 599 79.38ZM671.06 30.75L645.06 99.88C638.81 116.5 629.4 124.81 616.81 124.81C612.02 124.81 608.08 124.27 605 123.19L605 107.44C607.62 108.98 610.48 109.75 613.56 109.75C618.65 109.75 622.19 107.35 624.19 102.56L627.56 94.63L601.56 30.75L623.44 30.75L635.38 69.69C636.13 72.1 636.71 74.96 637.13 78.25L637.38 78.25C637.75 75.83 638.44 73.02 639.44 69.81L651.5 30.75Z"/><rect x="678" y="102.5" width="106" height="55" rx="27.5" fill="url(#gel)" stroke="#134786" stroke-width="2"/><rect x="680" y="104.5" width="102" height="51" rx="25.5" fill="none" stroke="white" opacity=".86" stroke-width="2"/><path aria-label="v1.2.0" transform="translate(691.5 119.63) scale(0.222498)" fill="#074586" d="M69 27.63L45.19 91.63L22.69 91.63L0 27.63L21.13 27.63L32.25 67.06C33.5 71.52 34.23 75.31 34.44 78.44L34.69 78.44C34.98 75.48 35.75 71.81 37 67.44L48.38 27.63ZM121.13 0L121.13 91.63L101.44 91.63L101.44 22.25C100.35 23.21 99.07 24.11 97.59 24.97C96.11 25.82 94.54 26.59 92.88 27.28C91.21 27.97 89.48 28.55 87.69 29.03C85.9 29.51 84.13 29.85 82.38 30.06L82.38 13.44C87.5 11.94 92.33 10.02 96.88 7.69C101.42 5.35 105.52 2.79 109.19 0ZM159.88 93.19C156.63 93.19 153.92 92.19 151.75 90.19C149.58 88.19 148.5 85.73 148.5 82.81C148.5 79.81 149.61 77.35 151.84 75.44C154.07 73.52 156.85 72.56 160.19 72.56C163.56 72.56 166.32 73.53 168.47 75.47C170.61 77.41 171.69 79.85 171.69 82.81C171.69 85.85 170.59 88.34 168.41 90.28C166.22 92.22 163.38 93.19 159.88 93.19ZM204.25 75.25L242.25 75.25L242.25 91.63L182.63 91.63L182.63 84.88C182.63 80.29 183.4 76.18 184.94 72.53C186.48 68.89 188.42 65.61 190.75 62.72C193.08 59.82 195.64 57.26 198.41 55.03C201.18 52.8 203.81 50.79 206.31 49C208.94 47.13 211.24 45.33 213.22 43.63C215.2 41.92 216.86 40.22 218.22 38.53C219.57 36.84 220.58 35.14 221.25 33.41C221.92 31.68 222.25 29.83 222.25 27.88C222.25 24.04 221.17 21.15 219 19.19C216.83 17.23 213.52 16.25 209.06 16.25C201.35 16.25 193.98 19.31 186.94 25.44L186.94 8.06C194.73 3.02 203.52 0.5 213.31 0.5C217.85 0.5 221.93 1.09 225.53 2.28C229.14 3.47 232.19 5.17 234.69 7.38C237.19 9.58 239.09 12.26 240.41 15.41C241.72 18.55 242.38 22.06 242.38 25.94C242.38 30.06 241.74 33.73 240.47 36.94C239.2 40.15 237.51 43.06 235.41 45.69C233.3 48.31 230.88 50.72 228.13 52.91C225.38 55.09 222.52 57.21 219.56 59.25C217.56 60.67 215.64 62.07 213.78 63.47C211.93 64.86 210.29 66.24 208.88 67.59C207.46 68.95 206.33 70.27 205.5 71.56C204.67 72.85 204.25 74.08 204.25 75.25ZM268.19 93.19C264.94 93.19 262.23 92.19 260.06 90.19C257.9 88.19 256.81 85.73 256.81 82.81C256.81 79.81 257.93 77.35 260.16 75.44C262.39 73.52 265.17 72.56 268.5 72.56C271.88 72.56 274.64 73.53 276.78 75.47C278.93 77.41 280 79.85 280 82.81C280 85.85 278.91 88.34 276.72 90.28C274.53 92.22 271.69 93.19 268.19 93.19ZM322.06 93.19C300.73 93.19 290.06 78.21 290.06 48.25C290.06 32.71 292.95 20.86 298.72 12.72C304.49 4.57 312.85 0.5 323.81 0.5C344.65 0.5 355.06 15.73 355.06 46.19C355.06 61.35 352.22 72.98 346.53 81.06C340.84 89.15 332.69 93.19 322.06 93.19ZM322.94 15.56C314.4 15.56 310.13 26.29 310.13 47.75C310.13 67.96 314.31 78.06 322.69 78.06C330.85 78.06 334.94 67.65 334.94 46.81C334.94 25.98 330.94 15.56 322.94 15.56Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="fluid-title fluid-description">
+  <title id="fluid-title">SimFluidity v1.0</title>
+  <desc id="fluid-description">A small green crystal and curling blue wave on a turquoise and green glass button.</desc>
+  <defs>
+    <filter id="fluid-lift" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#062F54" flood-opacity="0.32"/>
+    </filter>
+    <filter id="fluid-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <filter id="fluid-facet" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#03442F" flood-opacity="0.46"/>
+    </filter>
+    <linearGradient id="fluid-rim" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".36" stop-color="#F8FFFF" stop-opacity=".99"/>
+      <stop offset=".78" stop-color="#C8E1EA"/>
+      <stop offset=".93" stop-color="#F3FDFF"/>
+      <stop offset="1" stop-color="#A5C1CE"/>
+    </linearGradient>
+    <linearGradient id="fluid-specular" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".12" stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="fluid-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <linearGradient id="fluid-aqua" x2="1" y2="0">
+      <stop offset="0" stop-color="#107894"/>
+      <stop offset=".24" stop-color="#17A2B8"/>
+      <stop offset=".58" stop-color="#20C997"/>
+      <stop offset="1" stop-color="#39C939"/>
+    </linearGradient>
+    <radialGradient id="fluid-glow">
+      <stop offset="0" stop-color="#E8FFFF" stop-opacity=".97"/>
+      <stop offset="0.5" stop-color="#88F6FF" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#17DBFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fluid-g1" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFFB2"/>
+      <stop offset="0.5" stop-color="#B7F443"/>
+      <stop offset="1" stop-color="#83DC17"/>
+    </linearGradient>
+    <linearGradient id="fluid-g2" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0FF87"/>
+      <stop offset="0.5" stop-color="#71DC2F"/>
+      <stop offset="1" stop-color="#209C28"/>
+    </linearGradient>
+    <linearGradient id="fluid-g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#CEFF63"/>
+      <stop offset="0.5" stop-color="#5ADB23"/>
+      <stop offset="1" stop-color="#0A9935"/>
+    </linearGradient>
+    <linearGradient id="fluid-g4" x2="0" y2="1">
+      <stop offset="0" stop-color="#67D926"/>
+      <stop offset="0.5" stop-color="#167734"/>
+      <stop offset="1" stop-color="#004D34"/>
+    </linearGradient>
+    <linearGradient id="fluid-g5" x2="1" y2="1">
+      <stop offset="0" stop-color="#42BA19"/>
+      <stop offset="1" stop-color="#015529"/>
+    </linearGradient>
+    <linearGradient id="fluid-g6" x2="0" y2="1">
+      <stop offset="0" stop-color="#99E532"/>
+      <stop offset="0.5" stop-color="#2B9F15"/>
+      <stop offset="1" stop-color="#056633"/>
+    </linearGradient>
+    <g id="fluid-gem">
+      <path d="M0-66 34 0 0 66-34 0Z" fill="#279A24" stroke="#176A34" stroke-opacity=".56" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-66-34 0H-16Z" fill="url(#fluid-g2)"/>
+      <path d="M0-66 16 0H34Z" fill="url(#fluid-g3)"/>
+      <path d="M0-66-17 0H17Z" fill="url(#fluid-g1)"/>
+      <path d="M-34 0H-16L0 66Z" fill="url(#fluid-g4)"/>
+      <path d="M34 0H16L0 66Z" fill="url(#fluid-g5)"/>
+      <path d="M-17 0H17L0 66Z" fill="url(#fluid-g6)"/>
+      <path d="M0-66-15 0-5 0 11-22Z" fill="white" opacity=".32"/>
+      <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+    </g>
+    <radialGradient id="fluid-pearl">
+      <stop offset="0" stop-color="#E1FFFF" stop-opacity=".02"/>
+      <stop offset=".59" stop-color="#B5FAFF" stop-opacity=".08"/>
+      <stop offset=".86" stop-color="#FFFFFF" stop-opacity=".32"/>
+      <stop offset=".94" stop-color="#C8FFFF" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".69"/>
+    </radialGradient>
+    <g id="fluid-bubble">
+      <circle r="20" fill="url(#fluid-pearl)" stroke="#F5FFFF" stroke-opacity=".63"/>
+      <path d="M-16-6C-12-19 3-18-2-13Q-10-10-13-5T-16-6" fill="white" opacity=".85"/>
+      <path d="M3 16Q15 10 16 2Q17 15 3 16" fill="#F7FFFF" opacity=".68"/>
+    </g>
+    <radialGradient id="fluid-inside" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".915" stop-color="#93E6FF" stop-opacity=".32"/>
+      <stop offset=".99" stop-color="#003675" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#032657" stop-opacity=".65"/>
+    </radialGradient>
+    <linearGradient id="fluid-bottom" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E0FFFF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="fluid-ocean" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9E7FD"/>
+      <stop offset="0.333" stop-color="#45A4C0"/>
+      <stop offset=".8" stop-color="#299BC1"/>
+      <stop offset="1" stop-color="#0E689D"/>
+    </linearGradient>
+    <radialGradient id="fluid-sphere" cy=".43">
+      <stop offset="0" stop-color="#D2FFF2" stop-opacity="1"/>
+      <stop offset=".51" stop-color="#8EF3FF" stop-opacity=".79"/>
+      <stop offset="1" stop-color="#37CBFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fluid-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F3FFFF"/>
+      <stop offset=".91" stop-color="#BEE7F4"/>
+      <stop offset="1" stop-color="#F9FFFF"/>
+    </linearGradient>
+    <linearGradient id="fluid-innerLine" x2="0" y2="1">
+      <stop offset="0" stop-color="#006B7F"/>
+      <stop offset="0.5" stop-color="#0C9283"/>
+      <stop offset="1" stop-color="#A1F5B1"/>
+    </linearGradient>
+    <g id="fluid-glass">
+      <rect x="16" y="15" width="788" height="222" rx="111" fill="url(#fluid-rim)" stroke="#7DADCA" stroke-opacity=".46" stroke-width="1.5"/>
+      <rect x="24" y="23" width="772" height="206" rx="103" fill="url(#fluid-aqua)" stroke="url(#fluid-innerLine)" stroke-width="2"/>
+      <path d="M47 99C47 61 83 29 132 29H691C740 29 774 56 765 91 758 116 740 128 706 128Q392 120 105 128C67 129 47 119 47 99" fill="url(#fluid-specular)" opacity=".84"/>
+      <path d="M56 74Q81 28 135 28H686Q741 28 761 65C740 42 713 34 680 34H139Q85 33 56 74" fill="#ECFFFF" opacity=".55"/>
+      <path d="M30 140C44 207 84 222 133 222H690C752 222 785 179 789 136 778 187 746 215 685 215Q349 219 140 215C78 215 44 193 30 140" fill="url(#fluid-bottom)" opacity=".54"/>
+      <rect x="20" y="19" width="780" height="214" rx="107" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".85"/>
+    </g>
+    <g id="fluid-lens">
+      <circle r="90" fill="url(#fluid-edge)" stroke="#95B5CE" stroke-width="1"/>
+      <circle r="84" fill="url(#fluid-ocean)" stroke="#13497C" stroke-width="1.8"/>
+      <circle r="82" fill="url(#fluid-sphere)"/>
+      <circle r="81" fill="url(#fluid-inside)" opacity=".76"/>
+      <path d="M-73-12C-72-55-36-80 0-80 36-80 63-57 62-36 60-5 22-1-2-2S-73 8-73-12" fill="url(#fluid-specular)" opacity=".92"/>
+      <path d="M-76-26C-59-78-13-83 12-78-41-79-55-52-76-26" fill="white" opacity=".55"/>
+      <path d="M-60 52Q0 107 62 49C32 88-28 93-60 52" fill="#B4F1FF" opacity=".48"/>
+    </g>
+    <linearGradient id="fluid-surf" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".4" stop-color="#B2EDFF"/>
+      <stop offset=".78" stop-color="#51BDEE"/>
+      <stop offset="1" stop-color="#2180C1"/>
+    </linearGradient>
+    <linearGradient id="fluid-flow" x2="0" y2="1">
+      <stop offset="0" stop-color="#3189C8"/>
+      <stop offset="0.5" stop-color="#1165AE"/>
+      <stop offset="1" stop-color="#184983"/>
+    </linearGradient>
+    <linearGradient id="fluid-foam" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#72CCF3"/>
+      <stop offset="1" stop-color="#12629D"/>
+    </linearGradient>
+    <g id="fluid-wave">
+      <path d="M-80 15C-33-16-1 42 33 20 51 8 35-6 29 3 24-10 41-23 57-14L53-22Q76-18 80 8C72 53 40 80 0 80-39 80-72 53-80 15Z" fill="url(#fluid-flow)"/>
+      <path d="M-80 15C-33-19 4 39 34 15 46 6 37-8 30 2 19-14 38-29 58-19L54-26C80-19 85 12 72 29 58 51 21 57-7 41-33 25-54 11-80 21Z" fill="url(#fluid-surf)"/>
+      <path d="M-79 14C-32-11 6 49 45 18 62 3 42-23 29-7 44-29 77-6 62 22 50 44 19 45-12 29-38 15-55 9-79 17Z" fill="url(#fluid-foam)"/>
+      <path d="M29 2C31-16 61-6 49 14Q38 32 10 24C43 27 46-4 29 2" fill="#1473B2" opacity=".88"/>
+      <path d="M-80 15C-28-16 10 51 47 13 24 42-15 21-33 15Q-59 6-80 15M30 2C19-14 36-30 58-19L54-26Q74-22 79 4C67-16 38-26 30 2" fill="white"/>
+      <path d="M-75 26C-37 3-10 61 28 55-20 71-40 26-66 43Q-72 35-75 26" fill="url(#fluid-foam)"/>
+      <path d="M-72 28C-33 11-13 54 24 55-12 61-35 22-72 28" fill="#D7FFFF"/>
+      <path d="M-56 52Q-5 89 53 53C21 84-34 78-56 52" fill="#89E7FF" opacity=".44"/>
+      <path d="M46-33Q36-32 40-38Q49-40 54-30Z" fill="white" opacity=".85"/>
+    </g>
+    <path id="fluid-twinkle" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="white"/>
+    <!-- Rounded, hand-lettered wordmark. Outlines keep the same spacing on every platform. -->
+    <g id="fluid-name" transform="translate(237 98)">
+      <g fill="url(#fluid-milk)">
+        <g fill-rule="evenodd" transform="scale(0.820833 0.814286)">
+          <path transform="translate(0 0)" d="M52 14C48 4 38-1 26-1 11-1 1 7 1 19 1 32 10 36 24 40 36 43 41 45 41 51 41 57 36 60 28 60Q16 60 12 50C9 43-3 47 0 55 4 66 15 71 28 71 44 71 54 63 54 50 54 37 45 33 30 29 18 26 14 24 14 18 14 13 19 10 26 10Q36 10 40 19C44 26 56 23 52 14Z"/>
+          <path transform="translate(63 0)" d="M0 24C0 15 12 15 12 24V64C12 73 0 73 0 64ZM6-3C15-3 15 11 6 11S-3-3 6-3Z"/>
+          <path transform="translate(84 0)" d="M0 23C0 16 11 15 11 23V25Q16 17 26 17 36 17 40 26 46 17 56 17 71 17 71 36V64C71 73 59 73 59 64V38Q59 27 51 27 41 27 41 40V64C41 73 29 73 29 64V38Q29 27 21 27 12 27 12 40V64C12 73 0 73 0 64Z"/>
+          <path transform="translate(164 0)" d="M0 7Q0 0 7 0H42C50 0 50 11 42 11H13V30H38C46 30 46 41 38 41H13V64C13 73 0 73 0 64Z"/>
+          <path transform="translate(220 0)" d="M0 4C0-4 12-4 12 4V64C12 73 0 73 0 64Z"/>
+          <path transform="translate(241 0)" d="M0 23C0 15 12 15 12 23V50Q12 61 21 61 33 61 33 47V23C33 15 45 15 45 23V65C45 72 34 73 34 65V63Q28 71 17 71 0 71 0 51Z"/>
+          <path transform="translate(295 0)" d="M0 24C0 15 12 15 12 24V64C12 73 0 73 0 64ZM6-3C15-3 15 11 6 11S-3-3 6-3Z"/>
+          <path transform="translate(316 0)" d="M36 24V4C36-4 48-4 48 4V65C48 73 37 73 37 65V63Q32 71 21 71C8 71 0 60 0 44S8 17 21 17Q31 17 36 24ZM24 27C32 27 36 34 36 44S32 61 24 61 12 54 12 44 16 27 24 27Z"/>
+          <path transform="translate(373 0)" d="M0 24C0 15 12 15 12 24V64C12 73 0 73 0 64ZM6-3C15-3 15 11 6 11S-3-3 6-3Z"/>
+          <path transform="translate(394 0)" d="M7 18V8C7 0 19 0 19 8V18H27C34 18 34 28 27 28H19V54Q19 61 26 60C34 59 35 69 28 70Q7 74 7 56V28H4C-3 28-3 18 4 18Z"/>
+          <path transform="translate(434 0)" d="M0 25C-3 17 9 14 12 22L24 56 35 22C38 14 50 17 47 25L29 75Q23 93 6 90C-2 89 0 79 7 80Q15 81 18 70Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="fluid-version" transform="translate(651 104)">
+      <rect width="100" height="47" rx="23.5" fill="url(#fluid-milk)" stroke="#FFFFFF" stroke-width="1.7"/>
+      <path d="M7 19Q10 2 30 3H73Q90 3 94 19Z" fill="white" opacity=".7"/>
+      <g transform="translate(17 11)" fill="#1B67AC">
+        <g fill-rule="evenodd" transform="scale(0.375000 0.357143)">
+          <path transform="translate(0 0)" d="M0 25C-3 17 9 14 12 22L24 56 36 22C39 14 51 17 48 25L31 65Q29 71 24 71T17 65Z"/>
+          <path transform="translate(57 0)" d="M18 17 9 24C3 28-4 20 2 15L19 2C24-2 30-1 30 6V64C30 73 18 73 18 64Z"/>
+          <path transform="translate(101 0)" d="M7 56C17 56 17 71 7 71S-3 56 7 56Z"/>
+          <path transform="translate(125 0)" d="M25-1Q0-1 0 35T25 71 50 35 25-1ZM25 10Q38 10 38 35T25 60 12 35 25 10Z"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#fluid-glass" filter="url(#fluid-lift)"/>
+  <use xlink:href="#fluid-bubble" transform="translate(705 58) scale(0.51)"/>
+  <use xlink:href="#fluid-bubble" transform="translate(727 77) scale(0.22)"/>
+  <use xlink:href="#fluid-bubble" transform="translate(701 186) scale(0.28)"/>
+  <use xlink:href="#fluid-bubble" transform="translate(219 196) scale(0.45)"/>
+  <use xlink:href="#fluid-bubble" transform="translate(235 182) scale(0.14)"/>
+  <g transform="translate(130 126) scale(.9)">
+    <use xlink:href="#fluid-lens" filter="url(#fluid-depth)"/>
+    <circle cy="-28" r="51" fill="url(#fluid-glow)"/>
+    <use xlink:href="#fluid-gem" transform="translate(0 -30) scale(.55)" filter="url(#fluid-facet)"/>
+    <use xlink:href="#fluid-wave" filter="url(#fluid-facet)"/>
+    <use xlink:href="#fluid-twinkle" transform="translate(22 -54)"/>
+    <use xlink:href="#fluid-twinkle" transform="translate(-24 -11) scale(.83)"/>
+    <use xlink:href="#fluid-bubble" transform="translate(56 33) scale(.22)"/>
+    <use xlink:href="#fluid-bubble" transform="translate(-39 52) scale(.14)"/>
+  </g>
+  <g aria-label="SimFluidity v1.0" filter="url(#fluid-depth)">
+    <use xlink:href="#fluid-name" y="2" opacity=".66" stroke="#2A6781" stroke-width="1.1"/>
+    <use xlink:href="#fluid-name"/>
+    <use xlink:href="#fluid-version"/>
+  </g>
 </svg>

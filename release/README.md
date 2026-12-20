@@ -1,12 +1,8 @@
-<p align="center"><img src="branding/banner_corebridge_simfluidity_v1.svg" width="940" alt="CoreBridge + SimFluidity v1.2.0"></p>
-
 [← TS3 CoreBridge](../README.md) · [All GitHub releases](https://github.com/costagus/TS3-CoreBridge/releases)
 
 # SimFluidity v1.2.0
 
-<img height="24" alt="released" src="branding/status_released.svg"> &nbsp; CoreBridge included · Windows · Live-tested on 1.67 · 1.69 checked offline
-
-**[Download from GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0)**
+**[Download from GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0)** · Windows · The Sims 3
 
 Under **Assets**, choose `TS3_CoreBridge_SimFluidity_v1.2.zip`. The automatic source archives are for developers. The ZIP excludes CAS Index, which is still in testing.
 
@@ -35,10 +31,6 @@ Each run used the same save, `baseline_isla_A`, for three minutes. Both modded r
 These figures describe the full preset on one save. They don’t isolate any individual change.
 
 [Full benchmark chart](branding/benchmark_v1_2.svg) · [Settings and FAQ](MOD_PAGE_EN.md) · [Technical notes](../docs/README.md)
-
-## Other modules
-
-<img height="24" alt="wip" src="branding/status_wip.svg"> &nbsp; [CAS Index · Wave 4](../README.md#cas-index) is opt-in in source. MemoryGuard and RouteWatch are planned. None of these modules ships in this ZIP.
 
 ## Earlier releases
 

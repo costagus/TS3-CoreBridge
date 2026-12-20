@@ -1,22 +1,193 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="heading">
-<title id="heading">CAS Index · wave 4</title>
-<defs><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54bdff" stop-opacity="1"/><stop offset="0.13" stop-color="#278aea" stop-opacity="1"/><stop offset="0.48" stop-color="#0b59b6" stop-opacity="1"/><stop offset="0.49" stop-color="#03429b" stop-opacity="1"/><stop offset="0.85" stop-color="#076bd1" stop-opacity="1"/><stop offset="1" stop-color="#39aaff" stop-opacity="1"/></linearGradient><linearGradient id="glint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="0.32" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></linearGradient><radialGradient id="bloom" cx=".5" cy="1.07" r=".91"><stop offset="0" stop-color="#50e6ff" stop-opacity=".92"/><stop offset="1" stop-color="#1399ff" stop-opacity="0"/></radialGradient><linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="gel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.44" stop-color="#e7f8ff" stop-opacity="1"/><stop offset="0.49" stop-color="#d1ecff" stop-opacity="1"/><stop offset="0.51" stop-color="#8cc9ff" stop-opacity="1"/><stop offset="1" stop-color="#e6fbff" stop-opacity="1"/></linearGradient><radialGradient id="orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient><filter id="shadow" x="-20%" y="-30%" width="140%" height="165%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#042962" flood-opacity=".38"/></filter></defs>
-<g filter="url(#shadow)"><g transform="translate(49 37)"><rect x="0" y="0" width="754" height="186" rx="93" fill="url(#silver)" stroke="#104784" stroke-width="3"/>
-<rect x="3" y="3" width="748" height="180" rx="90" fill="none" stroke="#fff" stroke-width="3"/>
-<rect x="10" y="10" width="734" height="166" rx="83" fill="url(#ocean)" stroke="#165079" stroke-width="2"/>
-<clipPath id="mask"><rect x="11" y="11" width="732" height="164" rx="82"/></clipPath>
-<g clip-path="url(#mask)">
-<rect width="754" height="186" fill="url(#bloom)"/>
-<path d="M475.02 0h98.02000000000001l-135.78 186h-98.02000000000001Z M588.12 0h18.096l-135.78 186h-18.096Z" fill="#ceffff" opacity=".085"/>
-<path d="M0 0H754V83.7 Q527.8 98.58 0 85.56Z" fill="url(#glint)"/>
-<path d="M0 163.68 C316.68 239.94 640.9 96.72 754 143.22 V186H0Z" fill="#99edff" opacity=".13"/>
-<path d="M0 152.51999999999998 Q437.32 226.92 754 119.04" fill="none" stroke="#b5faff" opacity=".47" stroke-width="2"/>
-</g></g><g transform="translate(135 130) scale(1.18)">
-<circle r="99" fill="url(#silver)" stroke="#093572" stroke-width="2"/>
-<circle r="94" fill="none" stroke="white" stroke-width="2"/>
-<circle r="86" fill="url(#orb)" stroke="#2b68ab" stroke-width="3"/>
-<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#glass)"/>
-<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-43 45H43M-30 58H30" stroke="#a4efff" stroke-width="6"/><path d="M-15 -38A15 15 0 1 1 4 -23Q0 -22 0 -16V-11L56 18Q65 24 55 30H-55Q-65 24 -56 18L0 -11" stroke="white" stroke-width="9"/></g><g transform="translate(45 -29) scale(.46)"><path d="M0 -29 16 0 0 29 -16 0Z" fill="#0ab676" stroke="#f4ffff" stroke-width="2"/><path d="M0 -28 -15 0H-5Z" fill="#f4ffcf"/><path d="M0 -28 -5 0H5Z" fill="#80ffbb"/><path d="M0 -28 5 0H15Z" fill="#19e992"/><path d="M-15 0H-5L0 28Z" fill="#32faac"/><path d="M5 0H15L0 28Z" fill="#008663"/></g>
-<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g><path aria-label="CAS Index" transform="translate(268 97.48) scale(0.633888)" fill="url(#snow)" d="M69.88 91.56C63.33 94.73 54.79 96.31 44.25 96.31C30.5 96.31 19.69 92.27 11.81 84.19C3.94 76.1 0 65.33 0 51.88C0 37.54 4.43 25.92 13.28 17C22.14 8.08 33.63 3.63 47.75 3.63C56.5 3.63 63.88 4.73 69.88 6.94L69.88 26.38C63.88 22.79 57.04 21 49.38 21C40.96 21 34.17 23.65 29 28.94C23.83 34.23 21.25 41.4 21.25 50.44C21.25 59.1 23.69 66.01 28.56 71.16C33.44 76.3 40 78.88 48.25 78.88C56.13 78.88 63.33 76.96 69.88 73.13ZM164.31 94.75L142.31 94.75L135.94 74.81L104.06 74.81L97.75 94.75L75.88 94.75L108.5 5.13L132.44 5.13ZM131.31 59.31L121.69 29.19C120.98 26.94 120.48 24.25 120.19 21.13L119.69 21.13C119.48 23.75 118.96 26.35 118.13 28.94L108.38 59.31ZM171.38 91.31L171.38 71.31C175 74.35 178.94 76.64 183.19 78.16C187.44 79.68 191.73 80.44 196.06 80.44C198.6 80.44 200.82 80.21 202.72 79.75C204.61 79.29 206.2 78.66 207.47 77.84C208.74 77.03 209.69 76.07 210.31 74.97C210.94 73.86 211.25 72.67 211.25 71.38C211.25 69.63 210.75 68.06 209.75 66.69C208.75 65.31 207.39 64.04 205.66 62.88C203.93 61.71 201.88 60.58 199.5 59.5C197.13 58.42 194.56 57.31 191.81 56.19C184.81 53.27 179.59 49.71 176.16 45.5C172.72 41.29 171 36.21 171 30.25C171 25.58 171.94 21.57 173.81 18.22C175.69 14.86 178.24 12.1 181.47 9.94C184.7 7.77 188.44 6.18 192.69 5.16C196.94 4.14 201.44 3.63 206.19 3.63C210.85 3.63 214.99 3.91 218.59 4.47C222.2 5.03 225.52 5.9 228.56 7.06L228.56 25.75C227.06 24.71 225.43 23.79 223.66 23C221.89 22.21 220.06 21.55 218.19 21.03C216.31 20.51 214.45 20.13 212.59 19.88C210.74 19.63 208.98 19.5 207.31 19.5C205.02 19.5 202.94 19.72 201.06 20.16C199.19 20.59 197.6 21.21 196.31 22C195.02 22.79 194.02 23.74 193.31 24.84C192.6 25.95 192.25 27.19 192.25 28.56C192.25 30.06 192.65 31.41 193.44 32.59C194.23 33.78 195.35 34.91 196.81 35.97C198.27 37.03 200.04 38.07 202.13 39.09C204.21 40.11 206.56 41.17 209.19 42.25C212.77 43.75 215.99 45.34 218.84 47.03C221.7 48.72 224.15 50.63 226.19 52.75C228.23 54.88 229.79 57.3 230.88 60.03C231.96 62.76 232.5 65.94 232.5 69.56C232.5 74.56 231.55 78.76 229.66 82.16C227.76 85.55 225.19 88.3 221.94 90.41C218.69 92.51 214.91 94.02 210.59 94.94C206.28 95.85 201.73 96.31 196.94 96.31C192.02 96.31 187.34 95.9 182.91 95.06C178.47 94.23 174.63 92.98 171.38 91.31ZM302.75 94.75L282.56 94.75L282.56 5.13L302.75 5.13ZM383 94.75L363.31 94.75L363.31 59.19C363.31 49.27 359.77 44.31 352.69 44.31C349.27 44.31 346.46 45.63 344.25 48.25C342.04 50.88 340.94 54.21 340.94 58.25L340.94 94.75L321.19 94.75L321.19 30.75L340.94 30.75L340.94 40.88L341.19 40.88C345.9 33.08 352.75 29.19 361.75 29.19C375.92 29.19 383 37.98 383 55.56ZM461.25 94.75L441.5 94.75L441.5 85.94L441.25 85.94C436.75 92.85 430.15 96.31 421.44 96.31C413.44 96.31 407 93.49 402.13 87.84C397.25 82.2 394.81 74.31 394.81 64.19C394.81 53.6 397.5 45.13 402.88 38.75C408.25 32.38 415.29 29.19 424 29.19C432.25 29.19 438 32.15 441.25 38.06L441.5 38.06L441.5 0L461.25 0ZM441.88 63.63L441.88 58.81C441.88 54.65 440.67 51.19 438.25 48.44C435.83 45.69 432.69 44.31 428.81 44.31C424.44 44.31 421.02 46.03 418.56 49.47C416.1 52.91 414.88 57.63 414.88 63.63C414.88 69.25 416.06 73.58 418.44 76.63C420.81 79.67 424.1 81.19 428.31 81.19C432.31 81.19 435.57 79.58 438.09 76.38C440.61 73.17 441.88 68.92 441.88 63.63ZM535.38 68.38L493.63 68.38C494.29 77.67 500.15 82.31 511.19 82.31C518.23 82.31 524.42 80.65 529.75 77.31L529.75 91.56C523.83 94.73 516.15 96.31 506.69 96.31C496.35 96.31 488.33 93.45 482.63 87.72C476.92 81.99 474.06 74 474.06 63.75C474.06 53.13 477.15 44.71 483.31 38.5C489.48 32.29 497.06 29.19 506.06 29.19C515.4 29.19 522.61 31.96 527.72 37.5C532.82 43.04 535.38 50.56 535.38 60.06ZM517.06 56.25C517.06 47.08 513.35 42.5 505.94 42.5C502.77 42.5 500.03 43.81 497.72 46.44C495.41 49.06 494 52.33 493.5 56.25ZM608.94 30.75L587.81 61.75L608.81 94.75L586.06 94.75L576.81 77.5C576.06 76.13 575.17 74.19 574.13 71.69L573.88 71.69C573.25 73.44 572.4 75.31 571.31 77.31L562 94.75L539.31 94.75L560.94 62.88L540.63 30.75L563.5 30.75L572.63 48.69C573.83 51.06 574.69 53.06 575.19 54.69L575.44 54.69C576.1 52.73 577 50.69 578.13 48.56L587.44 30.75Z"/><rect x="678" y="102.5" width="106" height="55" rx="27.5" fill="url(#gel)" stroke="#134786" stroke-width="2"/><rect x="680" y="104.5" width="102" height="51" rx="25.5" fill="none" stroke="white" opacity=".86" stroke-width="2"/><path aria-label="wave 4" transform="translate(689.0 121.18) scale(0.193464)" fill="#074586" d="M126.38 0L102.69 89.63L80.31 89.63L65.44 32.13C64.65 29.13 64.17 25.77 64 22.06L63.75 22.06C63.38 26.15 62.83 29.5 62.13 32.13L46.88 89.63L23.56 89.63L0 0L22.06 0L34.69 59.69C35.23 62.23 35.63 65.65 35.88 69.94L36.25 69.94C36.42 66.73 37.02 63.23 38.06 59.44L54.31 0L75.94 0L90.63 60.19C91.17 62.4 91.65 65.6 92.06 69.81L92.31 69.81C92.48 66.52 92.92 63.19 93.63 59.81L106 0ZM183.94 89.63L165.25 89.63L165.25 80.44L165 80.44C160.71 87.6 154.35 91.19 145.94 91.19C139.73 91.19 134.84 89.43 131.28 85.91C127.72 82.39 125.94 77.69 125.94 71.81C125.94 59.4 133.29 52.23 148 50.31L165.38 48C165.38 41 161.58 37.5 154 37.5C146.38 37.5 139.13 39.77 132.25 44.31L132.25 29.44C135 28.02 138.76 26.77 143.53 25.69C148.3 24.6 152.65 24.06 156.56 24.06C174.81 24.06 183.94 33.17 183.94 51.38ZM165.38 63.63L165.38 59.31L153.75 60.81C147.33 61.65 144.13 64.54 144.13 69.5C144.13 71.75 144.91 73.59 146.47 75.03C148.03 76.47 150.15 77.19 152.81 77.19C156.52 77.19 159.54 75.91 161.88 73.34C164.21 70.78 165.38 67.54 165.38 63.63ZM260.5 25.63L236.69 89.63L214.19 89.63L191.5 25.63L212.63 25.63L223.75 65.06C225 69.52 225.73 73.31 225.94 76.44L226.19 76.44C226.48 73.48 227.25 69.81 228.5 65.44L239.88 25.63ZM325.19 63.25L283.44 63.25C284.1 72.54 289.96 77.19 301 77.19C308.04 77.19 314.23 75.52 319.56 72.19L319.56 86.44C313.65 89.6 305.96 91.19 296.5 91.19C286.17 91.19 278.15 88.32 272.44 82.59C266.73 76.86 263.88 68.88 263.88 58.63C263.88 48 266.96 39.58 273.13 33.38C279.29 27.17 286.88 24.06 295.88 24.06C305.21 24.06 312.43 26.83 317.53 32.38C322.64 37.92 325.19 45.44 325.19 54.94ZM306.88 51.13C306.88 41.96 303.17 37.38 295.75 37.38C292.58 37.38 289.84 38.69 287.53 41.31C285.22 43.94 283.81 47.21 283.31 51.13ZM423.44 0L423.44 56.5L434.19 56.5L434.19 71.25L423.44 71.25L423.44 89.63L405.44 89.63L405.44 71.25L366.38 71.25L366.38 55.81C369.83 51.94 373.42 47.7 377.13 43.09C380.83 38.49 384.42 33.75 387.88 28.88C391.33 24 394.55 19.09 397.53 14.16C400.51 9.22 403.04 4.5 405.13 0ZM384.06 56.5L405.44 56.5L405.44 25.19C403.98 27.9 402.4 30.64 400.69 33.41C398.98 36.18 397.19 38.91 395.31 41.59C393.44 44.28 391.54 46.89 389.63 49.41C387.71 51.93 385.85 54.29 384.06 56.5Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="cas-title cas-description">
+  <title id="cas-title">CAS Index v1.0</title>
+  <desc id="cas-description">A crystal clasp on a white hanger above two index tabs, inside a blue glass badge.</desc>
+  <defs>
+    <filter id="cas-lift" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#062F54" flood-opacity="0.32"/>
+    </filter>
+    <filter id="cas-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <filter id="cas-facet" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#03442F" flood-opacity="0.46"/>
+    </filter>
+    <linearGradient id="cas-rim" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".36" stop-color="#F8FFFF" stop-opacity=".99"/>
+      <stop offset=".78" stop-color="#C8E1EA"/>
+      <stop offset=".93" stop-color="#F3FDFF"/>
+      <stop offset="1" stop-color="#A5C1CE"/>
+    </linearGradient>
+    <linearGradient id="cas-specular" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".12" stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="cas-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <linearGradient id="cas-aqua" x2="1" y2="0">
+      <stop offset="0" stop-color="#193C94"/>
+      <stop offset=".24" stop-color="#226CD3"/>
+      <stop offset=".58" stop-color="#129FD2"/>
+      <stop offset="1" stop-color="#15C99E"/>
+    </linearGradient>
+    <linearGradient id="cas-g1" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFFB2"/>
+      <stop offset="0.5" stop-color="#B7F443"/>
+      <stop offset="1" stop-color="#83DC17"/>
+    </linearGradient>
+    <linearGradient id="cas-g2" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0FF87"/>
+      <stop offset="0.5" stop-color="#71DC2F"/>
+      <stop offset="1" stop-color="#209C28"/>
+    </linearGradient>
+    <linearGradient id="cas-g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#CEFF63"/>
+      <stop offset="0.5" stop-color="#5ADB23"/>
+      <stop offset="1" stop-color="#0A9935"/>
+    </linearGradient>
+    <linearGradient id="cas-g4" x2="0" y2="1">
+      <stop offset="0" stop-color="#67D926"/>
+      <stop offset="0.5" stop-color="#167734"/>
+      <stop offset="1" stop-color="#004D34"/>
+    </linearGradient>
+    <linearGradient id="cas-g5" x2="1" y2="1">
+      <stop offset="0" stop-color="#42BA19"/>
+      <stop offset="1" stop-color="#015529"/>
+    </linearGradient>
+    <linearGradient id="cas-g6" x2="0" y2="1">
+      <stop offset="0" stop-color="#99E532"/>
+      <stop offset="0.5" stop-color="#2B9F15"/>
+      <stop offset="1" stop-color="#056633"/>
+    </linearGradient>
+    <g id="cas-gem">
+      <path d="M0-66 34 0 0 66-34 0Z" fill="#279A24" stroke="#176A34" stroke-opacity=".56" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-66-34 0H-16Z" fill="url(#cas-g2)"/>
+      <path d="M0-66 16 0H34Z" fill="url(#cas-g3)"/>
+      <path d="M0-66-17 0H17Z" fill="url(#cas-g1)"/>
+      <path d="M-34 0H-16L0 66Z" fill="url(#cas-g4)"/>
+      <path d="M34 0H16L0 66Z" fill="url(#cas-g5)"/>
+      <path d="M-17 0H17L0 66Z" fill="url(#cas-g6)"/>
+      <path d="M0-66-15 0-5 0 11-22Z" fill="white" opacity=".32"/>
+      <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+    </g>
+    <radialGradient id="cas-pearl">
+      <stop offset="0" stop-color="#E1FFFF" stop-opacity=".02"/>
+      <stop offset=".59" stop-color="#B5FAFF" stop-opacity=".08"/>
+      <stop offset=".86" stop-color="#FFFFFF" stop-opacity=".32"/>
+      <stop offset=".94" stop-color="#C8FFFF" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".69"/>
+    </radialGradient>
+    <g id="cas-bubble">
+      <circle r="20" fill="url(#cas-pearl)" stroke="#F5FFFF" stroke-opacity=".63"/>
+      <path d="M-16-6C-12-19 3-18-2-13Q-10-10-13-5T-16-6" fill="white" opacity=".85"/>
+      <path d="M3 16Q15 10 16 2Q17 15 3 16" fill="#F7FFFF" opacity=".68"/>
+    </g>
+    <radialGradient id="cas-inside" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".915" stop-color="#93E6FF" stop-opacity=".32"/>
+      <stop offset=".99" stop-color="#003675" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#032657" stop-opacity=".65"/>
+    </radialGradient>
+    <linearGradient id="cas-bottom" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E0FFFF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="cas-ocean" x2="0" y2="1">
+      <stop offset="0" stop-color="#64C6FD"/>
+      <stop offset="0.333" stop-color="#2673CA"/>
+      <stop offset=".8" stop-color="#154A9E"/>
+      <stop offset="1" stop-color="#102B77"/>
+    </linearGradient>
+    <radialGradient id="cas-sphere" cy=".43">
+      <stop offset="0" stop-color="#D2FFF2" stop-opacity="1"/>
+      <stop offset=".51" stop-color="#8EF3FF" stop-opacity=".79"/>
+      <stop offset="1" stop-color="#37CBFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cas-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F3FFFF"/>
+      <stop offset=".91" stop-color="#BEE7F4"/>
+      <stop offset="1" stop-color="#F9FFFF"/>
+    </linearGradient>
+    <linearGradient id="cas-innerLine" x2="0" y2="1">
+      <stop offset="0" stop-color="#006B7F"/>
+      <stop offset="0.5" stop-color="#0C9283"/>
+      <stop offset="1" stop-color="#A1F5B1"/>
+    </linearGradient>
+    <g id="cas-glass">
+      <rect x="16" y="15" width="788" height="222" rx="111" fill="url(#cas-rim)" stroke="#7DADCA" stroke-opacity=".46" stroke-width="1.5"/>
+      <rect x="24" y="23" width="772" height="206" rx="103" fill="url(#cas-aqua)" stroke="url(#cas-innerLine)" stroke-width="2"/>
+      <path d="M47 99C47 61 83 29 132 29H691C740 29 774 56 765 91 758 116 740 128 706 128Q392 120 105 128C67 129 47 119 47 99" fill="url(#cas-specular)" opacity=".84"/>
+      <path d="M56 74Q81 28 135 28H686Q741 28 761 65C740 42 713 34 680 34H139Q85 33 56 74" fill="#ECFFFF" opacity=".55"/>
+      <path d="M30 140C44 207 84 222 133 222H690C752 222 785 179 789 136 778 187 746 215 685 215Q349 219 140 215C78 215 44 193 30 140" fill="url(#cas-bottom)" opacity=".54"/>
+      <rect x="20" y="19" width="780" height="214" rx="107" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".85"/>
+    </g>
+    <g id="cas-lens">
+      <circle r="90" fill="url(#cas-edge)" stroke="#95B5CE" stroke-width="1"/>
+      <circle r="84" fill="url(#cas-ocean)" stroke="#13497C" stroke-width="1.8"/>
+      <circle r="82" fill="url(#cas-sphere)"/>
+      <circle r="81" fill="url(#cas-inside)" opacity=".76"/>
+      <path d="M-73-12C-72-55-36-80 0-80 36-80 63-57 62-36 60-5 22-1-2-2S-73 8-73-12" fill="url(#cas-specular)" opacity=".92"/>
+      <path d="M-76-26C-59-78-13-83 12-78-41-79-55-52-76-26" fill="white" opacity=".55"/>
+      <path d="M-60 52Q0 107 62 49C32 88-28 93-60 52" fill="#B4F1FF" opacity=".48"/>
+    </g>
+    <path id="cas-twinkle" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="white"/>
+    <g id="cas-name" aria-label="CAS Index" fill-rule="evenodd" fill="url(#cas-milk)">
+      <path transform="translate(0 0)" d="M56 21C53 7 43-1 29-1 10-1 0 13 0 35S10 71 29 71C44 71 54 62 57 48Q57 46 55 46H46Q44 46 43 49C41 56 36 60 29 60C18 60 13 50 13 35S18 10 29 10Q40 10 43 21Q43 23 46 23H54Q57 23 56 21Z"/>
+      <path transform="translate(62 0)" d="M0 62 22 5Q24-1 31-1T40 5L62 62C65 71 52 75 49 66L44 52H18L13 66C10 75-3 71 0 62ZM22 41H40L31 14Z"/>
+      <path transform="translate(130 0)" d="M52 14C48 4 38-1 26-1 11-1 1 7 1 19 1 32 10 36 24 40 36 43 41 45 41 51 41 57 36 60 28 60Q16 60 12 50C9 43-3 47 0 55 4 66 15 71 28 71 44 71 54 63 54 50 54 37 45 33 30 29 18 26 14 24 14 18 14 13 19 10 26 10Q36 10 40 19C44 26 56 23 52 14Z"/>
+      <path transform="translate(215 0)" d="M6 0H28C36 0 36 11 28 11H23V59H28C36 59 36 70 28 70H6C-2 70-2 59 6 59H11V11H6C-2 11-2 0 6 0Z"/>
+      <path transform="translate(258 0)" d="M0 23C0 15 11 15 11 23V25C15 19 21 17 28 17Q46 17 46 37V65C46 73 34 73 34 65V39Q34 27 24 27C16 27 12 33 12 42V65C12 73 0 73 0 65Z"/>
+      <path transform="translate(312 0)" d="M36 24V4C36-4 48-4 48 4V65C48 73 37 73 37 65V63Q32 71 21 71C8 71 0 60 0 44S8 17 21 17Q31 17 36 24ZM24 27C32 27 36 34 36 44S32 61 24 61 12 54 12 44 16 27 24 27Z"/>
+      <path transform="translate(368 0)" d="M46 47Q47 47 47 44C47 27 38 17 24 17 9 17 0 28 0 44S9 71 24 71Q41 71 46 57Q47 54 44 54H37Q35 54 34 56C32 60 28 61 24 61Q13 61 12 47ZM12 39C13 31 17 27 24 27Q34 27 35 39Z"/>
+      <path transform="translate(420 0)" d="M2 27C-3 20 7 13 12 20L24 35 36 20C41 13 51 20 46 27L31 44 46 62C52 69 42 75 36 69L24 53 11 69C6 75-4 69 2 62L17 44Z"/>
+    </g>
+    <g id="cas-mark">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#cas-facet)">
+        <path d="M-40 39H40" stroke="#7DDEFF" stroke-width="8"/>
+        <path d="M-27 54H27" stroke="#B9FF84" stroke-width="7"/>
+        <path d="M-14-40C-14-59 14-60 14-42C14-30 0-30 0-20V-16" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M-5-16Q0-19 5-16L52 9C60 13 58 24 49 24H-49C-58 24-60 13-52 9Z" stroke="#FFFFFF" stroke-width="10"/>
+      </g>
+      <path d="M-39 37H39M-26 52H26" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".64"/>
+      <use xlink:href="#cas-gem" transform="translate(0 5) scale(.416)" filter="url(#cas-depth)"/>
+      <use xlink:href="#cas-twinkle" transform="translate(42 -31) scale(1.03)"/>
+      <use xlink:href="#cas-twinkle" transform="translate(-47 -17) scale(.58)"/>
+    </g>
+    <g id="cas-version" transform="translate(651 104)">
+      <rect width="100" height="47" rx="23.5" fill="url(#cas-milk)" stroke="#FFFFFF" stroke-width="1.7"/>
+      <path d="M7 19Q10 2 30 3H73Q90 3 94 19Z" fill="white" opacity=".7"/>
+      <g transform="translate(17 11)" fill="#1B67AC">
+        <g fill-rule="evenodd" transform="scale(0.375000 0.357143)">
+          <path transform="translate(0 0)" d="M0 25C-3 17 9 14 12 22L24 56 36 22C39 14 51 17 48 25L31 65Q29 71 24 71T17 65Z"/>
+          <path transform="translate(57 0)" d="M18 17 9 24C3 28-4 20 2 15L19 2C24-2 30-1 30 6V64C30 73 18 73 18 64Z"/>
+          <path transform="translate(101 0)" d="M7 56C17 56 17 71 7 71S-3 56 7 56Z"/>
+          <path transform="translate(125 0)" d="M25-1Q0-1 0 35T25 71 50 35 25-1ZM25 10Q38 10 38 35T25 60 12 35 25 10Z"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#cas-glass" filter="url(#cas-lift)"/>
+  <use xlink:href="#cas-bubble" transform="translate(705 58) scale(0.51)"/>
+  <use xlink:href="#cas-bubble" transform="translate(727 77) scale(0.22)"/>
+  <use xlink:href="#cas-bubble" transform="translate(701 186) scale(0.28)"/>
+  <use xlink:href="#cas-bubble" transform="translate(219 196) scale(0.45)"/>
+  <use xlink:href="#cas-bubble" transform="translate(235 182) scale(0.14)"/>
+  <g transform="translate(130 126) scale(.9)">
+    <use xlink:href="#cas-lens" filter="url(#cas-depth)"/>
+    <use xlink:href="#cas-mark"/>
+  </g>
+  <g transform="translate(233 96) scale(.847 .86)" filter="url(#cas-depth)">
+    <use xlink:href="#cas-name" y="2" stroke="#154983" stroke-width="1" opacity=".72"/>
+    <use xlink:href="#cas-name"/>
+  </g>
+  <use xlink:href="#cas-version" filter="url(#cas-depth)" aria-label="v1.0"/>
 </svg>

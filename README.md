@@ -1,53 +1,41 @@
-<p align="center"><img src="release/branding/banner_corebridge_hub.svg" width="940" alt="TS3 CoreBridge Hub · Modules for The Sims 3"></p>
+<p align="center">
+  <img src="release/branding/banner_corebridge_simfluidity_v1.svg" width="820" alt="TS3 CoreBridge + SimFluidity">
+</p>
 
 <p align="center">
-  <a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0"><strong>Download SimFluidity v1.2.0</strong></a> ·
-  <a href="release/README.md">Install guide</a> ·
+  <a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0"><img alt="SimFluidity v1.2.0" src="https://img.shields.io/badge/SimFluidity-v1.2.0-1B5EBF?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-29845E?style=flat-square"></a>
+  <img alt="Windows · The Sims 3 patches 1.67 and 1.69" src="https://img.shields.io/badge/Windows-1.67%20%2F%201.69-387DA7?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="release/README.md"><strong>Download &amp; install</strong></a> ·
   <a href="docs/README.md">Developer notes</a> ·
   <a href="https://costagus.tumblr.com/">@costagus</a> ·
   <a href="https://ko-fi.com/guscosta">Ko-fi</a>
 </p>
 
-# TS3 CoreBridge Hub
+# TS3 CoreBridge
 
-I started timing The Sims 3 to find out why a houseboat in Isla Paradiso could hold up a whole town. CoreBridge lets me measure the game and patch specific methods as they load. **SimFluidity is the only public download.** It includes the base.
+I started with a busy save in Isla Paradiso and a question. Why does the whole town pause when I turn up the speed?
 
-## Mod shelf
+CoreBridge helps me time what The Sims 3 is doing and change small pieces of game code as they load. If you’re here to play, **[SimFluidity v1.2.0](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0)** is the public download. It cuts down on repeated route planning and work the simulation can safely skip.
 
-| Project | Status | What it does |
-|:---|:---|:---|
-| <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) |
-| <img width="195" src="release/branding/simfluidity_badge.svg" alt="SimFluidity"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **SimFluidity v1.2.0** · Simulation and routing fixes. [Download and install](release/README.md) |
-| <img width="195" src="release/branding/casindex_badge.svg" alt="CAS Index"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **CAS Index** · Opt-in clothing search and grid experiments. [Wave 4 results](#cas-index) |
-| MemoryGuard | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Save diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#memoryguard--save-diagnostics) |
-| RouteWatch | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Stuck-route diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#routewatch--stuck-route-diagnostics) |
+## What’s in the project
 
-In source, `CoreBridge/base.json` configures the runtime and `CoreBridge/modules/*.json` holds each module’s settings. Keep `corebridge_patches.json` if you play with the v1.2.0 ZIP.
+```text
+TS3 CoreBridge                     runtime, telemetry and cache
+CoreBridge/base.json
+└── modules/
+    ├── simfluidity.json           simulation & routing   · v1.2.0 released
+    └── casindex.json              Create a Sim          · Wave 3 in progress
+```
 
-## SimFluidity
+This is the [source layout](src/CoreBridge.Patcher/CoreBridge/). The released ZIP still uses `corebridge_patches.json`. Keep that file if you’re playing v1.2.0.
 
-Average frame time fell from **50.36 to 43.27 ms** between v1.1 and v1.2. Both runs used the same Isla Paradiso save, three minutes at Speed 3 and the same three NRaas mods. [See the full comparison](release/README.md#isla-paradiso-at-speed-3).
+**SimFluidity** · On the same Isla Paradiso save at Speed 3, average frame time went from **50.36 ms** in v1.1 to **43.27 ms** in v1.2. Both runs lasted three minutes with the same three NRaas mods. [See the comparison](release/README.md#isla-paradiso-at-speed-3).
 
-## CAS Index
-
-**Wave 4 is still in testing.** Clothing rows were reused on **4/4 eligible switches** after one cold start. The full switch was slower in B. A single preset lookup took 642 ms, and that spike alone does not explain the difference.
-
-| Five category switches per run | A · reuse off | B · reuse on |
-|:---|---:|---:|
-| `ItemGrid.Clear` total | 256.3 ms | 0.11 ms (−99.96%) |
-| `ItemGrid.AddItem` calls | 20 | 8 (−60%) |
-| `UIManager.LoadLayout` calls | 20 | 8 (−60%) |
-| Full switch, mean | 354.17 ms | 584.10 ms |
-
-Waves 1–2 reduced the work needed to find clothes. These means compare the earlier off run with **two later sessions** using the lookup changes. They are separate from the row test above.
-
-| Mean ms per call | Earlier baseline | Later runs |
-|:---|---:|---:|
-| `GetVisibleCASParts` | 1.33 | 0.13–0.18 |
-| `HideUnusedIcons` | 9.50 | 1.08–1.33 |
-| `LoadParts` | 5.78 | 1.83–1.89 |
-
-The Store row still gets a fresh layout. Long sessions and safe Store row reuse are open work before a public release. [Read the test notes](docs/README.md#cas-index-research).
+**CAS Index** · In the Wave 2 test, the average part lookup dropped from 1.3311 to 0.2487 ms. The full category switch took longer, with seven switches in A and five in B. Wave 3 measures where the clothing grid spends that time. It’s unreleased and still needs a live A/B test. [Read the timings](docs/14_CAS_POPULATEGRID_WAVE3.md).
 
 ## Before loading a save
 
@@ -78,4 +66,4 @@ powershell -ExecutionPolicy Bypass -File src/CoreBridge.Managed/build.ps1
 
 I use ILSpy, Ghidra and Companion64 to trace and measure the game, and Codex to help with code and documentation. The [MIT-licensed source](LICENSE) and test notes are open for review. Timings come from individual saves and can vary with your town and mods.
 
-Independent fan project. Unaffiliated with Electronic Arts.
+*An independent fan project, unaffiliated with Electronic Arts.*

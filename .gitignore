@@ -16,8 +16,13 @@ build/
 # Release binaries & archives (attach these to GitHub Releases, not git history)
 release/*.zip
 release/*.sha256
-release/TS3_CoreBridge_SimFluidity_v1.0/
+release/TS3_CoreBridge_SimFluidity_v1.*/
 release/branding/mts_png/
+
+# Private local notes / social assets
+tumblr/
+templates/
+docs/RELEASE_STANDARD.md
 
 # Build outputs (.NET & C++/CMake) & local RE tools
 NuGet/
