@@ -1,24 +1,45 @@
-# Documentação Técnica — Projeto TS3 Engine-Bridge & Suíte Temática 2026
+[← TS3 CoreBridge](../README.md) · [Downloads and installation](../release/README.md)
 
-Índice da documentação técnica produzida na **Fase 0 ("Operação Desmontagem & Inteligência")** sobre The Sims 3 `1.67.2.024037` (Steam, todas as 11 EPs + 9 SPs), seguindo a regra **Zero Placebo**.
+# Developer notes
 
-## Documentos da Fase 0
+Start with the [live SimFluidity results](../release/README.md#isla-paradiso-at-speed-3) or the [current CAS investigation](14_CAS_POPULATEGRID_WAVE3.md). For a code review, the tables below link to the original notes by topic.
 
-1. **[00_ARCHITECTURE_OVERVIEW.md](00_ARCHITECTURE_OVERVIEW.md)**  
-   Inventário verificado de `TS3W.exe` (PE/seções/SHA-256), arquitetura duas-camadas C++ ↔ Mono, especificação completa e validada do formato binário/criptografia **S3SA (`0x073FAA07`)**, tabela das **10 DLLs extraídas** e **9.778 arquivos `.cs` decompilados**, catálogo de **10.349 recursos** de `GameplayData.package` e layout de isolamento em `_test_profile/`.
+**EN** · English technical notes &nbsp; **PT-BR** · Historical development notes in Portuguese. Early plans include experiments that were later dropped. Check the release notes before using an old setting.
 
-2. **[01_NATIVE_MONO_BRIDGE.md](01_NATIVE_MONO_BRIDGE.md)**  
-   Mapeamento nativo completo de `TS3W.exe` via **Ghidra 12.2 Headless** (27.164 funções indexadas) + scanner PE/AOB:
-   - **6 padrões AOB 100% únicos (`hits = 1`)** resilientes entre patch **1.67 e 1.69** (incluindo `mono_image_open_from_data` @ `0x00E84860` e `mono_add_internal_call` @ `0x00E82550`);
-   - Arquitetura pronta do **Pre-Load In-Memory IL-Patcher** com cache SHA-256 (100% compatível com *NRaas ErrorTrap*, *DXVK* e *Smooth Patch*);
-   - Mapa dos **1.780 `InternalCall`s** (**1.761 handlers C++ resolvidos**) + tabela IAT Win32 (incluindo `SHELL32!SHGetFolderPathW` @ `0x00F957BC` para isolamento de perfil).
+## Releases & benchmarks
 
-3. **[02_FLAGSHIP1_BOTTLENECK_DOSSIER.md](02_FLAGSHIP1_BOTTLENECK_DOSSIER.md)**  
-   Dossiê técnico consolidado dos **3 subagentes de auditoria paralela** sobre o Flagship #1 (`SimFluidity`):
-   - **Tick, `AlarmManager`, `EventTracker` & GC Mono (Boehm STW)**;
-   - **`Autonomy`, `SimUpdate` (spin-loop LowLOD `Sleep(0u)`, bomba de GC na chuva, `ActionData.Test` sem cache) & `Queries.GetObjects`**;
-   - **Routing & Cascatas de *Isla Paradiso* (`Helm.MoveToPort`), *Bridgeport* (9–12× metrô+lobby, deadlock/spin-wait de elevadores) e `GoHome` infinito off-camera**;
-   - Lista exata dos **12 pontos P0 do Profiler Zero-Placebo (Fase 1)** e matriz ranqueada **Tier 1 (IL-Patch C#) + Tier 2 (`InternalCall`s C++ multi-thread)** para a Fase 3.
+| Notes | Focus | Language |
+|---|---|---|
+| [10 · SimFluidity v1.2](10_V1_2_DEEP_RE_AND_ROADMAP.md) | Remaining costs, candidate changes and module design | EN |
+| [08 · SimFluidity v1.0 audit](08_SIMFLUIDITY_V1_AUDIT_AND_TUNING.md) | Which experiments shipped and why | PT-BR |
+| [07 · Wave 4](07_SIMFLUIDITY_WAVE4_PLAN.md) | Route planning and autonomy at Speed 3 | PT-BR |
+| [06 · Wave 3](06_SIMFLUIDITY_WAVE3_PLAN.md) | Route retries and alarm scheduling | PT-BR |
+| [05 · Wave 2](05_SIMFLUIDITY_WAVE2_PLAN.md) | Isla Paradiso investigations | PT-BR |
+| [04 · First patches](04_SIMFLUIDITY_TIER1_PLAN.md) | Initial simulation changes | PT-BR |
+| [02 · Bottleneck survey](02_FLAGSHIP1_BOTTLENECK_DOSSIER.md) | Where profiling began | PT-BR |
 
-4. **[../tools/README.md](../tools/README.md)**  
-   Guia de uso da toolchain CLI (`ts3_dbpf.py`, `decompile_all.ps1`, `ts3_pe_scan.py`, `ts3_mono_scan.py`, `MapTS3Engine.java`, `launch_isolated.ps1`).
+## CAS Index research
+
+| Notes | Focus | Language |
+|---|---|---|
+| [14 · Wave 3](14_CAS_POPULATEGRID_WAVE3.md) | Wave 2 live results, clothing grid probes and the next A/B run | EN |
+| [12 · Wave 2](12_CAS_INDEX_WAVE2_AUDIT.md) | Filtering, icon checks and rejected shortcuts | EN |
+| [11 · Wave 1](11_CAS_INDEX_V0_1.md) | Ordered BodyType buckets and the modular configuration | EN |
+
+## Compatibility & safety
+
+| Notes | Focus | Language |
+|---|---|---|
+| [14 · Sims3SettingsSetter](14_S3SS_COMPATIBILITY.md) | ASI loaders and the live test checklist | EN |
+| [13 · Gameplay core mods](13_COMPAT_GUARD_AND_CAS_AB.md) | Simler90, assembly checks and the CAS comparison tool | EN |
+| [09 · SimFluidity v1.1](09_V1_1_MODULARIZATION_AND_169_NRAAS.md) | Patcher modules, 1.69 detection and ErrorTrap P169 | EN |
+
+## Architecture
+
+| Notes | Focus | Language |
+|---|---|---|
+| [03 · Build and test guide](03_PHASE1_COREBRIDGE_GUIDE.md) | Local dependencies, isolated profiles and benchmarks | PT-BR |
+| [01 · Native bridge](01_NATIVE_MONO_BRIDGE.md) | How the Windows process reaches Mono | PT-BR |
+| [00 · Engine overview](00_ARCHITECTURE_OVERVIEW.md) | Game assemblies, resources and the original design | PT-BR |
+
+[Tooling guide (PT-BR)](../tools/README.md) · [Current base configuration](../src/CoreBridge.Patcher/CoreBridge/base.json) · [Module settings](../src/CoreBridge.Patcher/CoreBridge/modules/)

@@ -1,122 +1,69 @@
-![TS3 CoreBridge + SimFluidity v1.0 — Simulation & Routing Optimizer for The Sims 3](release/branding/banner_corebridge_simfluidity_v1.svg)
+<p align="center">
+  <img src="release/branding/banner_corebridge_simfluidity_v1.svg" width="820" alt="TS3 CoreBridge + SimFluidity">
+</p>
 
-# TS3 CoreBridge — SimFluidity v1.2
+<p align="center">
+  <a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0"><img alt="SimFluidity v1.2.0" src="https://img.shields.io/badge/SimFluidity-v1.2.0-1B5EBF?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-29845E?style=flat-square"></a>
+  <img alt="Windows · The Sims 3 patches 1.67 and 1.69" src="https://img.shields.io/badge/Windows-1.67%20%2F%201.69-387DA7?style=flat-square">
+</p>
 
-**Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3**
+<p align="center">
+  <a href="release/README.md"><strong>Download &amp; install</strong></a> ·
+  <a href="docs/README.md">Developer notes</a> ·
+  <a href="https://costagus.tumblr.com/">@costagus</a> ·
+  <a href="https://ko-fi.com/guscosta">Ko-fi</a>
+</p>
 
-If Speed 3 turns a busy evening in Isla Paradiso into a series of long pauses, **SimFluidity** targets the simulation and routing work behind those pauses. Built on top of the modular **TS3 CoreBridge** engine, it spaces out idle NPC updates, stops Sims from hammering failed routes in tight loops, fixes a houseboat port-departure bug, and eliminates redundant per-tick allocations.
+# TS3 CoreBridge
 
-With ErrorTrap v100, Overwatch v123 and MasterController v135 installed, average frame time fell from 50.36 ms in v1.1 to 43.27 ms in v1.2. The 95th percentile fell from 113.71 ms to 77.08 ms.
+I started with a busy save in Isla Paradiso and a question. Why does the whole town pause when I turn up the speed?
 
-> **[Download the latest published release](https://github.com/costagus/TS3-CoreBridge/releases/latest)** · **Platform:** Windows x64 · **Audited Build:** `1.67.2.024037` · **Preset:** 18 optimizations enabled
+CoreBridge helps me time what The Sims 3 is doing and change small pieces of game code as they load. If you’re here to play, **[SimFluidity v1.2.0](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0)** is the public download. It cuts down on repeated route planning and work the simulation can safely skip.
 
----
+## What’s in the project
 
-## SimFluidity v1.2 with NRaas (revision 7)
+```text
+TS3 CoreBridge                     runtime, telemetry and cache
+CoreBridge/base.json
+└── modules/
+    ├── simfluidity.json           simulation & routing   · v1.2.0 released
+    └── casindex.json              Create a Sim          · Wave 3 in progress
+```
 
-- `nonResidentialLotScanSkip` — Skip the nearby lot scan when the outdoor score cannot use its results on a non-residential lot.
-- `boundedEnvironmentScores` — Keep only the highest outdoor scores that can contribute under the current tuning. Preserve ties and the original order of addition.
-- `alarmCatchUp` — Advance overdue repeating alarms directly to the first scheduled tick at or after the current time.
-- `reactionRoomShortCircuit` — Skip both visibility checks when the room test already rules out a reaction.
+This is the [source layout](src/CoreBridge.Patcher/CoreBridge/). The released ZIP still uses `corebridge_patches.json`. Keep that file if you’re playing v1.2.0.
 
-Both versions ran for three minutes at Speed 3 on the same Isla Paradiso save (baseline_isla_A) with the three NRaas mods above. Times are in milliseconds. Lower is better.
+**SimFluidity** · On the same Isla Paradiso save at Speed 3, average frame time went from **50.36 ms** in v1.1 to **43.27 ms** in v1.2. Both runs lasted three minutes with the same three NRaas mods. [See the comparison](release/README.md#isla-paradiso-at-speed-3).
 
-![Isla Paradiso at Speed 3 with NRaas](release/branding/benchmark_v1_2.svg)
+**CAS Index** · In the Wave 2 test, the average part lookup dropped from 1.3311 to 0.2487 ms. The full category switch took longer, with seven switches in A and five in B. Wave 3 measures where the clothing grid spends that time. It’s unreleased and still needs a live A/B test. [Read the timings](docs/14_CAS_POPULATEGRID_WAVE3.md).
 
-| Metric (ms) | Vanilla | v1.1 + NRaas | v1.2 + NRaas | vs v1.1 |
-|---|---:|---:|---:|---:|
-| Average frame time | 59.95 | 50.36 | 43.27 | −14.1% |
-| 1% low (global) | 1,689.3 | 791.9 | 605.15 | −23.6% |
-| P95 frame time | — | 113.71 | 77.08 | −32.2% |
-| CalculateSimEnvironmentScore total | — | 1,271.7 | 352.07 | −72.3% |
-| Autonomy.Update total | — | 97,589 | 46,257 | −52.6% |
+## Before loading a save
 
-Compared with Vanilla, v1.2 reduced average frame time by 27.8% and global 1% low frame time by 64.2%. The longest Autonomy.Update call fell from 5,782 ms in v1.1 to 2,120 ms in v1.2. These runs measure the full preset and cannot isolate the effect of a single switch.
+Back up your saves and try a separate **Save As** slot first. Live testing used **1.67**. The [1.69 checks](docs/09_V1_1_MODULARIZATION_AND_169_NRAAS.md) cover executable detection and ErrorTrap P169 offline.
 
-## Features
-
-- **Fewer idle wake-ups:** Eligible off-screen NPCs with low simulation detail wait 15–25 ticks between idle updates, with staggered jitter to prevent synchronized spikes.
-- **Fewer repeated route failures:** Limits rapid retries toward the same blocked area and replaces eligible off-camera failure animations with a cooperative wait.
-- **Houseboats & ports:** Stops port reassignment after a failed houseboat departure (`LeavePort`) and skips unnecessary land turning checks for eligible NPCs seated in boats.
-- **Less temporary GC churn:** Avoids unnecessary list allocations for empty delayed-buff and opportunity queues, simplifies motive display updates, skips redundant weather-scoring allocations, and reuses follower lookups across adjacent route callbacks.
-- **Soft alarm scheduling:** Busy lots share a soft dispatch budget (~15.6 ms per simulation tick) so alarm bursts spread smoothly across frames.
-- **Independent controls:** Every optimization has its own toggle in `corebridge_patches.json` — zero placebo, zero forced regressions.
-
----
-
-## v1.0 benchmarks (Isla Paradiso — Speed 3, 3 Minutes)
-
-**Test G** compared the exact same frozen heavy Isla Paradiso save at Speed 3 for three minutes per configuration. Lower is better.
-
-![Vanilla and SimFluidity benchmark on Isla Paradiso](release/branding/benchmark_isla_paradiso.svg)
-
-| Measurement | Vanilla | SimFluidity v1.0 | Change |
-|---|---:|---:|---:|
-| Average frame-time interval | 59.95 ms | **47.10 ms** | **−21.4%** (~+27% FPS est.) |
-| 1% Low, global | 1,689.3 ms | **610.7 ms** | **−63.8%** |
-| Worst freeze spike | >5,663 ms | **2,074 ms** | **>3.58 s shorter** |
-| Total Routing C++ CPU / 10k ticks¹ | 44.31 s | **15.66 s** | **−64.7%** |
-| `Route.PlanFromPoint` average | 361.5 ms | **28.5 ms** | **−92.1%** |
-| `CheckAndUpdateForHouseboats` average | 38.3 ms | **7.94 ms** | **−79.3%** |
-
-*¹ Timing includes callbacks, waits, and nested plans, normalized per 10,000 simulation ticks. Hardware, world, population, weather, and other mods will affect individual results.*
-
----
-
-## SimFluidity v1.1 and NRaas
-
-In a three-minute run on patch 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135, average frame time was **50.36 ms**, down 16.0% from Vanilla. ErrorTrap logged no script exceptions. We saved and reloaded successfully.
-
-![Isla Paradiso at Speed 3 with Vanilla, v1.0 standalone and v1.1 with three NRaas mods](release/branding/benchmark_v1_1_nraas.svg)
-
-The [v1.1 patcher](docs/09_V1_1_MODULARIZATION_AND_169_NRAAS.md) splits the IL patches into modules and checks method layouts. We tested `TS3.exe` detection in a simulated 1.69 install and verified all 24 probes offline with ErrorTrap P169’s `ScriptCore.dll`. A live 1.69 test is still pending.
-
-## Requirements & Compatibility
-
-- **OS:** 64-bit Windows running the 32-bit Windows edition of The Sims 3.
-- **Runtimes:**
-  - [.NET 8 Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0) (for `CoreBridge.Patcher`)
-  - [Microsoft Visual C++ Redistributable (x86)](https://aka.ms/vs/17/release/vc_redist.x86.exe) (for `CoreBridge.Native.asi`)
-- **Audited Game Build:** `1.67.2.024037` (Steam/Retail). The v1.1 checks for 1.69 are offline only.
-
-| Existing Setup | Coexistence Notes |
+| Playing with | What to know |
 |---|---|
-| **NRaas Overwatch** | Compatible. Keep your package as-is. |
-| **NRaas ErrorTrap** | Match ErrorTrap to your game patch. The v1.1 run on 1.67 used v100. |
-| **Smooth Patch / `TS3Patch.asi`** | Compatible. Installer detects existing ASI loaders and will **never** overwrite your `version.dll`. |
-| **Apex Radiance** | Compatible. CoreBridge does not hook D3D9 or overwrite Apex Radiance's engine patches. |
-| **DXVK / ReShade** | Compatible. Ships no `d3d9.dll`. |
+| NRaas | Tested on 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135. Match ErrorTrap to your patch. |
+| Smooth Patch | Keep one ASI loader. Skip the optional proxy if you already have a working loader. |
+| [Sims3SettingsSetter (S3SS)](docs/14_S3SS_COMPATIBILITY.md) | Expected compatible — not live-tested yet. Keep your existing loader. |
+| [Simler90 / Ts3Fixes](docs/13_COMPAT_GUARD_AND_CAS_AB.md) | Avoid combining with the v1.2.0 ZIP. In current source, `"foreignGameplayPolicy": "skip"` leaves unrecognized gameplay assemblies untouched. |
+
+## Build from source
+
+On Windows, use the .NET 8 SDK, Visual Studio 2022 C++ tools and CMake 3.20+. In PowerShell, set `$env:CECIL_DIR` to the folder containing `Mono.Cecil.dll` and `Mono.Cecil.Rocks.dll`. For the managed DLL, [extract your game references](tools/README.md) into `extracted/dlls` first.
+
+```powershell
+dotnet build src/CoreBridge.Patcher -c Release "-p:MonoCecilDir=$env:CECIL_DIR/"
+dotnet build src/Companion64 -c Release
+cmake -S src/CoreBridge.Native -B build/win32 -G "Visual Studio 17 2022" -A Win32
+cmake --build build/win32 --config Release
+powershell -ExecutionPolicy Bypass -File src/CoreBridge.Managed/build.ps1
+```
+
+[Build and test guide (Português)](docs/03_PHASE1_COREBRIDGE_GUIDE.md) · [Test suites](tests/run_all_tests.ps1) · [Research index](docs/README.md)
 
 ---
 
-## Save Safety
+I use ILSpy, Ghidra and Companion64 to trace and measure the game, and Codex to help with code and documentation. The [MIT-licensed source](LICENSE) and test notes are open for review. Timings come from individual saves and can vary with your town and mods.
 
-- CoreBridge patches game assemblies in memory at load time (with a SHA-256 disk cache) — your original game files are never modified.
-- All 15 transient runtime fields use `[Persistable(false)]`, so they are never written into your save files.
-- **Always back up your saves** before trying any new script/engine mod, and test on a separate **Save As** slot first.
-
----
-
-## Installation
-
-### Easy Install (Recommended)
-1. Close The Sims 3 and Launcher, then back up your saves.
-2. Download **`TS3_CoreBridge_SimFluidity_v1.2.zip`** from [GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/latest) and extract it to a folder outside the game.
-3. Double-click **`Install_SimFluidity.bat`** and follow the prompts (it auto-detects Steam/EA App/Retail paths and preserves any existing `version.dll` / ASI loader).
-4. Launch the game normally and enjoy! To uninstall cleanly at any time, run **`Uninstall_SimFluidity.bat`**.
-
-### Manual Install
-See [release/MOD_PAGE_EN.md](release/MOD_PAGE_EN.md) for full manual install instructions, configuration reference (`corebridge_patches.json`), and FAQ.
-
----
-
-## Support the Project
-
-**TS3 CoreBridge** and **SimFluidity** are free, open-source community projects. If this mod saved your Isla Paradiso save and you'd like to support development of upcoming CoreBridge modules (Memory/Error 12, I/O & Loading), you can buy me a coffee:
-
-- **Ko-fi:** [https://ko-fi.com/guscosta](https://ko-fi.com/guscosta)
-- **Mod The Sims:** `costagus`
-
----
-
-*Independent community project. The Sims 3 belongs to its respective rights holders. Not affiliated with or endorsed by Electronic Arts.*
+*An independent fan project, unaffiliated with Electronic Arts.*
