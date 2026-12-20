@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="banner-title banner-description">
+  <title id="banner-title">TS3 CoreBridge + CAS Index v1.0</title>
+  <desc id="banner-description">BodyType indexing for faster CAS category switches</desc>
+  <defs>
+    <filter id="banner-lift" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#062F54" flood-opacity="0.32"/>
+    </filter>
+    <filter id="banner-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <linearGradient id="banner-specular" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".12" stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="banner-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <radialGradient id="banner-glow">
+      <stop offset="0" stop-color="#E8FFFF" stop-opacity=".97"/>
+      <stop offset="0.5" stop-color="#88F6FF" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#17DBFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="banner-g1" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFFB2"/>
+      <stop offset="0.5" stop-color="#B7F443"/>
+      <stop offset="1" stop-color="#83DC17"/>
+    </linearGradient>
+    <linearGradient id="banner-g2" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0FF87"/>
+      <stop offset="0.5" stop-color="#71DC2F"/>
+      <stop offset="1" stop-color="#209C28"/>
+    </linearGradient>
+    <linearGradient id="banner-g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#CEFF63"/>
+      <stop offset="0.5" stop-color="#5ADB23"/>
+      <stop offset="1" stop-color="#0A9935"/>
+    </linearGradient>
+    <linearGradient id="banner-g4" x2="0" y2="1">
+      <stop offset="0" stop-color="#67D926"/>
+      <stop offset="0.5" stop-color="#167734"/>
+      <stop offset="1" stop-color="#004D34"/>
+    </linearGradient>
+    <linearGradient id="banner-g5" x2="1" y2="1">
+      <stop offset="0" stop-color="#42BA19"/>
+      <stop offset="1" stop-color="#015529"/>
+    </linearGradient>
+    <linearGradient id="banner-g6" x2="0" y2="1">
+      <stop offset="0" stop-color="#99E532"/>
+      <stop offset="0.5" stop-color="#2B9F15"/>
+      <stop offset="1" stop-color="#056633"/>
+    </linearGradient>
+    <g id="banner-gem">
+      <path d="M0-66 34 0 0 66-34 0Z" fill="#279A24" stroke="#176A34" stroke-opacity=".56" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-66-34 0H-16Z" fill="url(#banner-g2)"/>
+      <path d="M0-66 16 0H34Z" fill="url(#banner-g3)"/>
+      <path d="M0-66-17 0H17Z" fill="url(#banner-g1)"/>
+      <path d="M-34 0H-16L0 66Z" fill="url(#banner-g4)"/>
+      <path d="M34 0H16L0 66Z" fill="url(#banner-g5)"/>
+      <path d="M-17 0H17L0 66Z" fill="url(#banner-g6)"/>
+      <path d="M0-66-15 0-5 0 11-22Z" fill="white" opacity=".32"/>
+      <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+    </g>
+    <linearGradient id="banner-sapphire" x2="0" y2="1">
+      <stop offset="0" stop-color="#297DD3" stop-opacity=".89"/>
+      <stop offset=".38" stop-color="#1B65BD" stop-opacity=".9"/>
+      <stop offset=".8" stop-color="#144790" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#113F79" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="banner-pearlRim" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCFFFF" stop-opacity=".94"/>
+      <stop offset=".26" stop-color="#9BCCE3" stop-opacity=".85"/>
+      <stop offset=".56" stop-color="#C6F4FF" stop-opacity=".89"/>
+      <stop offset=".97" stop-color="#72A5C4" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#EDFDFF" stop-opacity=".93"/>
+    </linearGradient>
+    <linearGradient id="banner-pane" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0FFFF" stop-opacity=".39"/>
+      <stop offset=".43" stop-color="#D3F5FF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#CDEEFF" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="banner-beam" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFE" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#B1ECFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6DCDFF" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="banner-fillet" x2="0" y2="1">
+      <stop offset="0" stop-color="#B7E6FF" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#7DBBF7" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#7DBEFF" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="banner-moduleEdge" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4FFFF" stop-opacity=".66"/>
+      <stop offset="0.5" stop-color="#80F5FF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8BECEE" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="banner-jewel" x2="1" y2="1">
+      <stop offset="0" stop-color="#67C1F6"/>
+      <stop offset=".51" stop-color="#1764BC"/>
+      <stop offset="1" stop-color="#36CD84"/>
+    </linearGradient>
+    <linearGradient id="banner-frost" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".32" stop-color="#F6FEFF"/>
+      <stop offset="1" stop-color="#B6DDFB"/>
+    </linearGradient>
+    <linearGradient id="banner-blueInk" x2="0" y2="1">
+      <stop offset="0" stop-color="#427EB1"/>
+      <stop offset="1" stop-color="#1A5DAB"/>
+    </linearGradient>
+    <radialGradient id="banner-whiteLight">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#8EDBFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="banner-metal" cx=".34" cy=".3" r=".76">
+      <stop offset="0" stop-color="#ECFFFF"/>
+      <stop offset=".27" stop-color="#C4F0FF"/>
+      <stop offset=".72" stop-color="#74ADDE"/>
+      <stop offset="1" stop-color="#3F7BB5"/>
+    </radialGradient>
+    <filter id="banner-board" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#072F58" flood-opacity="0.37"/>
+    </filter>
+    <filter id="banner-fine" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#032650" flood-opacity="0.65"/>
+    </filter>
+    <g id="banner-rivet" filter="url(#banner-fine)">
+      <circle r="5.1" fill="url(#banner-metal)" stroke="#2E699D" stroke-width=".7"/>
+      <path d="M-3 0Q-2-4 2-3Q0-3-3 0" fill="white"/>
+    </g>
+    <g id="banner-panel">
+      <rect x="85" y="119" width="1110" height="302" rx="23" fill="url(#banner-sapphire)"/>
+      <rect x="86" y="120" width="1108" height="300" rx="22" fill="url(#banner-beam)" stroke="url(#banner-pearlRim)" stroke-width="9"/>
+      <path d="M92 329V143Q92 126 109 126H1171Q1189 126 1189 143V174C899 138 376 176 92 329Z" fill="url(#banner-pane)"/>
+      <path d="M138 126H463L281 241Q202 264 92 321V153Z" fill="url(#banner-beam)" opacity=".24"/>
+      <path d="M101 163Q130 159 133 134H1147Q1150 159 1179 163V377Q1150 381 1147 406H133Q130 381 101 377Z" fill="none" stroke="url(#banner-fillet)" stroke-width="2.8" stroke-linejoin="round"/>
+      <rect x="82" y="116" width="1116" height="308" rx="26" fill="none" stroke="#FAFFFF" stroke-width="2.2"/>
+      <rect x="91" y="125" width="1098" height="290" rx="17" fill="none" stroke="#E0FDFF" stroke-opacity=".66" stroke-width="1.4"/>
+      <path d="M127 121Q549 116 1139 121Q563 122 127 121Z" fill="#FFFFFF"/>
+      <path d="M203 127Q644 122 1083 127Q633 129 203 127" fill="#D6F9FF" opacity=".58"/>
+      <ellipse cx="640" cy="123" rx="210" ry="10" fill="url(#banner-whiteLight)"/>
+      <ellipse cx="640" cy="419" rx="236" ry="11" fill="url(#banner-whiteLight)" opacity=".6"/>
+      <use xlink:href="#banner-rivet" transform="translate(111 143)"/>
+      <use xlink:href="#banner-rivet" transform="translate(1169 143)"/>
+      <use xlink:href="#banner-rivet" transform="translate(111 397)"/>
+      <use xlink:href="#banner-rivet" transform="translate(1169 397)"/>
+    </g>
+    <g id="banner-bridgeTile">
+      <rect width="114" height="114" rx="24" fill="url(#banner-jewel)" stroke="url(#banner-moduleEdge)" stroke-width="2.5"/>
+      <rect x="4" y="4" width="106" height="106" rx="20" stroke="#ABF6FF" stroke-opacity=".28" stroke-width="2" fill="none"/>
+      <path d="M6 37V25Q6 6 25 6H89Q107 6 107 24V34Q107 48 94 49Q46 40 14 49Q6 49 6 37Z" fill="url(#banner-specular)"/>
+      <circle cx="38" cy="51" r="44" fill="url(#banner-glow)" opacity=".8"/>
+      <g fill="url(#banner-milk)" filter="url(#banner-fine)">
+        <path d="M43 63C50 20 86 20 99 81H88C84 26 56 25 48 63Z"/>
+        <path d="M59 39H62V62H59ZM68 36H71V62H68ZM77 42H80V62H77ZM46 60H101V65H46Z"/>
+      </g>
+      <use xlink:href="#banner-gem" transform="translate(37 57) scale(.636)" filter="url(#banner-depth)"/>
+    </g>
+    <filter id="cas-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <filter id="cas-facet" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#03442F" flood-opacity="0.46"/>
+    </filter>
+    <linearGradient id="cas-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <linearGradient id="cas-aqua" x2="1" y2="0">
+      <stop offset="0" stop-color="#193C94"/>
+      <stop offset=".24" stop-color="#226CD3"/>
+      <stop offset=".58" stop-color="#129FD2"/>
+      <stop offset="1" stop-color="#15C99E"/>
+    </linearGradient>
+    <path id="cas-twinkle" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="white"/>
+    <g id="cas-name" aria-label="CAS Index" fill-rule="evenodd" fill="url(#cas-milk)">
+      <path transform="translate(0 0)" d="M56 21C53 7 43-1 29-1 10-1 0 13 0 35S10 71 29 71C44 71 54 62 57 48Q57 46 55 46H46Q44 46 43 49C41 56 36 60 29 60C18 60 13 50 13 35S18 10 29 10Q40 10 43 21Q43 23 46 23H54Q57 23 56 21Z"/>
+      <path transform="translate(62 0)" d="M0 62 22 5Q24-1 31-1T40 5L62 62C65 71 52 75 49 66L44 52H18L13 66C10 75-3 71 0 62ZM22 41H40L31 14Z"/>
+      <path transform="translate(130 0)" d="M52 14C48 4 38-1 26-1 11-1 1 7 1 19 1 32 10 36 24 40 36 43 41 45 41 51 41 57 36 60 28 60Q16 60 12 50C9 43-3 47 0 55 4 66 15 71 28 71 44 71 54 63 54 50 54 37 45 33 30 29 18 26 14 24 14 18 14 13 19 10 26 10Q36 10 40 19C44 26 56 23 52 14Z"/>
+      <path transform="translate(215 0)" d="M6 0H28C36 0 36 11 28 11H23V59H28C36 59 36 70 28 70H6C-2 70-2 59 6 59H11V11H6C-2 11-2 0 6 0Z"/>
+      <path transform="translate(258 0)" d="M0 23C0 15 11 15 11 23V25C15 19 21 17 28 17Q46 17 46 37V65C46 73 34 73 34 65V39Q34 27 24 27C16 27 12 33 12 42V65C12 73 0 73 0 65Z"/>
+      <path transform="translate(312 0)" d="M36 24V4C36-4 48-4 48 4V65C48 73 37 73 37 65V63Q32 71 21 71C8 71 0 60 0 44S8 17 21 17Q31 17 36 24ZM24 27C32 27 36 34 36 44S32 61 24 61 12 54 12 44 16 27 24 27Z"/>
+      <path transform="translate(368 0)" d="M46 47Q47 47 47 44C47 27 38 17 24 17 9 17 0 28 0 44S9 71 24 71Q41 71 46 57Q47 54 44 54H37Q35 54 34 56C32 60 28 61 24 61Q13 61 12 47ZM12 39C13 31 17 27 24 27Q34 27 35 39Z"/>
+      <path transform="translate(420 0)" d="M2 27C-3 20 7 13 12 20L24 35 36 20C41 13 51 20 46 27L31 44 46 62C52 69 42 75 36 69L24 53 11 69C6 75-4 69 2 62L17 44Z"/>
+    </g>
+    <g id="cas-mark">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#cas-facet)">
+        <path d="M-40 39H40" stroke="#7DDEFF" stroke-width="8"/>
+        <path d="M-27 54H27" stroke="#B9FF84" stroke-width="7"/>
+        <path d="M-14-40C-14-59 14-60 14-42C14-30 0-30 0-20V-16" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M-5-16Q0-19 5-16L52 9C60 13 58 24 49 24H-49C-58 24-60 13-52 9Z" stroke="#FFFFFF" stroke-width="10"/>
+      </g>
+      <path d="M-39 37H39M-26 52H26" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".64"/>
+      <use xlink:href="#banner-gem" transform="translate(0 5) scale(.416)" filter="url(#cas-depth)"/>
+      <use xlink:href="#cas-twinkle" transform="translate(42 -31) scale(1.03)"/>
+      <use xlink:href="#cas-twinkle" transform="translate(-47 -17) scale(.58)"/>
+    </g>
+    <g id="banner-module">
+      <rect x="0" y="0" width="442" height="94" rx="47" fill="url(#cas-aqua)" stroke="#0E539D" stroke-width="1.6"/>
+      <rect x="2.5" y="2.5" width="437" height="89" rx="44.5" stroke="url(#banner-moduleEdge)" fill="none" stroke-width="3.2"/>
+      <path d="M18 29Q26 8 51 8H388Q420 8 425 33C428 48 411 55 394 53Q218 46 35 53C19 53 11 42 18 29" fill="url(#banner-specular)" opacity=".78"/>
+      <path d="M65 88Q267 87 394 84Q417 83 428 62C421 84 410 88 388 88Z" fill="#CEFFFF" opacity=".57"/>
+      <path d="M23 21Q28 13 41 11Q32 19 23 21Z" fill="#FFFFFF" opacity=".74"/>
+      <use xlink:href="#cas-mark" transform="translate(56 47) scale(.59)"/>
+      <use xlink:href="#cas-name" transform="translate(105 28) scale(.528 .54)" filter="url(#banner-depth)"/>
+      <g transform="translate(363 17)" filter="url(#banner-fine)" aria-label="v1.0">
+        <rect width="50" height="27" rx="7" fill="#E2FFFA" stroke="#FFFFFF" stroke-width="1.4"/>
+        <path d="M2 11Q2 2 9 2H41Q48 2 48 11Z" fill="#FFFFFF" opacity=".82"/>
+        <g fill="#176F7A" transform="translate(7 6)">
+          <g fill-rule="evenodd" transform="scale(0.208092 0.214286)">
+            <path transform="translate(0 0)" d="M0 25C-3 17 9 14 12 22L24 56 36 22C39 14 51 17 48 25L31 65Q29 71 24 71T17 65Z"/>
+            <path transform="translate(56 0)" d="M18 17 9 24C3 28-4 20 2 15L19 2C24-2 30-1 30 6V64C30 73 18 73 18 64Z"/>
+            <path transform="translate(99 0)" d="M7 56C17 56 17 71 7 71S-3 56 7 56Z"/>
+            <path transform="translate(122 0)" d="M25-1Q0-1 0 35T25 71 50 35 25-1ZM25 10Q38 10 38 35T25 60 12 35 25 10Z"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="banner-subtitle" aria-label="BodyType indexing for faster CAS category switches" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1">
+      <path transform="translate(0 0)" d="M0 23V0H9C18 0 18 11 9 11H0M9 11C20 11 20 23 9 23H0"/>
+      <path transform="translate(21.8 0)" d="M7 7C-2.4 7-2.4 23.2 7 23.2S16.4 7 7 7Z"/>
+      <path transform="translate(41.6 0)" d="M14-1V23M14 15C14 4 0 4 0 15S14 26 14 15"/>
+      <path transform="translate(61.4 0)" d="M0 7L7 23M14 7L6 26Q4 31 0 30"/>
+      <path transform="translate(81.2 0)" d="M0 0H18M9 0V23"/>
+      <path transform="translate(105 0)" d="M0 7L7 23M14 7L6 26Q4 31 0 30"/>
+      <path transform="translate(124.8 0)" d="M0 7V30M0 15C0 4 14 4 14 15S0 26 0 15"/>
+      <path transform="translate(144.6 0)" d="M0 14H14C14 4 0 4 0 15 0 23 8 25 13 21"/>
+      <path transform="translate(173.4 0)" d="M1 7V23M1 .5V1"/>
+      <path transform="translate(181.2 0)" d="M0 7V23M0 14C0 6 13 3 13 13V23"/>
+      <path transform="translate(200 0)" d="M14-1V23M14 15C14 4 0 4 0 15S14 26 14 15"/>
+      <path transform="translate(219.8 0)" d="M0 14H14C14 4 0 4 0 15 0 23 8 25 13 21"/>
+      <path transform="translate(239.6 0)" d="M0 7L13 23M13 7L0 23"/>
+      <path transform="translate(258.4 0)" d="M1 7V23M1 .5V1"/>
+      <path transform="translate(266.2 0)" d="M0 7V23M0 14C0 6 13 3 13 13V23"/>
+      <path transform="translate(285 0)" d="M14 7V23C14 31 6 31 1 28M14 15C14 4 0 4 0 15S14 26 14 15"/>
+      <path transform="translate(313.8 0)" d="M3 23V5Q3-2 10-1M0 7H9"/>
+      <path transform="translate(329.6 0)" d="M7 7C-2.4 7-2.4 23.2 7 23.2S16.4 7 7 7Z"/>
+      <path transform="translate(349.4 0)" d="M0 7V23M0 15Q0 7 8 7"/>
+      <path transform="translate(372.2 0)" d="M3 23V5Q3-2 10-1M0 7H9"/>
+      <path transform="translate(388 0)" d="M1 9C3 6 13 5 13 12V23M13 14C6 14 0 14 0 19 0 25 11 25 13 18"/>
+      <path transform="translate(406.8 0)" d="M11 8C6 5 0 7 0 11 0 16 12 14 12 19 12 23 5 25 0 22"/>
+      <path transform="translate(424.6 0)" d="M3 2V19Q3 24 9 23M0 7H9"/>
+      <path transform="translate(439.4 0)" d="M0 14H14C14 4 0 4 0 15 0 23 8 25 13 21"/>
+      <path transform="translate(459.2 0)" d="M0 7V23M0 15Q0 7 8 7"/>
+      <path transform="translate(482 0)" d="M18 4C14-3 0-2 0 11.5S14 26 18 19"/>
+      <path transform="translate(505.8 0)" d="M0 23L9 0H11L20 23M4 15H16"/>
+      <path transform="translate(531.6 0)" d="M15 4C13-1 1-2 1 5 1 12 16 9 16 17 16 24 3 25 0 19"/>
+      <path transform="translate(562.4 0)" d="M13 9C8 4 0 7 0 15S8 26 13 21"/>
+      <path transform="translate(581.2 0)" d="M1 9C3 6 13 5 13 12V23M13 14C6 14 0 14 0 19 0 25 11 25 13 18"/>
+      <path transform="translate(600 0)" d="M3 2V19Q3 24 9 23M0 7H9"/>
+      <path transform="translate(614.8 0)" d="M0 14H14C14 4 0 4 0 15 0 23 8 25 13 21"/>
+      <path transform="translate(634.6 0)" d="M14 7V23C14 31 6 31 1 28M14 15C14 4 0 4 0 15S14 26 14 15"/>
+      <path transform="translate(654.4 0)" d="M7 7C-2.4 7-2.4 23.2 7 23.2S16.4 7 7 7Z"/>
+      <path transform="translate(674.2 0)" d="M0 7V23M0 15Q0 7 8 7"/>
+      <path transform="translate(688 0)" d="M0 7L7 23M14 7L6 26Q4 31 0 30"/>
+      <path transform="translate(716.8 0)" d="M11 8C6 5 0 7 0 11 0 16 12 14 12 19 12 23 5 25 0 22"/>
+      <path transform="translate(734.6 0)" d="M0 7L5 23H6L11 9L16 23H17L22 7"/>
+      <path transform="translate(762.4 0)" d="M1 7V23M1 .5V1"/>
+      <path transform="translate(770.2 0)" d="M3 2V19Q3 24 9 23M0 7H9"/>
+      <path transform="translate(785 0)" d="M13 9C8 4 0 7 0 15S8 26 13 21"/>
+      <path transform="translate(803.8 0)" d="M0-1V23M0 14C0 6 13 3 13 13V23"/>
+      <path transform="translate(822.6 0)" d="M0 14H14C14 4 0 4 0 15 0 23 8 25 13 21"/>
+      <path transform="translate(842.4 0)" d="M11 8C6 5 0 7 0 11 0 16 12 14 12 19 12 23 5 25 0 22"/>
+    </g>
+    <linearGradient id="tray" x2="0" y2="1">
+      <stop offset="0" stop-color="#113E84"/>
+      <stop offset=".64" stop-color="#167FAE"/>
+      <stop offset="1" stop-color="#53DCDE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#banner-board)">
+    <path d="M101 390H1179V413Q1179 438 1154 438H126Q101 438 101 413Z" fill="url(#tray)" stroke="#D2F6FF" stroke-width="3"/>
+    <path d="M124 432Q638 435 1156 432" fill="none" stroke="#B6FEFF" stroke-width="2" opacity=".75"/>
+    <use xlink:href="#banner-panel"/>
+  </g>
+  <use xlink:href="#banner-bridgeTile" transform="translate(146 201)" filter="url(#banner-lift)"/>
+  <g transform="translate(283 236)" fill="url(#banner-milk)" filter="url(#banner-depth)" aria-label="CoreBridge">
+    <g fill-rule="evenodd" transform="scale(0.626305 0.628571)">
+      <path transform="translate(0 0)" d="M56 21C53 7 43-1 29-1 10-1 0 13 0 35S10 71 29 71C44 71 54 62 57 48Q57 46 55 46H46Q44 46 43 49C41 56 36 60 29 60C18 60 13 50 13 35S18 10 29 10Q40 10 43 21Q43 23 46 23H54Q57 23 56 21Z"/>
+      <path transform="translate(64 0)" d="M24 17C9 17 0 28 0 44S9 71 24 71 48 60 48 44 39 17 24 17ZM24 27C32 27 36 34 36 44S32 61 24 61 12 54 12 44 16 27 24 27Z"/>
+      <path transform="translate(118 0)" d="M0 21Q0 18 3 18H9Q11 18 11 21V28C14 21 20 17 28 17Q31 17 31 20V27Q31 30 28 30C17 29 12 35 12 45V67Q12 70 9 70H3Q0 70 0 67Z"/>
+      <path transform="translate(155 0)" d="M46 47Q47 47 47 44C47 27 38 17 24 17 9 17 0 28 0 44S9 71 24 71Q41 71 46 57Q47 54 44 54H37Q35 54 34 56C32 60 28 61 24 61Q13 61 12 47ZM12 39C13 31 17 27 24 27Q34 27 35 39Z"/>
+      <path transform="translate(208 0)" d="M0 3Q0 0 3 0H28C44 0 51 7 51 18Q51 29 41 33C49 35 54 41 54 50 54 63 45 70 29 70H3Q0 70 0 67ZM13 11V29H27Q38 29 38 20T27 11ZM13 39V59H28Q41 59 41 49T28 39Z"/>
+      <path transform="translate(268 0)" d="M0 21Q0 18 3 18H9Q11 18 11 21V28C14 21 20 17 28 17Q31 17 31 20V27Q31 30 28 30C17 29 12 35 12 45V67Q12 70 9 70H3Q0 70 0 67Z"/>
+      <path transform="translate(305 0)" d="M0 24C0 15 12 15 12 24V64C12 73 0 73 0 64ZM6-3C15-3 15 11 6 11S-3-3 6-3Z"/>
+      <path transform="translate(323 0)" d="M36 24V4C36-4 48-4 48 4V65C48 73 37 73 37 65V63Q32 71 21 71C8 71 0 60 0 44S8 17 21 17Q31 17 36 24ZM24 27C32 27 36 34 36 44S32 61 24 61 12 54 12 44 16 27 24 27Z"/>
+      <path transform="translate(377 0)" d="M36 25V21Q36 18 39 18H45Q48 18 48 21V68C48 82 40 90 24 90Q6 90 2 78Q1 75 4 75H12Q14 75 15 77Q17 81 24 81C32 81 36 77 36 69V62Q31 69 21 69C8 69 0 59 0 43S8 17 21 17Q31 17 36 25ZM24 27C32 27 36 33 36 43S32 59 24 59 12 53 12 43 16 27 24 27Z"/>
+      <path transform="translate(431 0)" d="M46 47Q47 47 47 44C47 27 38 17 24 17 9 17 0 28 0 44S9 71 24 71Q41 71 46 57Q47 54 44 54H37Q35 54 34 56C32 60 28 61 24 61Q13 61 12 47ZM12 39C13 31 17 27 24 27Q34 27 35 39Z"/>
+    </g>
+  </g>
+  <g transform="translate(640 258)" filter="url(#banner-depth)" aria-label="connects to">
+    <circle r="26" fill="url(#banner-frost)" stroke="white" stroke-width="1.5"/>
+    <path d="M-21-5C-20-24 16-32 21-5Q0-10-21-5" fill="white" opacity=".76"/>
+    <path d="M-12 0H11M2-10L12 0 2 10" fill="none" stroke="url(#banner-blueInk)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use xlink:href="#banner-module" transform="translate(694 211)" filter="url(#banner-lift)"/>
+  <use xlink:href="#banner-subtitle" transform="translate(221.34 343) scale(.98 1.035)" filter="url(#banner-fine)"/>
+</svg>
