@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "simfluidity",
+  "revision": 1,
+  "options": {
+    "lowLodSleepTicks": 0,
+    "motiveLerp": false,
+    "rainHail": false,
+    "offCameraRouteFailSkip": false,
+    "houseboatHelmLeavePortFix": false,
+    "boatTurnJigSkip": false,
+    "lotReactionsIdleSkip": false,
+    "routeStormBackoff": false,
+    "alarmFrameBudget": false,
+    "lowLodSleepJitter": false,
+    "routePlanStormBreaker": false,
+    "routeCallbackFollowerReuse": false,
+    "emptyDelayedBuffsSkip": false,
+    "emptyOpportunitiesSkip": false,
+    "nonResidentialLotScanSkip": false,
+    "boundedEnvironmentScores": false,
+    "alarmCatchUp": false,
+    "reactionRoomShortCircuit": false
+  }
+}

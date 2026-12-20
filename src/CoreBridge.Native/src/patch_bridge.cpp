@@ -219,24 +219,10 @@ bool IsBclAssemblyName(const std::string& name) {
         || _stricmp(name.c_str(), "System.Xml") == 0;
 }
 
-bool RunOutOfProcessPatcher(
-    const std::wstring& tmpIn,
-    const std::wstring& tmpOut,
-    const std::wstring& manifestPath,
-    const std::string& canonicalAsmName,
-    DWORD& outExitCode) {
+bool RunPatcherCommand(const std::wstring& arguments, DWORD& outExitCode) {
     outExitCode = static_cast<DWORD>(-1);
-    if (!FileExistsW(g_config.patcherExePath)) {
-        return false;
-    }
-
-    std::wstring asmW = Utf8ToWide(canonicalAsmName);
-    std::wstring cmdLine = L"\"" + g_config.patcherExePath + L"\" patch"
-        + L" --input \"" + tmpIn + L"\""
-        + L" --output \"" + tmpOut + L"\""
-        + L" --manifest \"" + manifestPath + L"\""
-        + L" --assembly-name \"" + asmW + L"\"";
-
+    if (!FileExistsW(g_config.patcherExePath)) return false;
+    std::wstring cmdLine = L"\"" + g_config.patcherExePath + L"\" " + arguments;
     std::vector<wchar_t> cmdBuf(cmdLine.begin(), cmdLine.end());
     cmdBuf.push_back(L'\0');
 
@@ -273,6 +259,23 @@ bool RunOutOfProcessPatcher(
     return ok;
 }
 
+bool g_modular = false;
+std::once_flag g_planOnce;
+
+void ResolveModulePlan() {
+    if (!EnsureDirRecursiveW(g_config.cacheDir)) return;
+    const auto snapshot = g_config.cacheDir + L"\\plan_" + std::to_wstring(GetCurrentProcessId()) + L".json";
+    DWORD code;
+    if (!RunPatcherCommand(L"resolve \"" + g_config.manifestPath + L"\" \"" + snapshot + L"\"", code)
+        || !LoadPatchManifestFile(snapshot, g_manifest)) {
+        g_manifest = {};
+        SetTelemetryProfilerEnabled(false);
+        LogNativeMessage(g_config.cacheDir, "WARN: Invalid module plan; using original images");
+    } else if (!g_manifest.enabled) {
+        SetTelemetryProfilerEnabled(false);
+    }
+}
+
 void* __cdecl Hook_mono_image_open_from_data(char* data, uint32_t data_len, int need_copy, int* status) {
     if (!data || data_len < 64) {
         return g_origMonoImageOpenFromData(data, data_len, need_copy, status);
@@ -290,6 +293,11 @@ void* __cdecl Hook_mono_image_open_from_data(char* data, uint32_t data_len, int 
         RegisterInternalCalls(asmName);
     }
 
+    // Resolve once, outside hook installation. No raw base.json cache key is valid.
+    if (g_modular) {
+        if (IsBclAssemblyName(asmName)) return g_origMonoImageOpenFromData(data, data_len, need_copy, status);
+        std::call_once(g_planOnce, ResolveModulePlan);
+    }
     if (!g_manifest.loaded || !g_manifest.enabled) {
         return g_origMonoImageOpenFromData(data, data_len, need_copy, status);
     }
@@ -309,8 +317,10 @@ void* __cdecl Hook_mono_image_open_from_data(char* data, uint32_t data_len, int 
     const std::wstring cacheFile = g_config.cacheDir + L"\\" + Utf8ToWide(cacheKey) + L".dll";
 
     // Cache Hit path (< 10 ms)
+    // Pre-guard native caches may contain rewritten core mods.
+    const bool managedCache = g_modular || _stricmp(asmName.c_str(), "Sims3GameplaySystems") == 0;
     std::vector<uint8_t> patchedBytes;
-    if (ReadFileBytesW(cacheFile, patchedBytes) && LooksLikeValidPe(patchedBytes)) {
+    if (!managedCache && ReadFileBytesW(cacheFile, patchedBytes) && LooksLikeValidPe(patchedBytes)) {
         return g_origMonoImageOpenFromData(
             reinterpret_cast<char*>(patchedBytes.data()),
             static_cast<uint32_t>(patchedBytes.size()),
@@ -322,7 +332,7 @@ void* __cdecl Hook_mono_image_open_from_data(char* data, uint32_t data_len, int 
     std::lock_guard<std::mutex> patchLock(g_patcherMutex);
 
     // Re-check cache after acquiring lock in case another thread populated it
-    if (ReadFileBytesW(cacheFile, patchedBytes) && LooksLikeValidPe(patchedBytes)) {
+    if (!managedCache && ReadFileBytesW(cacheFile, patchedBytes) && LooksLikeValidPe(patchedBytes)) {
         return g_origMonoImageOpenFromData(
             reinterpret_cast<char*>(patchedBytes.data()),
             static_cast<uint32_t>(patchedBytes.size()),
@@ -348,14 +358,33 @@ void* __cdecl Hook_mono_image_open_from_data(char* data, uint32_t data_len, int 
     }
 
     DWORD exitCode = 0;
-    bool ran = RunOutOfProcessPatcher(tmpIn, tmpOut, g_manifest.manifestPath, canonicalAsmName, exitCode);
+    auto args = L"patch --input \"" + tmpIn + L"\" --output \"" + tmpOut +
+        L"\" --manifest \"" + g_manifest.manifestPath + L"\" --assembly-name \"" + Utf8ToWide(canonicalAsmName) + L"\"";
+    if (managedCache) {
+        args += L" --plan-sha " + Utf8ToWide(g_manifest.manifestSha256) +
+            L" --cache-dir \"" + g_config.cacheDir + (g_modular ? L"\\modules-v2\"" : L"\\legacy-guard-v1\"");
+    }
+    const auto diagnostics = prefix.str() + L".warnings";
+    DeleteFileW(diagnostics.c_str());
+    args += L" --diagnostics \"" + diagnostics + L"\"";
+    bool ran = RunPatcherCommand(args, exitCode);
+    std::vector<uint8_t> messages;
+    if (ReadFileBytesW(diagnostics, messages)) {
+        LogNativeMessage(g_config.cacheDir, canonicalAsmName + ": " + std::string(messages.begin(), messages.end()));
+    }
+    DeleteFileW(diagnostics.c_str());
     DeleteFileW(tmpIn.c_str());
 
     if (ran && ReadFileBytesW(tmpOut, patchedBytes) && LooksLikeValidPe(patchedBytes)) {
-        if (!MoveFileExW(tmpOut.c_str(), cacheFile.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        if (patchedBytes.size() == data_len && std::memcmp(data, patchedBytes.data(), data_len) == 0) {
+            DeleteFileW(tmpOut.c_str());
+            LogNativeMessage(g_config.cacheDir, "INFO: Original image retained " + canonicalAsmName + " key=" + cacheKey);
+            return g_origMonoImageOpenFromData(data, data_len, need_copy, status);
+        }
+        if (managedCache || !MoveFileExW(tmpOut.c_str(), cacheFile.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
             DeleteFileW(tmpOut.c_str());
         }
-        LogNativeMessage(g_config.cacheDir, "INFO: Patched and cached " + canonicalAsmName + " key=" + cacheKey);
+        LogNativeMessage(g_config.cacheDir, "INFO: Loaded patch output " + canonicalAsmName + " key=" + cacheKey);
         return g_origMonoImageOpenFromData(
             reinterpret_cast<char*>(patchedBytes.data()),
             static_cast<uint32_t>(patchedBytes.size()),
@@ -401,7 +430,8 @@ PatchBridgeConfig ResolvePatchBridgeConfig(HMODULE selfModule) {
     if (!manifestEnv.empty()) {
         cfg.manifestPath = manifestEnv;
     } else if (!cfg.nativeDir.empty()) {
-        cfg.manifestPath = cfg.nativeDir + L"\\corebridge_patches.json";
+        const auto base = cfg.nativeDir + L"\\CoreBridge\\base.json";
+        cfg.manifestPath = FileExistsW(base) ? base : cfg.nativeDir + L"\\corebridge_patches.json";
     }
 
     std::wstring patcherEnv = GetEnvVarW(L"TS3_COREBRIDGE_PATCHER_EXE");
@@ -447,7 +477,10 @@ bool InstallMonoPreloadHook(const MonoTargets& targets, const PatchBridgeConfig&
     g_config = config;
 
     if (!g_config.manifestPath.empty()) {
-        if (!LoadPatchManifestFile(g_config.manifestPath, g_manifest)) {
+        const auto path = g_config.manifestPath;
+        const auto leaf = path.substr(path.find_last_of(L"\\/") + 1);
+        g_modular = _wcsicmp(leaf.c_str(), L"base.json") == 0;
+        if (!g_modular && !LoadPatchManifestFile(path, g_manifest)) {
             LogNativeMessage(g_config.cacheDir, "WARN: Patch manifest not loaded; IL patching disabled (InternalCalls will still register)");
         } else if (!g_manifest.enabled) {
             SetTelemetryProfilerEnabled(false);

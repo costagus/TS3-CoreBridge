@@ -177,6 +177,131 @@ try {
     }
     Write-Host '[PASS] v1.2 toggles apply individually under --strict.'
 
+    & python "$PSScriptRoot/test_compare_cas_ab.py"
+    if ($LASTEXITCODE) { throw 'CAS comparison tests failed' }
+
+    $base = Join-Path $TempRoot 'CoreBridge\base.json'
+    Copy-Item "$Workspace\src\CoreBridge.Patcher\CoreBridge" $TempRoot -Recurse
+    $cas = Join-Path $TempRoot 'CoreBridge\modules\casindex.json'
+    $resolved = Join-Path $TempRoot 'resolved.json'
+    $utf8 = [Text.UTF8Encoding]::new($false)
+    $legacy = Join-Path $TempRoot 'corebridge_patches.json'
+    $casCache = Join-Path $TempRoot 'module-cache'
+    function Resolve-TestPlan {
+        $run = Invoke-Patcher @('resolve',$base,$resolved)
+        if ($run.ExitCode) { throw 'Plan resolution failed' }
+        return (Get-Content $resolved -Raw | ConvertFrom-Json)
+    }
+    foreach ($file in Get-ChildItem "$TempRoot/CoreBridge" -Recurse -Filter '*.json') {
+        $raw = [IO.File]::ReadAllBytes($file.FullName)
+        if ([BitConverter]::ToString($raw,0,3) -eq 'EF-BB-BF') { throw "BOM in $file" }
+        [void][Text.UTF8Encoding]::new($false,$true).GetString($raw)
+    }
+    $defaults = Resolve-TestPlan
+    if ($defaults.probes.Count -ne 24 -or $defaults.presetIndexReuse -or $defaults.presetFilterReuse -or $defaults.bodyTypeIndex -or $defaults.ageGenderIndex -or $defaults.hairIconEarlyExit -or $defaults.inactiveCategorySkip -or $defaults.lowLodSleepTicks) { throw 'Unexpected module defaults' }
+    Copy-Item $allOn $legacy
+    $merged = Resolve-TestPlan
+    if ($merged.alarmCatchUp -or $merged.lowLodSleepTicks) { throw 'Explicit false/zero lost' }
+    $sim = Join-Path $TempRoot 'CoreBridge\modules\simfluidity.json'
+    [IO.File]::WriteAllText($sim,'{"id":"simfluidity","revision":1,"schemaVersion":1,"options":{}}',$utf8)
+    $merged = Resolve-TestPlan
+    if (!$merged.alarmCatchUp -or $merged.lowLodSleepTicks -ne 15) { throw 'Legacy options lost' }
+    $original = Get-Content $cas -Raw
+    [IO.File]::WriteAllText($cas,($original.Replace('"timing": false','"timing": true, "timing": false')),$utf8)
+    if (!(Invoke-Patcher @('resolve',$base,$resolved)).ExitCode) { throw 'Duplicate key accepted' }
+    $options = $original | ConvertFrom-Json
+    $hashes = @()
+    if ($options.revision -ne 3) { throw 'Unexpected CAS revision' }
+    $options.revision = 2
+    [IO.File]::WriteAllText($cas,($options | ConvertTo-Json -Depth 6),$utf8)
+    if (!(Invoke-Patcher @('resolve',$base,$resolved)).ExitCode) { throw 'Stale CAS descriptor accepted' }
+    $options.revision = 3
+    $cases = 'off','timing','bodyTypeIndex','ageGenderIndex','inactiveCategorySkip','hairIconEarlyExit','presetIndexReuse','presetFilterReuse','all'
+    foreach ($case in $cases) {
+        foreach ($key in $options.options.PSObject.Properties.Name) {
+            $options.options.$key = $case -eq 'all' -or $case -eq $key
+        }
+        [IO.File]::WriteAllText($cas,($options | ConvertTo-Json -Depth 6),$utf8)
+        $plan = Resolve-TestPlan
+        $hashes += Get-Sha256Lower $resolved
+        if ($plan.probes.Count -ne (24 + 30 * [int]$options.options.timing)) { throw 'CAS probe count' }
+        foreach ($assembly in 'Sims3GameplaySystems.dll','UI.dll') {
+            $output = Join-Path $OutDir2 "$case-$assembly"
+            $run = Invoke-Patcher @('patch','--strict','--input',"$RefDir\$assembly",'--manifest',$base,
+                '--output',$output,'--cache-dir',$casCache,'--ref-dir',$RefDir)
+            if ($run.ExitCode) { throw "Strict patch failed for $case $assembly $($run.Stderr)" }
+            if ($assembly -eq 'UI.dll' -and !$options.options.timing -and !$plan.inactiveCategorySkip -and !$plan.hairIconEarlyExit -and !$plan.presetIndexReuse -and !$plan.presetFilterReuse) {
+                if ((Get-Sha256Lower $output) -ne (Get-Sha256Lower "$RefDir\$assembly")) { throw 'Unexpected UI rewrite' }
+            } elseif ($run.ExitCode -or $run.Stderr) { throw "CAS patch failed for $case $assembly" }
+            & $verifierExe.FullName verify-cas --input $output --index $plan.bodyTypeIndex --timing $options.options.timing --age $plan.ageGenderIndex --clothing $plan.inactiveCategorySkip --hair $plan.hairIconEarlyExit --presetIndex $plan.presetIndexReuse --presetFilter $plan.presetFilterReuse
+            if ($LASTEXITCODE) { throw 'CAS verification failed' }
+        }
+    }
+    if (($hashes | Select-Object -Unique).Count -ne $cases.Count -or @(Get-ChildItem $casCache -Filter '*.dll').Count -ne (2 * $cases.Count)) {
+        throw 'Module cache collision'
+    }
+    & $DotnetExe run --project "$PSScriptRoot\EquivalenceTests" -c Release -- --grid "$OutDir2\all-UI.dll"
+    if ($LASTEXITCODE) { throw 'Emitted grid equivalence failed' }
+    $alarm = "$DefDir\alarm.dll"
+    $marked = "$DefDir\simler.dll"
+    foreach ($change in 'alarm','simler') {
+        & $verifierExe.FullName verify-cas --input $GameplayIn --fixture "$DefDir\$change.dll" --change $change
+        if ($LASTEXITCODE) { throw "Cannot prepare $change fixture" }
+    }
+    $policy = Get-Content $base -Raw | ConvertFrom-Json
+    if ($policy.foreignGameplayPolicy -ne 'skip') { throw 'Unsafe default policy' }
+    $guardArgs = @('patch','--input',$alarm,'--output',"$DefDir\original.dll",'--manifest',$allOn,'--cache-dir',$casCache)
+    $stale = Join-Path $casCache "$(Get-Sha256Lower $alarm)_$(Get-Sha256Lower $allOn).dll"
+    Copy-Item $gpOn $stale
+    $safe = Invoke-Patcher $guardArgs
+    if ($safe.ExitCode -or $safe.Stderr -notmatch 'differs from vanilla' -or $safe.Stderr -notmatch 'alarmCatchUp' -or
+        (Get-Sha256Lower "$DefDir\original.dll") -ne (Get-Sha256Lower $alarm)) { throw 'Stale foreign cache reused' }
+    Remove-Item -LiteralPath $stale
+    $policy.foreignGameplayPolicy = 'verifyMethods'
+    [IO.File]::WriteAllText($base,($policy | ConvertTo-Json -Depth 6),$utf8)
+    $guardArgs = @('patch','--manifest',$base,'--ref-dir',$RefDir,'--cache-dir',$casCache)
+    $safe = Invoke-Patcher ($guardArgs + @('--input',$marked,'--output',"$DefDir\marked.dll",'--diagnostics',"$DefDir\guard.log"))
+    if ($safe.ExitCode -or (Get-Content "$DefDir\guard.log" -Raw) -notmatch 'Ts3Fixes' -or
+        (Get-Sha256Lower "$DefDir\marked.dll") -ne (Get-Sha256Lower $marked)) { throw 'Marked core mod was rewritten' }
+    $safe = Invoke-Patcher ($guardArgs + @('--input',$alarm,'--output',"$DefDir\guarded.dll"))
+    if ($safe.ExitCode -or $safe.Stderr -notmatch 'AlarmManager::Simulate' -or
+        $safe.Stderr -notmatch 'Skipped probe 1\.' -or $safe.Stdout -match 'alarm(CatchUp|FrameBudget) applied' -or
+        $safe.Stdout -notmatch 'bodyTypeIndex applied') { throw 'Unsafe alarm fallback' }
+    & $verifierExe.FullName verify-cas --input "$DefDir\guarded.dll" --guarded $alarm
+    if ($LASTEXITCODE) { throw 'Foreign IL guard verification failed' }
+    Write-Host '[PASS] Gameplay guard, diagnostic log, stale cache and method isolation.'
+    foreach ($change in 'age','hair','clothing','presetIndex','presetFilter') {
+        $dll = if ($change -eq 'age') { 'Sims3GameplaySystems.dll' } else { 'UI.dll' }
+        $fixture = "$DefDir\$change.dll"
+        & $verifierExe.FullName verify-cas --input "$RefDir\$dll" --fixture $fixture --change $change
+        if ($LASTEXITCODE) { throw "Bad fixture $change" }
+        $argsCas = @('patch','--input',$fixture,'--assembly-name',$dll,'--manifest',$base,'--ref-dir',$RefDir,'--cache-dir',$casCache)
+        $partial = Invoke-Patcher ($argsCas + @('--output',"$DefDir\partial-$change.dll"))
+        $keep = switch ($change) { age {'bodyTypeIndex'} hair {'inactiveCategorySkip'} clothing {'hairIconEarlyExit'} presetIndex {'presetFilterReuse'} presetFilter {'presetIndexReuse'} }
+        if ($change -like 'preset*' -and ($partial.Stderr -notmatch "${change}Reuse" -or $partial.Stdout -notmatch 'patched=29, skipped=0')) {
+            throw "Unexpected Wave 3 fallback for $change"
+        }
+        if ($partial.ExitCode -or $partial.Stderr -notmatch 'CAS Index skipped|IL mismatch CAS.OutfitUtils::PartMatchesSim' -or $partial.Stdout -notmatch "$keep applied") {
+            throw "Independent fallback failed for $change"
+        }
+        $reject = Invoke-Patcher ($argsCas + @('--strict','--output',"$DefDir\reject-$change.dll"))
+        if (!$reject.ExitCode -or (Test-Path "$DefDir\reject-$change.dll")) { throw "Accepted $change mismatch" }
+    }
+    $different = Join-Path $DefDir 'different-cas.dll'
+    & $verifierExe.FullName verify-cas --input $GameplayIn --fixture $different
+    if ($LASTEXITCODE) { throw 'CAS fixture failed' }
+    $arguments = @('patch','--input',$different,'--assembly-name','Sims3GameplaySystems.dll',
+        '--manifest',$base,'--ref-dir',$RefDir,'--cache-dir',$casCache)
+    $fallback = Invoke-Patcher ($arguments + @('--output',"$DefDir\stock-cas.dll"))
+    if ($fallback.ExitCode -or $fallback.Stderr -notmatch 'IL mismatch CAS.CASLogic::GetVisibleCASParts' -or
+        $fallback.Stdout -notmatch 'alarmCatchUp applied' -or @(Get-ChildItem $casCache -Filter '*.dll').Count -ne (2 * $cases.Count)) {
+        throw 'CAS fallback affected SimFluidity or polluted the cache'
+    }
+    $rejected = Invoke-Patcher ($arguments + @('--strict','--output',"$DefDir\rejected-cas.dll"))
+    if (!$rejected.ExitCode -or (Test-Path "$DefDir\rejected-cas.dll")) { throw 'CAS mismatch accepted' }
+    & $DotnetExe run --project "$PSScriptRoot\EquivalenceTests" -c Release
+    if ($LASTEXITCODE) { throw 'Equivalence tests failed' }
+
     $package = Join-Path $Workspace 'mods-de-outros\NRaas_ErrorTrap_P169_V100\NRaas_ErrorTrap.package'
     if (Test-Path -LiteralPath $package -PathType Leaf) {
         $extracted = Join-Path $TempRoot 'ErrorTrap'

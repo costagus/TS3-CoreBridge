@@ -7,7 +7,7 @@ public sealed class PatchResult
 {
     public int MatchedProbes { get; init; }
     public int PatchedProbes { get; init; }
-    public int SkippedProbes { get; init; }
+    public int SkippedProbes { get; internal set; }
     public bool RevertedOptimizations { get; internal set; }
     public List<string> AppliedOptimizations { get; } = new();
     public List<string> Warnings { get; } = new();
@@ -23,25 +23,53 @@ public static class AssemblyPatcher
         string? refDir,
         PatchManifest manifest)
     {
+        var warnings = new List<string>();
+        int skippedByGuard = 0;
+        if (manifest.Enabled && GameplayGuard.IsForeign(inputBytes, out string hash))
+        {
+            using var image = ModuleDefinition.ReadModule(new MemoryStream(inputBytes));
+            int requested = manifest.Probes.Count(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly, GameplayGuard.Name));
+            manifest = GameplayGuard.Filter(image, hash, refDir, manifest, warnings);
+            skippedByGuard = requested - manifest.Probes.Count(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly, GameplayGuard.Name));
+            if (!manifest.Enabled)
+            {
+                var original = new PatchResult { OutputBytes = inputBytes, RevertedOptimizations = true, SkippedProbes = skippedByGuard };
+                original.Warnings.AddRange(warnings);
+                return original;
+            }
+        }
         bool optimize = manifest.Enabled &&
             (manifest.LowLodSleepTicks != 0 || manifest.MotiveLerp || manifest.RainHail ||
              manifest.HasWave2 || manifest.HasWave3 || manifest.HasWave4 || manifest.HasWave5 || manifest.HasWave6);
-        try
+        bool allowCas = true;
+        // Each failed group gets one retry on pristine bytes. Never cache a partial plan.
+        while (true)
         {
-            return PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, optimize);
-        }
-        catch (Exception ex) when (optimize && ex is InvalidDataException or InvalidOperationException)
-        {
-            // Discard the entire modified module, including any partially emitted probes.
-            var fallback = PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, false);
-            fallback.RevertedOptimizations = true;
-            fallback.Warnings.Add($"[SimFluidity] Reverted to profiler only: {ex.Message}");
-            return fallback;
+            try
+            {
+                var result = PatchCore(inputBytes, inputPath, assemblyNameOverride, refDir, manifest, optimize, allowCas);
+                result.SkippedProbes += skippedByGuard;
+                result.RevertedOptimizations |= warnings.Count != 0;
+                result.Warnings.AddRange(warnings);
+                return result;
+            }
+            catch (CasLayoutException ex) when (allowCas)
+            {
+                allowCas = false;
+                warnings.Add($"CAS Index skipped: {ex.Message}");
+            }
+            catch (Exception ex) when (optimize && ex is InvalidDataException or InvalidOperationException)
+            {
+                optimize = false;
+                warnings.Add($"[SimFluidity] Reverted to profiler only: {ex.Message}");
+            }
         }
     }
 
+    private sealed class CasLayoutException(string reason) : Exception(reason);
+
     private static PatchResult PatchCore(byte[] inputBytes, string inputPath, string? assemblyNameOverride,
-        string? refDir, PatchManifest manifest, bool optimize)
+        string? refDir, PatchManifest manifest, bool optimize, bool allowCas)
     {
         using var resolver = new Clr2AssemblyResolver(inputPath, refDir);
         using var inStream = new MemoryStream(inputBytes, writable: false);
@@ -78,11 +106,81 @@ public static class AssemblyPatcher
             .Where(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly, effectiveAssemblyName))
             .ToList();
 
+        bool casTiming = manifest.PlanVersion != null && targetProbes.Any(p => p.Group == "CAS");
+        bool gameplay = allowCas && module.Assembly.Name.Name == "Sims3GameplaySystems";
+        bool age = gameplay && manifest.AgeGenderIndex && CasWaveTwo.CanFilter(module);
+        var cas = new List<string>();
+        bool reverted = false;
+        void Reject(string name)
+        {
+            warnings.Add($"CAS Index skipped: unexpected layout for {name}.");
+            reverted = true;
+        }
+        if (gameplay && manifest.AgeGenderIndex && !age) Reject("ageGenderIndex");
+        bool casIndex = gameplay && (manifest.BodyTypeIndex || age);
+        Dictionary<uint, MethodDefinition> gridMethods = new();
+        FieldDefinition? gridScope = null;
+        if (allowCas && module.Assembly.Name.Name == "UI")
+        {
+            void Icons(bool enabled, string name, uint id, Action<MethodDefinition> apply)
+            {
+                if (!enabled && !targetProbes.Any(p => p.Group == "CAS" && p.ProbeId == id)) return;
+                var method = CasWaveTwo.Icons(module, id == 30);
+                if (method == null)
+                {
+                    targetProbes.RemoveAll(p => p.Group == "CAS" && p.ProbeId == id);
+                    Reject(name);
+                }
+                else if (enabled)
+                {
+                    apply(method);
+                    cas.Add(name);
+                }
+            }
+            Icons(manifest.InactiveCategorySkip, "inactiveCategorySkip", 29, CasWaveTwo.SkipInactive);
+            Icons(manifest.HairIconEarlyExit, "hairIconEarlyExit", 30, CasWaveTwo.StopHairCount);
+        }
+        if (!allowCas && casTiming) targetProbes.RemoveAll(p => p.Group == "CAS");
+        if (allowCas && (casIndex || casTiming))
+        {
+            try
+            {
+                if (module.Assembly.Name.Name == "UI") CasIndexPatches.GuardUI(module);
+                else CasIndexPatches.Apply(module, manifest.BodyTypeIndex, age);
+            }
+            catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException)
+            {
+                throw new CasLayoutException(ex.Message);
+            }
+        }
+
+        if (allowCas && module.Assembly.Name.Name == "UI" &&
+            (manifest.PresetIndexReuse || manifest.PresetFilterReuse || casTiming))
+        {
+            var preset = CasPresetPatches.Preset(module);
+            if (manifest.PresetIndexReuse)
+            {
+                if (CasPresetPatches.ReuseIndex(module, preset)) cas.Add("presetIndexReuse");
+                else Reject("presetIndexReuse");
+            }
+            if (manifest.PresetFilterReuse)
+            {
+                if (CasPresetPatches.ReuseFilter(module, preset)) cas.Add("presetFilterReuse");
+                else Reject("presetFilterReuse");
+            }
+            if (casTiming)
+                gridMethods = CasGridTiming.Prepare(module, preset, targetProbes, Reject, out gridScope);
+        }
+
         // Match the original IL before MethodInstrumenter rewrites Sleep and wraps returns.
         List<string> optimizations = optimize
             ? SimFluidityPatches.Apply(module, manifest, resolver)
             : new();
 
+        bool validateSim = optimizations.Count != 0;
+        if (casIndex && manifest.BodyTypeIndex) cas.Add("bodyTypeIndex");
+        if (age) cas.Add("ageGenderIndex");
+        optimizations.AddRange(cas);
         if (targetProbes.Count == 0 && optimizations.Count == 0)
         {
             bool isListedTarget = manifest.TargetAssemblies.Any(a =>
@@ -90,6 +188,7 @@ public static class AssemblyPatcher
             var unchanged = new PatchResult { OutputBytes = inputBytes };
             if (!isListedTarget)
                 warnings.Add($"Assembly '{effectiveAssemblyName}' has no matching enabled probes in manifest; passing through unchanged.");
+            unchanged.RevertedOptimizations = reverted;
             unchanged.Warnings.AddRange(warnings);
             return unchanged;
         }
@@ -111,7 +210,8 @@ public static class AssemblyPatcher
                 continue;
             }
 
-            MethodDefinition? targetMethod = FindMethod(targetType, probe.MethodName, probe.ParameterTypes);
+            bool gridProbe = gridMethods.TryGetValue(probe.ProbeId, out var scoped);
+            MethodDefinition? targetMethod = gridProbe ? scoped : FindMethod(targetType, probe.MethodName, probe.ParameterTypes);
             if (targetMethod is null)
             {
                 string sig = string.Join(", ", probe.ParameterTypes);
@@ -125,7 +225,8 @@ public static class AssemblyPatcher
                 NativeStubEmitter.EnsureNativeStub(module, resolver), warnings.Add);
             try
             {
-                if (instrumenter.Instrument(targetMethod, probe))
+                if (gridProbe ? instrumenter.InstrumentMethodTiming(targetMethod, probe, gridScope)
+                              : instrumenter.Instrument(targetMethod, probe))
                 {
                     patched++;
                     checkGoHome |= probe.ProbeId == 23 && probe.ProbeKind == ProbeKind.RouteEvent &&
@@ -135,6 +236,10 @@ public static class AssemblyPatcher
                 {
                     skipped++;
                 }
+            }
+            catch (Exception ex) when (casTiming && probe.Group == "CAS")
+            {
+                throw new CasLayoutException(ex.Message);
             }
             catch (Exception ex) when (optimizations.Count == 0)
             {
@@ -154,11 +259,19 @@ public static class AssemblyPatcher
 
         using var outStream = new MemoryStream();
         assembly.Write(outStream);
-        if (optimizations.Count != 0 || checkGoHome)
+        if (optimizations.Count != 0 || checkGoHome || allowCas && casTiming)
         {
             outStream.Position = 0;
             using var written = ModuleDefinition.ReadModule(outStream, readerParams);
-            if (optimizations.Count != 0)
+            if (allowCas && (casIndex || casTiming))
+            {
+                try { CasIndexPatches.Validate(written, casIndex, casTiming); }
+                catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException)
+                {
+                    throw new CasLayoutException(ex.Message);
+                }
+            }
+            if (optimize && validateSim)
                 PatchValidation.Validate(written, manifest);
             if (checkGoHome)
                 MethodInstrumenter.ValidateGoHome(written);
@@ -166,6 +279,7 @@ public static class AssemblyPatcher
 
         var result = new PatchResult
         {
+            RevertedOptimizations = reverted,
             MatchedProbes = matched,
             PatchedProbes = patched,
             SkippedProbes = skipped,

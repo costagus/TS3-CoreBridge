@@ -1,0 +1,56 @@
+{
+  "label": "synthetic_B",
+  "topHotspots": [
+    {
+      "probeId": 25,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    },
+    {
+      "probeId": 26,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    },
+    {
+      "probeId": 27,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    },
+    {
+      "probeId": 28,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    },
+    {
+      "probeId": 29,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    },
+    {
+      "probeId": 30,
+      "callCount": 10,
+      "totalMs": 30,
+      "avgMs": 3,
+      "maxMs": 4
+    }
+  ],
+  "frameStats": {
+    "avgMs": 3,
+    "p95Ms": 4,
+    "onePercentLowMs": 6
+  },
+  "memoryStats": {
+    "currentCommittedMb": 380,
+    "currentLargestFreeMb": 620
+  }
+}

@@ -71,6 +71,7 @@ internal static class Program
         {
             return args[0] switch
             {
+                "verify-cas" => CasVerifier.Check(ParseArgs(args.Skip(1).ToArray())),
                 "verify-patched" => VerifyPatched(args.Skip(1).ToArray()),
                 "make-defensive-dll" => MakeDefensiveDll(args.Skip(1).ToArray()),
                 "verify-defensive" => VerifyDefensive(args.Skip(1).ToArray()),
@@ -243,7 +244,7 @@ internal static class Program
         }
     }
 
-    private static void ValidateMethodBodyIL(MethodDefinition method, string context)
+    internal static void ValidateMethodBodyIL(MethodDefinition method, string context)
     {
         if (!method.HasBody || method.Body.Instructions.Count == 0)
             throw new InvalidOperationException($"{context}: Method has empty body");

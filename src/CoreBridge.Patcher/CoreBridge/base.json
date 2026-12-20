@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "foreignGameplayPolicy": "skip",
+  "enabledModules": [
+    "simfluidity",
+    "casindex"
+  ],
+  "telemetry": {
+    "enabled": true
+  },
+  "cache": {
+    "enabled": true
+  }
+}

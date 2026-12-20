@@ -46,6 +46,33 @@ public sealed class ProbeDefinition
 
 public sealed class PatchManifest
 {
+    [JsonPropertyName("foreignGameplayPolicy")]
+    public string ForeignGameplayPolicy { get; set; } = "skip";
+
+    [JsonPropertyName("presetIndexReuse")]
+    public bool PresetIndexReuse { get; set; }
+
+    [JsonPropertyName("presetFilterReuse")]
+    public bool PresetFilterReuse { get; set; }
+
+    [JsonPropertyName("ageGenderIndex")]
+    public bool AgeGenderIndex { get; set; }
+
+    [JsonPropertyName("inactiveCategorySkip")]
+    public bool InactiveCategorySkip { get; set; }
+
+    [JsonPropertyName("hairIconEarlyExit")]
+    public bool HairIconEarlyExit { get; set; }
+
+    [JsonPropertyName("bodyTypeIndex")]
+    public bool BodyTypeIndex { get; set; }
+
+    [JsonPropertyName("cacheEnabled")]
+    public bool CacheEnabled { get; set; } = true;
+
+    [JsonPropertyName("planVersion")]
+    public string? PlanVersion { get; set; }
+
     // Bump the JSON too. Both caches hash the original manifest bytes.
     private const int CurrentRevision = 7;
 
@@ -149,6 +176,9 @@ public sealed class PatchManifest
         {
             throw new InvalidDataException($"Unsupported manifest schemaVersion: {manifest.SchemaVersion}.");
         }
+
+        if (manifest.ForeignGameplayPolicy is not ("skip" or "verifyMethods"))
+            throw new InvalidDataException("Unknown foreignGameplayPolicy.");
 
         // Revision 2 with offCameraRouteFailSkip could reuse the instant-return cache.
         int minimumRevision = manifest.HasWave6 ? 7 : manifest.HasWave5 ? 5 : manifest.HasWave4 ? 4 : manifest.HasWave3 || manifest.OffCameraRouteFailSkip ? 3 :

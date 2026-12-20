@@ -51,7 +51,7 @@ public sealed class MethodInstrumenter
         return false;
     }
 
-    private bool InstrumentMethodTiming(MethodDefinition method, ProbeDefinition probe)
+    internal bool InstrumentMethodTiming(MethodDefinition method, ProbeDefinition probe, FieldDefinition? gridDepth = null)
     {
         bool emitFrameTick = probe.ProbeId == 1 ||
             (string.Equals(probe.TypeName, "Sims3.Gameplay.Utilities.AlarmManager", StringComparison.Ordinal) &&
@@ -78,8 +78,22 @@ public sealed class MethodInstrumenter
             preTransform: null,
             emitPrologue: (il, beforeInst) =>
             {
-                // bool enabled = NativeStub.IsProfilerEnabled() != 0;
+                // Only count work on the synchronous BeginPopulating stack, never deferred ticks.
+                if (gridDepth != null && probe.ProbeId == 32)
+                {
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Ldsfld, gridDepth));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Ldc_I4_1));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Add));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Stsfld, gridDepth));
+                }
                 InsertBefore(il, beforeInst, il.Create(OpCodes.Call, _stub.IsProfilerEnabled));
+                if (gridDepth != null && probe.ProbeId > 32)
+                {
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Ldsfld, gridDepth));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Ldc_I4_0));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.Cgt));
+                    InsertBefore(il, beforeInst, il.Create(OpCodes.And));
+                }
                 InsertBefore(il, beforeInst, il.Create(OpCodes.Stloc, enabledVar));
 
                 if (emitFrameTick && ticksElapsedRef is not null)
@@ -106,6 +120,13 @@ public sealed class MethodInstrumenter
             },
             emitFinally: (il, endFinallyTarget) =>
             {
+                if (gridDepth != null && probe.ProbeId == 32)
+                {
+                    il.Append(il.Create(OpCodes.Ldsfld, gridDepth));
+                    il.Append(il.Create(OpCodes.Ldc_I4_1));
+                    il.Append(il.Create(OpCodes.Sub));
+                    il.Append(il.Create(OpCodes.Stsfld, gridDepth));
+                }
                 il.Append(il.Create(OpCodes.Ldloc, enabledVar));
                 il.Append(il.Create(OpCodes.Brfalse, endFinallyTarget));
                 il.Append(il.Create(OpCodes.Ldc_I4, unchecked((int)probe.ProbeId)));

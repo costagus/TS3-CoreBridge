@@ -269,7 +269,7 @@ public static class DashboardHtml
   </div>
 
   <div class="card">
-    <h2>Top-N C# &amp; Native Bridge Hotspots (ProbeId 1..24)</h2>
+    <h2>Top-N C# &amp; Native Bridge Hotspots</h2>
     <table>
       <thead>
         <tr>
@@ -312,7 +312,7 @@ public static class DashboardHtml
 
     async function refreshTelemetry() {
       try {
-        const res = await fetch("/api/telemetry", { cache: "no-store" });
+        const res = await fetch("/api/telemetry?topN=54", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
 

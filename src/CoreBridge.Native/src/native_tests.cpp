@@ -1,6 +1,7 @@
 #include "corebridge/aob_scanner.hpp"
 #include "corebridge/crypto_hash.hpp"
 #include "corebridge/manifest.hpp"
+#include "corebridge/patch_bridge.hpp"
 #include "corebridge/minhook_compat.hpp"
 #include "corebridge/pe_metadata.hpp"
 #include "corebridge/profile_isolation.hpp"
@@ -257,6 +258,11 @@ void OptionalRealAssetChecks(int argc, wchar_t** argv) {
 } // namespace
 
 int wmain(int argc, wchar_t** argv) {
+    if (argc == 3 && std::wcscmp(argv[1], L"--expect-manifest") == 0) {
+        const auto config = corebridge::ResolvePatchBridgeConfig(GetModuleHandleW(nullptr));
+        Check(_wcsicmp(config.manifestPath.c_str(), argv[2]) == 0, "Native manifest discovery");
+        return g_failures;
+    }
     Check(corebridge::GameHostName(L"C:\\Game\\Bin\\TS3W.exe") != nullptr, "Recognize TS3W.exe");
     Check(corebridge::GameHostName(L"C:\\Game\\Bin\\ts3.EXE") != nullptr, "Recognize TS3.exe");
     Check(!corebridge::GameHostName(L"Sims3LauncherW.exe"), "Ignore launcher");

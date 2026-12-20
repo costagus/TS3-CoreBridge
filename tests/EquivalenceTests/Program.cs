@@ -55,6 +55,13 @@ static Type ReadKernels(string path)
     return Assembly.Load(stream.ToArray()).GetType("Test.Kernels", true)!;
 }
 
+CasEquivalence.Run();
+GridEquivalence.Run();
+if (args is ["--grid", var uiImage])
+{
+    EmittedGridTests.Run(uiImage);
+    return;
+}
 var kernels = args.Length == 0 ? null : ReadKernels(args.Single());
 T Bind<T>(string owner, string name) where T : Delegate
 {

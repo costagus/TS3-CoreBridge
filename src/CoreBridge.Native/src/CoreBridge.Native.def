@@ -1,4 +1,4 @@
-LIBRARY CoreBridge.Native
+LIBRARY "CoreBridge.Native.asi"
 EXPORTS
     CoreBridge_GetAbiVersion
     CoreBridge_FindAobInBuffer

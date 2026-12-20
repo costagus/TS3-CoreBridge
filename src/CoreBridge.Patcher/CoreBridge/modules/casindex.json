@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "casindex",
+  "revision": 3,
+  "options": {
+    "bodyTypeIndex": false,
+    "ageGenderIndex": false,
+    "inactiveCategorySkip": false,
+    "hairIconEarlyExit": false,
+    "presetIndexReuse": false,
+    "presetFilterReuse": false,
+    "timing": false
+  }
+}

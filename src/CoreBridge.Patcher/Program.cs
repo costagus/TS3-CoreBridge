@@ -16,6 +16,20 @@ internal static class Program
             return args.Length == 0 ? ExitInvalidArgsOrCorruptInput : ExitSuccess;
         }
 
+        if (args is ["resolve", var config, var destination])
+        {
+            try
+            {
+                DiskCache.WriteAtomically(destination, ModulePlan.Resolve(config));
+                return ExitSuccess;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                return ExitInvalidArgsOrCorruptInput;
+            }
+        }
+
         if (!string.Equals(args[0], "patch", StringComparison.OrdinalIgnoreCase))
         {
             Console.Error.WriteLine($"Unknown command '{args[0]}'. Expected 'patch'.");
@@ -29,6 +43,8 @@ internal static class Program
         string? cacheDir = null;
         string? assemblyName = null;
         string? refDir = null;
+        string? digest = null;
+        string? diagnostics = null;
         bool strict = false;
 
         for (int i = 1; i < args.Length; i++)
@@ -54,6 +70,12 @@ internal static class Program
                 case "--ref-dir":
                     if (!TryReadValue(args, ref i, arg, out refDir)) return ExitInvalidArgsOrCorruptInput;
                     break;
+                case "--plan-sha":
+                    if (!TryReadValue(args, ref i, arg, out digest)) return ExitInvalidArgsOrCorruptInput;
+                    break;
+                case "--diagnostics":
+                    if (!TryReadValue(args, ref i, arg, out diagnostics)) return ExitInvalidArgsOrCorruptInput;
+                    break;
                 case "--strict":
                     strict = true;
                     break;
@@ -72,6 +94,19 @@ internal static class Program
             return ExitInvalidArgsOrCorruptInput;
         }
 
+        if (diagnostics != null)
+        {
+            try
+            {
+                var stream = new FileStream(diagnostics, FileMode.CreateNew, FileAccess.Write);
+                Console.SetError(new StreamWriter(stream) { AutoFlush = true });
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Console.Error.WriteLine($"Cannot create diagnostics file: {ex.Message}");
+                return ExitFatalWriteFailure;
+            }
+        }
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input DLL not found: '{inputPath}'.");
@@ -84,12 +119,18 @@ internal static class Program
             return ExitInvalidArgsOrCorruptInput;
         }
 
+        PatchManifest manifest;
         byte[] manifestBytes;
         long inputLength;
         try
         {
             inputLength = new FileInfo(inputPath).Length;
-            manifestBytes = File.ReadAllBytes(manifestPath);
+            manifestBytes = ModulePlan.Resolve(manifestPath);
+            if (digest != null && !Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(manifestBytes))
+                .Equals(digest, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("Plan changed during startup.");
+            manifest = PatchManifest.LoadFromBytes(manifestBytes);
+            if (!manifest.CacheEnabled) cacheDir = null;
         }
         catch (Exception ex)
         {
@@ -103,13 +144,24 @@ internal static class Program
             return ExitInvalidArgsOrCorruptInput;
         }
 
+        byte[] inputBytes;
+        try
+        {
+            inputBytes = File.ReadAllBytes(inputPath);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to read input DLL '{inputPath}': {ex.Message}");
+            return ExitInvalidArgsOrCorruptInput;
+        }
+
         string? cacheFilePath = null;
         if (!string.IsNullOrWhiteSpace(cacheDir))
         {
             string cacheKey;
             try
             {
-                cacheKey = DiskCache.ComputeCacheKey(inputPath, manifestBytes);
+                cacheKey = DiskCache.ComputeCacheKey(inputBytes, manifestBytes);
             }
             catch (Exception ex)
             {
@@ -123,7 +175,7 @@ internal static class Program
             {
                 var sw = Stopwatch.StartNew();
                 // A non-strict run may have cached a profiler-only fallback.
-                if (!strict && DiskCache.TryCopyFromCache(cacheFilePath, outputPath))
+                if (!strict && !GameplayGuard.IsForeign(inputBytes, out _) && DiskCache.TryCopyFromCache(cacheFilePath, outputPath))
                 {
                     sw.Stop();
                     Console.Out.WriteLine($"[CoreBridge.Patcher] CACHE HIT ({sw.Elapsed.TotalMilliseconds:F2} ms): {cacheKey}");
@@ -135,28 +187,6 @@ internal static class Program
                 Console.Error.WriteLine($"Fatal error copying cached DLL to output '{outputPath}': {ex.Message}");
                 return ExitFatalWriteFailure;
             }
-        }
-
-        byte[] inputBytes;
-        try
-        {
-            inputBytes = File.ReadAllBytes(inputPath);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to read input DLL '{inputPath}': {ex.Message}");
-            return ExitInvalidArgsOrCorruptInput;
-        }
-
-        PatchManifest manifest;
-        try
-        {
-            manifest = PatchManifest.LoadFromBytes(manifestBytes);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Invalid patch manifest '{manifestPath}': {ex.Message}");
-            return ExitInvalidArgsOrCorruptInput;
         }
 
         PatchResult result;
@@ -177,7 +207,7 @@ internal static class Program
 
         foreach (string optimization in result.AppliedOptimizations)
         {
-            Console.Out.WriteLine($"[CoreBridge.Patcher] SimFluidity: {optimization} applied before profiling.");
+            Console.Out.WriteLine($"[CoreBridge.Patcher] {(optimization is "bodyTypeIndex" or "ageGenderIndex" or "inactiveCategorySkip" or "hairIconEarlyExit" or "presetIndexReuse" or "presetFilterReuse" ? "CAS Index" : "SimFluidity")}: {optimization} applied before profiling.");
         }
 
         if (strict && (result.SkippedProbes > 0 || result.RevertedOptimizations))
@@ -188,7 +218,7 @@ internal static class Program
 
         try
         {
-            if (cacheFilePath is not null)
+            if (cacheFilePath is not null && !result.RevertedOptimizations && result.SkippedProbes == 0)
             {
                 DiskCache.WriteAtomically(cacheFilePath, result.OutputBytes);
                 DiskCache.EnsureParentDirectory(outputPath);
@@ -225,7 +255,8 @@ internal static class Program
     private static void PrintUsage()
     {
         Console.Error.WriteLine(
-            "Usage: CoreBridge.Patcher patch --input <dll> --output <dll> --manifest <json> " +
+            "Usage: CoreBridge.Patcher resolve <base.json> <plan.json>\n" +
+            "       CoreBridge.Patcher patch --input <dll> --output <dll> --manifest <json> " +
             "[--cache-dir <dir>] [--assembly-name <name>] [--ref-dir <dir>] [--strict]");
     }
 }

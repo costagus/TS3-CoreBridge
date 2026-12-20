@@ -49,6 +49,24 @@ try {
     Write-Host "[TEST] 1b. Running native smoke tests against $gameExe and ScriptCore.dll..."
     $nativeTestsExe = Join-Path $Workspace "build\native-x86\CoreBridge.Native.Tests.exe"
     if (-not (Test-Path $nativeTestsExe)) { throw "Missing native test binary: $nativeTestsExe" }
+    $hostCopy = Join-Path $TempRoot 'loader.exe'
+    Copy-Item $nativeTestsExe $hostCopy
+    $legacyPath = Join-Path $TempRoot 'corebridge_patches.json'
+    Copy-Item "$Workspace\src\CoreBridge.Patcher\corebridge_patches.json" $legacyPath
+    $previousManifest = $env:TS3_COREBRIDGE_MANIFEST
+    try {
+        $env:TS3_COREBRIDGE_MANIFEST = $null
+        & $hostCopy --expect-manifest $legacyPath
+        if ($LASTEXITCODE) { throw 'Legacy manifest discovery failed' }
+        Copy-Item "$Workspace\src\CoreBridge.Patcher\CoreBridge" $TempRoot -Recurse
+        & $hostCopy --expect-manifest "$TempRoot\CoreBridge\base.json"
+        if ($LASTEXITCODE) { throw 'Modular discovery failed' }
+        $env:TS3_COREBRIDGE_MANIFEST = $legacyPath
+        & $hostCopy --expect-manifest $legacyPath
+        if ($LASTEXITCODE) { throw 'Explicit manifest override ignored' }
+    } finally {
+        $env:TS3_COREBRIDGE_MANIFEST = $previousManifest
+    }
     $scriptCoreDll = Join-Path $RefDir "ScriptCore.dll"
     & $nativeTestsExe --game $gameExe --dll $scriptCoreDll
     if ($LASTEXITCODE -ne 0) { throw "CoreBridge.Native.Tests.exe failed (exit=$LASTEXITCODE)" }

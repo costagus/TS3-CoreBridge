@@ -1,0 +1,21 @@
+{
+  "label": "synthetic_unequal",
+  "topHotspots": [
+    {
+      "probeId": 25,
+      "callCount": 25,
+      "totalMs": 125,
+      "avgMs": 5,
+      "maxMs": 6
+    }
+  ],
+  "frameStats": {
+    "avgMs": 5,
+    "p95Ms": 6,
+    "onePercentLowMs": 8
+  },
+  "memoryStats": {
+    "currentCommittedMb": 510,
+    "currentLargestFreeMb": 490
+  }
+}
