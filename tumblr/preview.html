@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>costagus · preview</title>
+<meta name="description" content="">
+
+
+<meta name="text:Blog name" content="costagus">
+<meta name="text:Tagline" content="ts3 performance · corebridge">
+<meta name="text:Masterpost link" content="/tagged/corebridge-masterpost">
+<meta name="text:Downloads link" content="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0">
+<meta name="text:Source link" content="https://github.com/costagus/TS3-CoreBridge">
+<meta name="text:Coffee link" content="https://ko-fi.com/guscosta">
+<meta name="color:Ink" content="#213f5d">
+<meta name="color:Links" content="#095997">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#213f5d;--link:#095997;
+}
+body{
+  margin:0;color:#213f5d;color:var(--ink);font:16px/1.56 "Segoe UI","Trebuchet MS",Tahoma,sans-serif;
+  background:#145ca9;
+  background:
+    radial-gradient(circle,rgba(230,251,255,0.149) .7px,transparent 1px) 0 0/7px 7px,
+    radial-gradient(ellipse at 36% -10%,rgba(203,246,255,0.6),transparent 52%),
+    linear-gradient(124deg,transparent 30%,rgba(225,252,255,0.145) 30.1%,transparent 45%,rgba(164,236,255,0.11) 45.1%,transparent 58%),
+    linear-gradient(148deg,#5ab5f0,#1b6ec2 46%,#0d3b7a 94%) fixed;
+  background-attachment:fixed;
+}
+body:before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 98% 95% at 3% -14%,transparent 96%,rgba(142,223,255,0.188) 99.8%,rgba(255,255,255,0.467) 100%,transparent 100.2%),
+  radial-gradient(ellipse 115% 96% at 100% 130%,rgba(111,202,255,0.212) 98%,rgba(160,234,255,0.396) 99.9%,transparent 100.1%)}
+a{color:#095997;color:var(--link);text-underline-offset:3px}
+a:hover{color:#003667}
+.signature{margin-left:auto;padding:5px 15px;border-radius:16px;border:1px solid rgba(157,218,255,0.6);box-shadow:inset 0 1px 4px rgba(2,36,85,0.51);background:rgba(4,56,119,0.659);font-size:14px}
+.post h2:before{content:"";display:inline-block;margin:0 .5em 3px 0;width:21px;height:5px;border:1px solid #256caa;border-radius:5px;background:linear-gradient(#8edfFF,#1d78c4 53%,#054fa5 55%,#65caff)}
+.post p{margin:.84em 0}
+.post a b{display:inline-block;padding:3px 14px;border:1px solid #487eb3;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439),0 1px 3px rgba(9,65,127,0.239);background:linear-gradient(#f4fdff,#ceeaff 48%,#b2d7f4 50%,#d6efff);color:#0d3d6c}
+.post a:active b,.shelf a:active,.line:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(18,86,153,0.251)}
+:focus-visible{outline:3px solid #052c60;outline-offset:2px;box-shadow:0 0 0 5px white}
+.skip{position:absolute;left:-200vw}.skip:focus{left:8px;top:6px;background:white;z-index:5}
+.wrap{width:95%;max-width:1060px;margin:44px auto 0}
+.shell{border:1px solid rgba(15,76,138,.65);border-radius:13px;background:linear-gradient(115deg,rgba(255,255,255,0.678),rgba(204,239,255,0.42) 36%,rgba(152,206,255,0.478) 72%,rgba(228,250,255,0.62));
+  backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439),0 2px 3px rgba(6,38,83,0.29),0 9px 22px rgba(6,35,76,0.278);padding:6px}
+.launcher{display:flex;align-items:center;flex-wrap:wrap;padding:10px 21px;border:1px solid #114f96;border-radius:8px;
+  background:#0954ac;
+  background:linear-gradient(115deg,transparent 50%,rgba(255,255,255,0.094) 50.2%,transparent 62%,rgba(255,255,255,0.086) 62.2%,transparent 78%),
+    radial-gradient(ellipse at 26% 125%,rgba(52,204,255,0.588),transparent 48%),linear-gradient(#55b9ff,#1363b8 48%,#034398 49%,#0873d0 88%,#42bbff);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439),inset 0 -2px 6px rgba(0,57,131,0.333);color:white;text-shadow:0 1px 2px #063264}
+.name{display:flex;align-items:center;font:700 42px/1.08 "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:-2px;
+  color:white;text-decoration:none;text-shadow:0 2px 1px #063877,0 0 9px rgba(155,234,255,0.58)}
+.name:hover{color:#ddfaff}
+.name svg{margin-right:12px;width:65px;height:65px;filter:drop-shadow(0 2px 2px rgba(0,55,103,0.502))}
+.byline{margin-left:18px;font-size:15px;border-left:1px solid rgba(255,255,255,0.522);padding:3px 16px;background:rgba(5,49,109,0.4);border-radius:0 12px 12px 0;letter-spacing:.025em}
+nav,.meta,.tags,.actions,.pager,.foot,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav{padding:4px 2px 0;gap:0}nav a{margin:3px}
+nav a,.pill,.note a{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #366997;border-radius:18px;padding:5px 19px;min-height:36px;
+  font-size:14px;font-weight:600;text-decoration:none;color:#103967;text-shadow:0 1px white;
+  background:linear-gradient(#fff,#e3f7ff 47%,#acd6f6 50%,#dff7ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439),0 1px 2px rgba(11,63,120,0.451)}
+nav .dl{margin-left:auto;border-color:#14664f;color:#053f30;text-shadow:0 1px #e3fff2;background:linear-gradient(#dcffed,#86f2bb 47%,#3bcc8b 50%,#88efbd)}
+:is(nav a,.pill,.note a):hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439),0 0 7px #fff}
+:is(nav a,.pill,.note a):active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(4,50,91,0.4)}
+main{display:flex;align-items:flex-start;margin-top:18px}
+main>div{flex:1 1 0%}
+aside{width:314px;flex:none;margin-left:18px}
+aside section{margin-bottom:16px}
+main>div,aside{min-width:0}
+article,.heading,.pager{margin:0 0 18px;overflow-wrap:anywhere}
+.window,.widget{border:1px solid #427bb0;box-shadow:0 1px 0 rgba(255,255,255,0.733);border-radius:8px;background:linear-gradient(#eef8ff,white 148px);overflow:hidden}
+.meta,aside h2,.heading{margin:0;background:linear-gradient(#f4fdff,#ceeaff 48%,#b2d7f4 50%,#d6efff);padding:7px 15px;border-bottom:1px solid #77a4c6;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439);font-weight:600;color:#103d6c;text-shadow:0 1px white}
+.meta,.pager,.foot{justify-content:space-between}
+.meta,.small,.tags,.foot,.pager{font-size:14px}
+.meta a,.tags a,.line,.shelf a{text-decoration:none}
+.meta a:hover,.tags a:hover,.line:hover{text-decoration:underline}
+.pin:before{content:"";display:inline-block;width:10px;height:13px;margin:0 9px -1px 0;background:linear-gradient(90deg,#388fce,#075096);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.post{padding:0 32px 12px;line-height:1.67}
+.post h1,.post h2,.post h3{line-height:1.24;color:#11477e;margin:.88em 0 .42em;letter-spacing:-.025em}
+.post h1{font-size:30px}
+.post h2{font-size:22px;border-bottom:1px solid #b8d4ec;padding-bottom:6px;margin-top:1.12em}
+.post h3{font-size:19px}
+.post h1+p{margin-top:0}
+.post h1+p{font:600 14px "Segoe UI",Tahoma,sans-serif;color:#395f85}
+.post :is(img,video,iframe,audio,object){max-width:100%}
+.post img,.post video{height:auto;border-radius:6px}
+.post figure{margin:1em 0}
+.post blockquote{margin:16px 0;padding:1px 16px;border:1px solid #aecde6;border-left:4px solid #3284cc;border-radius:5px;background:#edf7ff;font-size:15px}
+.post pre{overflow:auto}.post code{white-space:pre-wrap}
+.tags,.actions{padding:10px 18px;border-top:1px solid #c4dbef;background:#eef7ff}
+.actions a:first-child{margin-right:auto}
+.notes{list-style:none;font-size:14px;padding:0 18px}.notes li{margin:8px 0}.notes img{margin-right:6px}
+aside{font-size:15px}
+aside h2{font-size:16px;display:flex;align-items:center}
+aside h2:before{content:"";margin-right:9px;width:12px;height:12px;border:1px solid #165693;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439);background:linear-gradient(#86eaff,#1384df 50%,#074d9e 51%,#4ad5ff)}
+.note p{margin:12px 16px}.small{color:#375d7c}
+.note a{margin:0 16px 15px}
+.shelf a,.line{padding:11px 13px;border-top:1px solid #afcfea}
+.shelf a{display:flex;align-items:center;background:linear-gradient(rgba(255,255,255,0.812),rgba(226,243,255,0.722));box-shadow:inset 0 1px white;color:#103d6c}
+.shelf a:hover,.line:hover{background:linear-gradient(#fcffff,#c9eaff 50%,#b8dcfc 51%,#e8f8ff)}
+.shelf svg{flex:none;margin-right:10px;width:52px;height:52px;filter:drop-shadow(0 2px 1px rgba(9,67,127,0.259))}
+.shelf small{display:block;font-size:13px;color:#335571}
+.status{margin-left:auto;display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;border:1px solid #669ed0;background:linear-gradient(#f4fdff,#ceeaff 48%,#b2d7f4 50%,#d6efff);box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 0 0 1px rgba(255,255,255,0.439);font-size:12px;font-weight:600;color:#133e67}
+.status:before{content:"";margin-right:5px;width:8px;height:8px;border:1px solid #005642;border-radius:50%;background:radial-gradient(circle at 35% 20%,white,#42e593 35%,#03784b)}
+.planned svg{opacity:.78}
+.planned .status:before{background:white}
+.wip .status:before{background:linear-gradient(90deg,#009766 50%,white 50%)}
+#shelf{scroll-margin-top:55px}
+.line{justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.foot,.pager{color:white;text-shadow:0 1px 2px #00244a;background:rgba(7,53,101,0.733);padding:9px 16px;border-radius:10px}
+.foot a{color:white}.foot{margin:4px 0 28px}
+@media(max-width:900px){
+  .signature{display:none}
+  main{display:block}aside{width:auto;margin:0}
+  .wrap{margin-top:46px}nav a{padding:6px 13px}.post{padding-left:5vw;padding-right:5vw}
+}
+@media(max-width:600px){
+  .shelf a{padding:10px}
+  .shelf svg{width:44px;height:44px}
+  .launcher{display:block;text-align:center;padding:12px 6px}.name{font-size:36px;justify-content:center}
+  .name svg{margin-right:8px;width:42px;height:42px}.byline{margin-left:0;display:inline-block;margin-top:6px;font-size:14px;padding:2px 12px;border:0;border-radius:12px;background:rgba(5,49,109,0.6)}
+  nav{justify-content:center;padding:3px 0 0}nav a{font-size:13px;padding:5px 10px;flex:auto}nav .dl{margin:3px}
+  .shell{padding:4px}.post h1{font-size:24px}.post h2{font-size:20px}.meta{font-size:13px}
+  .foot{margin-top:16px;justify-content:center}main{margin-top:12px}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#posts">skip to posts</a>
+<div class="wrap">
+<header class="shell">
+<div class="launcher">
+<a class="name" href="https://costagus.tumblr.com/">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="i0orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="i0silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="i0snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="i0glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><g transform="translate(100 100) scale(0.99)">
+<circle r="99" fill="url(#i0silver)" stroke="#093572" stroke-width="2"/>
+<circle r="94" fill="none" stroke="white" stroke-width="2"/>
+<circle r="86" fill="url(#i0orb)" stroke="#2b68ab" stroke-width="3"/>
+<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#i0glass)"/>
+<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
+<g transform="translate(0 -31)"><path d="M0 -29 16 0 0 29 -16 0Z" fill="#0ab676" stroke="#f4ffff" stroke-width="2"/><path d="M0 -28 -15 0H-5Z" fill="#f4ffcf"/><path d="M0 -28 -5 0H5Z" fill="#80ffbb"/><path d="M0 -28 5 0H15Z" fill="#19e992"/><path d="M-15 0H-5L0 28Z" fill="#32faac"/><path d="M5 0H15L0 28Z" fill="#008663"/></g><path d="M-69 24 Q0 -31 69 24 L66 31 Q0 -16 -66 31Z" fill="white"/><path d="M-65 36Q0 -10 65 36L60 47H47C33 5 -33 5 -47 47H-60Z" fill="url(#i0snow)"/><path d="M-29 54Q0 40 29 54Q0 49 -29 58Z" fill="#bcf7ff"/>
+<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g></svg>costagus</a>
+<div class="byline">ts3 performance · corebridge</div>
+<div class="signature">the sims 3 &nbsp; / &nbsp; windows</div>
+</div>
+<nav aria-label="blog">
+<a class="home" href="https://costagus.tumblr.com/">home</a><a href="#post-demo">masterpost</a><a href="#shelf">mod shelf</a><a href="https://costagus.tumblr.com/archive">archive</a>
+<a href="https://costagus.tumblr.com/ask">ask me</a>
+
+<a class="dl" href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0">↓ get simfluidity</a>
+</nav>
+</header>
+<main id="posts">
+<div>
+
+
+
+<article class="shell" id="post-demo">
+<div class="window">
+<div class="meta">
+<span class="pin">pinned post</span><span>theme preview</span></div>
+<div class="post">
+<h1>masterpost — corebridge</h1>
+<p>the sims 3 · windows · open source · free</p>
+<p>hi, i’m gus. i started timing my game because a houseboat in isla paradiso could keep a whole town waiting. now i make little mods for the parts of the game i keep getting impatient with.</p>
+<p>corebridge is the bit they share. it comes with the download, so you only need to pick the mod you want.</p>
+<h2>what’s out now</h2>
+<p><b>simfluidity · v1.2.0</b> helps with repeated route attempts and simulation work in busy saves.</p>
+<p><a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0"><b>↓ download simfluidity</b></a> &nbsp;·&nbsp; <a href="https://github.com/costagus/TS3-CoreBridge/tree/main/release">install guide</a></p>
+<blockquote><p>same save, speed 3, three minutes each with nraas. average frame time went from 50.36 ms in v1.1 to 43.27 ms in v1.2. <a href="https://github.com/costagus/TS3-CoreBridge/blob/main/release/branding/benchmark_v1_2.svg">see the chart</a></p></blockquote>
+<h2>what’s in the oven</h2>
+<p><b>cas index · wave 4 · wip</b> started with a very simple wish. i’d like to try on jeans without waiting for the whole rack to load again.</p>
+<p>the game reused clothing rows on all four eligible switches. the full switch still took longer in that run. i’m checking the store row and longer sessions before sharing a download. <a href="https://github.com/costagus/TS3-CoreBridge#cas-index">read my test notes</a></p>
+<p><b>planned</b> · memoryguard for save diagnostics and routewatch for stuck routes. both are still on paper.</p>
+<h2>quick faq</h2>
+<p><b>which patch?</b><br>i playtest on 1.67. the 1.69 checks were offline. back up your saves and try a separate “save as” slot first.</p>
+<p><b>what about nraas?</b><br>i tested simfluidity with errortrap v100, overwatch v123 and mastercontroller v135 on 1.67.</p>
+<p><b>smooth patch or s3ss?</b><br>keep one working asi loader and skip the optional proxy. i expect s3ss to work, but haven’t tested it in game yet.</p>
+<p><b>simler90?</b><br>please avoid combining the gameplay core mod with the v1.2.0 zip.</p>
+<p>if something feels off, <a href="https://github.com/costagus/TS3-CoreBridge/issues">tell me what your sim was doing</a>. include your patch and world. happy simming ♡</p>
+
+
+
+
+
+
+
+
+
+
+</div>
+<div class="tags"><a href="https://costagus.tumblr.com/tagged/ts3">#ts3</a></div>
+
+
+</div>
+</article>
+
+
+</div>
+<aside>
+<section id="shelf" class="shell shelf">
+<div class="widget">
+<h2>my mod shelf</h2>
+<a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0" class="released">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="i1orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="i1silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="i1snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="i1glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><g transform="translate(100 100) scale(0.99)">
+<circle r="99" fill="url(#i1silver)" stroke="#093572" stroke-width="2"/>
+<circle r="94" fill="none" stroke="white" stroke-width="2"/>
+<circle r="86" fill="url(#i1orb)" stroke="#2b68ab" stroke-width="3"/>
+<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#i1glass)"/>
+<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
+<path fill="#85eeff" d="M-72 9C-38 -39 -18 -30 6 -12S40 12 70 -13Q41 36 4 20T-72 9Z"/><path fill="white" d="M-70 9C-12 -40 -1 59 72 -6C10 74 -14 -10 -70 22Z"/><path fill="#c1faff" d="M-61 36C-23 4 5 70 57 23C4 81 -24 27 -61 45Z"/><g transform="translate(-4 -41) scale(.72)"><path d="M0 -29 16 0 0 29 -16 0Z" fill="#0ab676" stroke="#f4ffff" stroke-width="2"/><path d="M0 -28 -15 0H-5Z" fill="#f4ffcf"/><path d="M0 -28 -5 0H5Z" fill="#80ffbb"/><path d="M0 -28 5 0H15Z" fill="#19e992"/><path d="M-15 0H-5L0 28Z" fill="#32faac"/><path d="M5 0H15L0 28Z" fill="#008663"/></g><g fill="url(#i1glass)" stroke="white" stroke-width="2"><circle cx="36" cy="-26" r="9"/><circle cx="47" cy="-48" r="4"/><circle cx="-35" cy="-42" r="4"/></g>
+<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g></svg>
+<span><b>simfluidity</b><small>v1.2.0</small></span><span class="status">released</span></a>
+<a href="https://github.com/costagus/TS3-CoreBridge#cas-index" class="wip">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="i2orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="i2silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="i2snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="i2glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><g transform="translate(100 100) scale(0.99)">
+<circle r="99" fill="url(#i2silver)" stroke="#093572" stroke-width="2"/>
+<circle r="94" fill="none" stroke="white" stroke-width="2"/>
+<circle r="86" fill="url(#i2orb)" stroke="#2b68ab" stroke-width="3"/>
+<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#i2glass)"/>
+<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-43 45H43M-30 58H30" stroke="#a4efff" stroke-width="6"/><path d="M-15 -38A15 15 0 1 1 4 -23Q0 -22 0 -16V-11L56 18Q65 24 55 30H-55Q-65 24 -56 18L0 -11" stroke="white" stroke-width="9"/></g><g transform="translate(45 -29) scale(.46)"><path d="M0 -29 16 0 0 29 -16 0Z" fill="#0ab676" stroke="#f4ffff" stroke-width="2"/><path d="M0 -28 -15 0H-5Z" fill="#f4ffcf"/><path d="M0 -28 -5 0H5Z" fill="#80ffbb"/><path d="M0 -28 5 0H15Z" fill="#19e992"/><path d="M-15 0H-5L0 28Z" fill="#32faac"/><path d="M5 0H15L0 28Z" fill="#008663"/></g>
+<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g></svg>
+<span><b>cas index</b><small>wave 4</small></span><span class="status">wip</span></a>
+<a href="https://github.com/costagus/TS3-CoreBridge/blob/main/docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#memoryguard--save-diagnostics" class="planned">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="i3orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="i3silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="i3snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="i3glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><g transform="translate(100 100) scale(0.99)">
+<circle r="99" fill="url(#i3silver)" stroke="#093572" stroke-width="2"/>
+<circle r="94" fill="none" stroke="white" stroke-width="2"/>
+<circle r="86" fill="url(#i3orb)" stroke="#2b68ab" stroke-width="3"/>
+<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#i3glass)"/>
+<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
+<g fill="none" stroke="#f4ffff" stroke-width="8" stroke-linejoin="round"><rect x="-57" y="-32" width="114" height="63" rx="7"/><path d="M-33 -11V10M-11 -11V10M11 -11V10M33 -11V10M-38 42H38"/></g>
+<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g></svg>
+<span><b>memoryguard</b><small>save diagnostics</small></span><span class="status">planned</span></a>
+<a href="https://github.com/costagus/TS3-CoreBridge/blob/main/docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#routewatch--stuck-route-diagnostics" class="planned">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="i4orb" cx=".48" cy=".92" r=".93"><stop offset="0" stop-color="#8dfbff" stop-opacity="1"/><stop offset="0.27" stop-color="#17c5ff" stop-opacity="1"/><stop offset="0.6" stop-color="#0475dc" stop-opacity="1"/><stop offset="0.93" stop-color="#053d99" stop-opacity="1"/><stop offset="1" stop-color="#092969" stop-opacity="1"/></radialGradient><linearGradient id="i4silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.16" stop-color="#d5f6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#aad8ff" stop-opacity="1"/><stop offset="0.52" stop-color="#619bd6" stop-opacity="1"/><stop offset="0.87" stop-color="#caedff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="i4snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.63" stop-color="#fffFFF" stop-opacity="1"/><stop offset="1" stop-color="#b8eaff" stop-opacity="1"/></linearGradient><linearGradient id="i4glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="0.4" stop-color="#c1f1ff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><g transform="translate(100 100) scale(0.99)">
+<circle r="99" fill="url(#i4silver)" stroke="#093572" stroke-width="2"/>
+<circle r="94" fill="none" stroke="white" stroke-width="2"/>
+<circle r="86" fill="url(#i4orb)" stroke="#2b68ab" stroke-width="3"/>
+<path d="M-81 1A81 81 0 0 1 81 1Q0 -23 -81 1" fill="url(#i4glass)"/>
+<path d="M-60 -47Q-19 -92 38 -67" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="4" fill="none"/>
+<path d="M-44 34C-54 -5 57 22 16 -31" stroke="white" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#7cedff" stroke="white" stroke-width="6"><circle cx="-43" cy="36" r="11"/><circle cx="14" cy="-34" r="12"/></g>
+<path d="M-48 61Q0 94 48 61Q0 86 -48 61" fill="white" opacity=".86"/></g></svg>
+<span><b>routewatch</b><small>stuck routes</small></span><span class="status">planned</span></a>
+</div>
+</section>
+<section class="shell note">
+<div class="widget">
+<h2>about this blog</h2>
+<p>i’m gus. i make mods for the sims 3 and write down what happens when i try them in my saves.</p>
+<p class="small">open source &nbsp;·&nbsp; free</p>
+<a href="#post-demo">read the masterpost →</a>
+</div>
+</section>
+<section class="shell">
+<div class="widget">
+<h2>shortcuts</h2>
+<a class="line" href="https://github.com/costagus/TS3-CoreBridge">source code <span>↗</span></a>
+<a class="line" href="https://github.com/costagus/TS3-CoreBridge/issues">report a bug <span>↗</span></a>
+<a class="line" href="https://ko-fi.com/guscosta">buy me a coffee <span>♡</span></a>
+</div>
+</section>
+</aside>
+</main>
+<footer class="foot"><span>made by costagus &nbsp;·&nbsp; happy simming ♡</span><a href="#top">back to top ↑</a></footer>
+</div>
+</body>
+</html>
