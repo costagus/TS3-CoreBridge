@@ -18,10 +18,12 @@ INSTALL IN THREE STEPS
    A missing log can indicate a loader, runtime or write-access problem.
 
 COMPATIBILITY
-Keep Smooth Patch, Apex Radiance, DXVK and other mods in place. Setup skips
-the optional proxy if it finds version.dll, dinput8.dll, TS3Patch.asi or
-ApexRadiance.asi. A filename cannot confirm that an ASI loader is active.
-Never replace version.dll. Core mods such as NRaas ErrorTrap may change
+Keep one ASI loader. Never replace version.dll, dinput8.dll or wininet.dll.
+Setup skips the optional proxy for any of these DLLs, TS3Patch.asi,
+ApexRadiance.asi or Sims3SettingsSetter.asi. With S3SS, use a shared x86
+loader that runs both plug-ins. The optional proxy loads CoreBridge only.
+S3SS coexistence has not been live-tested. Keep DXVK files in place.
+Core mods such as NRaas ErrorTrap may change
 assembly hashes and limit optimizations. Test your own mod combination.
 Detecting an EA App, Steam or retail installation does not certify its build.
 Setup stops at linked folders or junctions. If your folders are redirected,

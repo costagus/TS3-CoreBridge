@@ -1,6 +1,6 @@
 # Exercise only the extracted release in isolated temporary player and game folders.
 [CmdletBinding()]
-param()
+param([switch]$UseSourceScripts)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -21,6 +21,10 @@ $work = Join-Path $temp $id
 [void](New-Item -ItemType Directory -Path $work)
 $pkg = Join-Path $work 'Extracted release'
 [IO.Compression.ZipFile]::ExtractToDirectory($zip,$pkg)
+if ($UseSourceScripts) {
+    Write-Host 'Testing installer sources against a temporary copy of the release payload.'
+    Copy-Item "$PSScriptRoot\release_v1\scripts\*.ps1" "$pkg\scripts" -Force
+}
 $manual = "$pkg\Manual_Install"
 $binSource = "$manual\Game\Bin"
 . "$pkg\scripts\common.ps1"
@@ -40,14 +44,27 @@ function Invoke-FixtureSetup([string]$Action, [string]$RunningGame) {
     & "$pkg\scripts\${Action}_simfluidity.ps1" -TargetGameDir $game -TargetDocsDir $docs 6>$null
 }
 
-foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRadiance.asi','changed proxy') {
+$cases = @('clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRadiance.asi','changed proxy')
+if ($UseSourceScripts -or 'Sims3SettingsSetter.asi' -in $loaderNames) {
+    $cases += 'wininet.dll','Sims3SettingsSetter.asi','S3SS + wininet','S3SS + dinput8','S3SS + version','S3SS + multiple'
+} else {
+    Write-Warning 'Archive predates S3SS checks. Use -UseSourceScripts to verify the updated installer.'
+}
+foreach ($scenario in $cases) {
     $case = Join-Path $work $scenario
     $game = "$case\The Sims 3"
     $bin = "$game\Game\Bin"
     $cache = "$bin\CoreBridgeCache"
     $docs = "$case\Documents"
     $profile = "$docs\Electronic Arts\The Sims 3"
-    $marker = $scenario -in $loaderNames
+    $markers = @(switch ($scenario) {
+        'S3SS + wininet' { 'Sims3SettingsSetter.asi'; 'wininet.dll' }
+        'S3SS + dinput8' { 'Sims3SettingsSetter.asi'; 'dinput8.dll' }
+        'S3SS + version' { 'Sims3SettingsSetter.asi'; 'version.dll' }
+        'S3SS + multiple' { 'Sims3SettingsSetter.asi'; 'wininet.dll'; 'dinput8.dll'; 'version.dll' }
+        default { if ($scenario -notin 'clean','changed proxy') { $scenario } }
+    })
+    $marker = $markers.Count -gt 0
     [void][IO.Directory]::CreateDirectory($bin)
     $hostName = if ($scenario -in 'clean','version.dll','ApexRadiance.asi') { 'TS3' } else { 'TS3W' }
     [IO.File]::WriteAllText("$bin\$hostName.exe",'Game fixture')
@@ -55,7 +72,8 @@ foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRa
         [void][IO.Directory]::CreateDirectory($cache)
         [void][IO.Directory]::CreateDirectory("$profile\Mods\Packages")
         [void][IO.Directory]::CreateDirectory("$profile\Saves")
-        foreach ($path in "$bin\$scenario","$bin\d3d9.dll","$cache\tmp_1_2.in.dll","$cache\user.txt",
+        foreach ($name in $markers) { [IO.File]::WriteAllText("$bin\$name",'Keep this unchanged') }
+        foreach ($path in "$bin\d3d9.dll","$cache\tmp_1_2.in.dll","$cache\user.txt",
                 "$profile\Mods\Resource.cfg","$profile\Mods\Packages\Other.package","$profile\Saves\Slot.sims3") {
             [IO.File]::WriteAllText($path,'Keep this unchanged')
         }
@@ -69,14 +87,23 @@ foreach ($scenario in 'clean','version.dll','dinput8.dll','TS3Patch.asi','ApexRa
         if ($_.Exception.Message -notlike 'Close The Sims 3*') { throw }
     }
     if ((Get-TreeFingerprint $case) -cne $before) { throw 'Blocked install changed files.' }
-    Invoke-FixtureSetup 'install'
+    $warnings = (Invoke-FixtureSetup 'install' 3>&1) -join ' '
+    if ('Sims3SettingsSetter.asi' -in $markers -and $warnings -notmatch 'Sims3SettingsSetter.asi .*one shared') {
+        throw 'Missing S3SS warning.'
+    }
+    if ($scenario -eq 'Sims3SettingsSetter.asi' -and $warnings -notmatch 'No recognized loader') { throw 'Missing loader warning.' }
+    if ($scenario -eq 'S3SS + multiple' -and $warnings -notmatch 'Multiple possible') { throw 'Missing multiple loader warning.' }
     $record = [IO.File]::ReadAllText("$bin\$receiptFile") | ConvertFrom-Json
     if ($record.InstalledProxy -eq $marker -or ($record.Files.Key -contains 'version.dll') -eq $marker) {
         throw "Incorrect proxy ownership for $scenario"
     }
     if ($marker) {
-        if ([IO.File]::ReadAllText("$bin\$scenario") -ne 'Keep this unchanged' -or
-            [IO.File]::Exists("$bin\version.dll") -ne ($scenario -eq 'version.dll') -or
+        foreach ($name in $markers) {
+            if ([IO.File]::ReadAllText("$bin\$name") -ne 'Keep this unchanged' -or $name -notin $record.ExistingMarkers) {
+                throw "Changed or unrecorded marker $name"
+            }
+        }
+        if ([IO.File]::Exists("$bin\version.dll") -ne ('version.dll' -in $markers) -or
             [IO.File]::ReadAllText("$profile\Mods\Resource.cfg") -ne 'Keep this unchanged') {
             throw "Existing files disturbed in $scenario"
         }

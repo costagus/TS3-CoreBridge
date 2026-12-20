@@ -1,7 +1,10 @@
 Optional ASI loader for TS3 CoreBridge
 
 Use this proxy only if Game\Bin has no ASI loader and none of these files
-is present: version.dll, dinput8.dll, TS3Patch.asi, ApexRadiance.asi.
+is present: version.dll, dinput8.dll, wininet.dll, TS3Patch.asi,
+ApexRadiance.asi, Sims3SettingsSetter.asi.
+
+With S3SS, keep one shared 32-bit loader that runs both ASI plug-ins.
 
 For a clean manual setup, copy version.dll into Game\Bin alongside
 CoreBridge.Native.asi. Never replace a DLL. If a loader marker exists,

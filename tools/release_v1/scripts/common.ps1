@@ -16,7 +16,8 @@ $toggleNames = @(
 )
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $receiptFile = 'CoreBridge.SimFluidity.install.json'
-$loaderNames = @('version.dll','dinput8.dll','TS3Patch.asi','ApexRadiance.asi')
+$loaderDlls = @('version.dll','dinput8.dll','wininet.dll')
+$loaderNames = $loaderDlls + @('TS3Patch.asi','ApexRadiance.asi','Sims3SettingsSetter.asi')
 $cachePattern = '^(?:[0-9a-f]{64}_[0-9a-f]{64}\.dll|corebridge_native\.log|tmp_\d+_\d+\.(?:in|out)\.dll|\.tmp_\d+_[0-9a-f]{32}\.dll)$'
 
 function Assert-ReleaseConfig([byte[]]$Bytes) {

@@ -78,6 +78,7 @@ The installer can locate Steam, EA App, Origin and retail folders. The original 
 | NRaas Overwatch | Keep your package. Overwatch can still perform scheduled cleanup. Check its timing and logs on a copy of your save. |
 | NRaas ErrorTrap or another core mod | Match the mod to your game patch. The original v1.0 release skips optimizations for unrecognized assemblies. Some features need both assemblies. |
 | Smooth Patch / TS3Patch.asi | Keep the existing loader. Confirm that it loads additional ASI files from the base game's Bin folder. |
+| Sims3SettingsSetter (S3SS) | Expected compatible — not yet live-tested. S3SS applies native patches. CoreBridge uses a native ASI to load managed Mono IL edits. Use one shared 32-bit ASI loader for both. |
 | Apex Radiance | Keep its files. Setup treats ApexRadiance.asi as an existing loader marker and skips the optional proxy. |
 | DXVK or ReShade | Keep your graphics files. SimFluidity ships no d3d9.dll and does not replace the graphics wrapper. |
 
@@ -95,7 +96,9 @@ CoreBridge patches game assemblies as they load and caches the generated copies.
 2. Run **Install_SimFluidity.bat**. Select your base game or paste its path. Confirm the player folder containing your Mods and Saves, normally `Documents\Electronic Arts\The Sims 3`. If you use OneDrive or a localized player folder, check this path carefully. Setup creates missing mod folders and a default Resource.cfg when needed.
 3. Launch the game normally. Try a copy of your save. Look in `Game\Bin\CoreBridgeCache\corebridge_native.log` for `monoHook=1`. On the first launch, look for new cache files and check for fallback warnings.
 
-Setup checks for `version.dll`, `dinput8.dll`, `TS3Patch.asi` and `ApexRadiance.asi`. If any is present, it leaves the loader alone. Otherwise it adds the included proxy and records ownership. **Never overwrite an existing version.dll.** A marker alone cannot prove that your current loader supports this plug-in.
+The updated installer skips the optional proxy if it finds `version.dll`, `dinput8.dll`, `wininet.dll`, `TS3Patch.asi`, `ApexRadiance.asi` or `Sims3SettingsSetter.asi`. Otherwise it adds the included proxy and records ownership. **Keep one ASI loader. Never replace an existing loader DLL.** A filename alone cannot confirm that both plug-ins load.
+
+**Using S3SS with an older v1.2 installer?** If it does not check for `wininet.dll` or S3SS, use manual installation and omit the optional proxy. The bundled proxy loads CoreBridge only.
 
 ## Manual install
 
@@ -103,7 +106,7 @@ Use this route if you manage your own files or if setup stops at a linked or clo
 
 1. Copy the contents of `Manual_Install\Game\Bin\` into the base game's `Game\Bin\`. Keep the `CoreBridge.Patcher` folder intact. The JSON goes next to `CoreBridge.Native.asi`.
 2. Place `Manual_Install\Mods\Packages\CoreBridge.Managed.package` in the player folder's `Mods\Packages\`. If `Mods\Resource.cfg` is missing, copy `Manual_Install\Resource.cfg` there. Keep existing rules and check for `PackedFile Packages/*.package`.
-3. Only if there is no ASI loader and none of the four markers above, copy `Manual_Install\Optional_ASI_Loader\version.dll` into `Game\Bin\`. The supplied proxy loads CoreBridge only. Keep a record of every file you add.
+3. Only if there is no ASI loader and none of the markers above, copy `Manual_Install\Optional_ASI_Loader\version.dll` into `Game\Bin\`. The supplied proxy loads CoreBridge only. Keep a record of every file you add.
 
 The two small files in `CoreBridge.Patcher\refs` contain only type information generated for the patcher. Keep them there. They contain no game implementation and must never replace game files.
 

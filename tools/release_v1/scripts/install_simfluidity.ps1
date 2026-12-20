@@ -16,11 +16,21 @@ Assert-PlainPath $cache
 if (Test-Path -LiteralPath $receipt) { throw 'An installation receipt exists. Uninstall that copy before installing again.' }
 
 $found = @($loaderNames | Where-Object { Test-Path -LiteralPath (Join-Path $bin $_) })
+$dlls = @($found | Where-Object { $_ -in $loaderDlls })
+if ($dlls.Count -gt 1) {
+    Write-Warning "Multiple possible ASI loaders detected ($($dlls -join ', ')). Verify that only one loads ASI plug-ins. Setup will preserve all files."
+}
+if ('Sims3SettingsSetter.asi' -in $found) {
+    Write-Warning 'Sims3SettingsSetter.asi (S3SS) detected. Use one shared 32-bit ASI loader for both plug-ins. The optional CoreBridge proxy loads CoreBridge only. Coexistence has not been live-tested.'
+    if (!$dlls.Count) {
+        Write-Warning 'No recognized loader DLL found. Verify your loader before playing. An ASI plug-in alone cannot load either mod.'
+    }
+}
 $proxy = $found.Count -eq 0
 if ($proxy) {
     Write-Host 'No loader markers found. Setup will add the optional version.dll proxy.'
 } else {
-    Write-Host ("Keeping existing loader files  " + ($found -join ', ')) -ForegroundColor Yellow
+    Write-Host ("Preserving existing DLLs and ASI plug-ins  " + ($found -join ', ')) -ForegroundColor Yellow
     Write-Host 'No version.dll will be installed. Check that your loader runs CoreBridge.Native.asi.'
     $map.Remove('version.dll')
 }
@@ -83,7 +93,13 @@ try {
             [void][IO.Directory]::CreateDirectory($dir)
             $created += $dir
         }
-        # File.Copy(false) also refuses a loader that appears after preflight.
+        if ($item.Key -eq 'version.dll') {
+            foreach ($marker in $loaderNames) {
+                if (Test-Path -LiteralPath (Join-Path $bin $marker)) {
+                    throw "Loader configuration changed during setup ($marker). Run setup again."
+                }
+            }
+        }
         [IO.File]::Copy($item.Source, $dest, $false)
         $installed += [pscustomobject]@{ Key=$item.Key; SHA256=$item.Hash }
         if ((Get-FileHash -LiteralPath $dest).Hash -ne $item.Hash) { throw "File verification failed for $dest" }
