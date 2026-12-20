@@ -52,6 +52,9 @@ public sealed class PatchManifest
     [JsonPropertyName("presetIndexReuse")]
     public bool PresetIndexReuse { get; set; }
 
+    [JsonPropertyName("clothingRowReuse")]
+    public bool ClothingRowReuse { get; set; }
+
     [JsonPropertyName("presetFilterReuse")]
     public bool PresetFilterReuse { get; set; }
 

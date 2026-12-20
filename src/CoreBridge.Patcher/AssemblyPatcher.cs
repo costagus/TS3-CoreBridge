@@ -155,9 +155,11 @@ public static class AssemblyPatcher
         }
 
         if (allowCas && module.Assembly.Name.Name == "UI" &&
-            (manifest.PresetIndexReuse || manifest.PresetFilterReuse || casTiming))
+            (manifest.ClothingRowReuse || manifest.PresetIndexReuse || manifest.PresetFilterReuse || casTiming))
         {
             var preset = CasPresetPatches.Preset(module);
+            var reuse = manifest.ClothingRowReuse && ClothingRowReuse.CanApply(module, preset);
+            if (manifest.ClothingRowReuse && !reuse) Reject("clothingRowReuse");
             if (manifest.PresetIndexReuse)
             {
                 if (CasPresetPatches.ReuseIndex(module, preset)) cas.Add("presetIndexReuse");
@@ -168,8 +170,9 @@ public static class AssemblyPatcher
                 if (CasPresetPatches.ReuseFilter(module, preset)) cas.Add("presetFilterReuse");
                 else Reject("presetFilterReuse");
             }
-            if (casTiming)
-                gridMethods = CasGridTiming.Prepare(module, preset, targetProbes, Reject, out gridScope);
+            if (casTiming || reuse)
+                gridMethods = CasGridTiming.Prepare(module, preset, targetProbes, Reject, out gridScope, reuse);
+            if (reuse) cas.Add("clothingRowReuse");
         }
 
         // Match the original IL before MethodInstrumenter rewrites Sleep and wraps returns.
@@ -247,6 +250,9 @@ public static class AssemblyPatcher
                 skipped++;
             }
         }
+
+        if (casTiming && cas.Contains("clothingRowReuse") && instrumenter != null)
+            ClothingRowReuse.EnableCounters(module);
 
         // Guard against accidental host .NET 8 System.Private.CoreLib reference injection
         foreach (AssemblyNameReference asmRef in module.AssemblyReferences)

@@ -19,20 +19,20 @@ Copy-Item $installed "$stage\corebridge_patches.json"
 Copy-Item "$src\CoreBridge\base.json" "$stage\CoreBridge"
 [IO.File]::WriteAllText("$modules\simfluidity.json",'{"schemaVersion":1,"id":"simfluidity","revision":1,"options":{}}',$utf8)
 $cas = Get-Content "$src\CoreBridge\modules\casindex.json" -Raw | ConvertFrom-Json
+if ($cas.revision -ne 4 -or $cas.options.clothingRowReuse -ne $false) { throw 'Expected the opt-in CAS revision 4 preset.' }
 $cas.options.timing = $true
 foreach ($case in 'A','B') {
-    $flags = 'bodyTypeIndex','ageGenderIndex','inactiveCategorySkip','hairIconEarlyExit'
+    $flags = 'bodyTypeIndex','ageGenderIndex','inactiveCategorySkip','hairIconEarlyExit','presetIndexReuse','presetFilterReuse'
     foreach ($flag in $flags) { $cas.options.$flag = $true }
-    $wave3 = 'presetIndexReuse','presetFilterReuse'
-    foreach ($flag in $wave3) { $cas.options.$flag = $case -eq 'B' }
-    $flags += $wave3
+    $cas.options.clothingRowReuse = $case -eq 'B'
+    $flags += 'clothingRowReuse'
     [IO.File]::WriteAllText("$modules\casindex.json",($cas | ConvertTo-Json -Depth 5),$utf8)
     & $exe resolve "$stage\CoreBridge\base.json" "$stage\$case.json"
     if ($LASTEXITCODE) { throw "Resolution failed for $case" }
     $plan = Get-Content "$stage\$case.json" -Raw | ConvertFrom-Json
     if (!$plan.enabled -or @($flags | Where-Object { $plan.$_ -ne $cas.options.$_ }).Count -or
         ($plan.probes.probeId -join ',') -ne (1..54 -join ',')) { throw "Unexpected plan $case" }
-    Write-Host "$stage\$case.json  Wave 2 on, Wave 3 enabled=$($plan.presetIndexReuse)"
+    Write-Host "$stage\$case.json  Waves 1-3 on, attached row reuse=$($plan.clothingRowReuse)"
 }
 if (!$Launch) { return }
 if (!(Test-Path "$bin\CoreBridge.Native.asi") -or !(Test-Path "$bin\version.dll")) {
@@ -41,5 +41,5 @@ if (!(Test-Path "$bin\CoreBridge.Native.asi") -or !(Test-Path "$bin\version.dll"
 $env:TS3_COREBRIDGE_MANIFEST = "$stage\$Launch.json"
 $env:TS3_COREBRIDGE_PATCHER_EXE = $exe
 $env:TS3_COREBRIDGE_REF_DIR = "$root\extracted\dlls"
-$env:TS3_COREBRIDGE_CACHE_DIR = "$stage\cache-$Launch"
+$env:TS3_COREBRIDGE_CACHE_DIR = "$stage\cache-attached-$Launch"
 & "$PSScriptRoot\launch_isolated.ps1" -Profile benchmark

@@ -19,6 +19,8 @@ internal static class CasVerifier
                 "age" => ("Sims3.Gameplay.CAS.OutfitUtils", "PartMatchesSim", 4),
                 "presetIndex" => ("Sims3.UI.UIUtils", "GetCustomContentType", 2),
                 "presetFilter" => ("Sims3.UI.CatalogProductFilter/Cell", "ObjectMatchesFilterInternal", 2),
+                "reset" => ("Sims3.UI.CAS.CASClothingRow", "SetWindowData", 3),
+                "reuse" => ("Sims3.UI.CAS.CASClothingRow", "CreateGridItems", 1),
                 "hair" => ("Sims3.UI.CAS.CASHair", "HideUnusedIcons", 0),
                 "clothing" => ("Sims3.UI.CAS.CASClothingCategory", "HideUnusedIcons", 0),
                 _ => ("Sims3.Gameplay.CAS.CASLogic", "GetVisibleCASParts", 2)
@@ -85,7 +87,7 @@ internal static class CasVerifier
         }
         if (ui)
         {
-            GridVerifier.Check(image, timing, bool.Parse(args["presetIndex"]), bool.Parse(args["presetFilter"]));
+            GridVerifier.Check(image, timing, bool.Parse(args["presetIndex"]), bool.Parse(args["presetFilter"]), bool.Parse(args.GetValueOrDefault("reuse", "false")));
             Verify("SetTypeCategory", 2, 26);
             Verify("LoadParts", 0, 27);
             Verify("PopulateGrid", 0, 28);

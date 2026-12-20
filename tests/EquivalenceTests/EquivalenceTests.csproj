@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/CoreBridge.Patcher/Patches/CasBuckets.cs" Link="CasBuckets.cs" />
+    <Compile Include="../../src/CoreBridge.Patcher/Patches/AttachedRows.cs" Link="AttachedRows.cs" />
     <Reference Include="Mono.Cecil" HintPath="$(MonoCecilDir)Mono.Cecil.dll" />
   </ItemGroup>
 </Project>

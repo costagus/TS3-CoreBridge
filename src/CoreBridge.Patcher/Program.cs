@@ -207,7 +207,7 @@ internal static class Program
 
         foreach (string optimization in result.AppliedOptimizations)
         {
-            Console.Out.WriteLine($"[CoreBridge.Patcher] {(optimization is "bodyTypeIndex" or "ageGenderIndex" or "inactiveCategorySkip" or "hairIconEarlyExit" or "presetIndexReuse" or "presetFilterReuse" ? "CAS Index" : "SimFluidity")}: {optimization} applied before profiling.");
+            Console.Out.WriteLine($"[CoreBridge.Patcher] {(optimization is "bodyTypeIndex" or "ageGenderIndex" or "inactiveCategorySkip" or "hairIconEarlyExit" or "presetIndexReuse" or "presetFilterReuse" or "clothingRowReuse" ? "CAS Index" : "SimFluidity")}: {optimization} applied before profiling.");
         }
 
         if (strict && (result.SkippedProbes > 0 || result.RevertedOptimizations))

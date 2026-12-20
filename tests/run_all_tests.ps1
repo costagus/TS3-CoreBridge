@@ -34,6 +34,15 @@ try {
         $rc = 1
         try {
             if ($suite.Kind -eq "ps1") {
+                if ($suite.Path -like '*test_patcher_offline.ps1') {
+                    $sample = Join-Path $TempRoot 'synthetic_rows.csv'
+                    'probeId,callCount','28,5','5500,3','5501,1','5507,1' | Set-Content $sample -Encoding ASCII
+                    $summary = & "$PSScriptRoot\..\tools\show_cas_rows.ps1" -Hotspots $sample
+                    if ($summary -notlike '*hits=3 misses=2*first-or-changed-sim=1*active-callback=1*') {
+                        throw "Row diagnostics mismatch: $summary"
+                    }
+                    Write-Host '[PASS] Synthetic CAS row counter summary'
+                }
                 & powershell -NoProfile -ExecutionPolicy Bypass -File $suite.Path
                 $rc = $LASTEXITCODE
             } else {

@@ -237,6 +237,12 @@ def main() -> int:
             write_all(pipe_handle, build_packet(REC_PROFILE_SAMPLE, seq, payload))
             seq += 1
 
+        # Synthetic count-only row outcomes must survive zero durations and a full top-24.
+        for pid in (5500, 5500, 5507):
+            payload = struct.pack("<IIqqQII", pid, 1, 0, 0, 0, 0, 0)
+            write_all(pipe_handle, build_packet(REC_PROFILE_SAMPLE, seq, payload))
+            seq += 1
+
         # 5. RouteEvents: RoutePlanResultType (1=Succeeded, >=2=Failed*, 0x10000=OffCamera)
         # Include 3 GoHome events for actorId=1000 to trigger goHomeStormActors >= 1
         route_events = [
@@ -348,6 +354,8 @@ def main() -> int:
 
         hotspots_rows = list(csv.reader(hotspots_csv.read_text(encoding="utf-8").splitlines()))
         frames_rows = list(csv.reader(frames_csv.read_text(encoding="utf-8").splitlines()))
+        counters = {int(r[0]): (int(r[5]), float(r[6])) for r in hotspots_rows[1:] if int(r[0]) >= 5500}
+        assert counters == {5500: (2, 0.0), 5507: (1, 0.0)}, counters
         assert len(hotspots_rows) >= 25, f"smoke_test_hotspots.csv expected header + 24 probes, got {len(hotspots_rows)}"
         assert len(frames_rows) >= 121, f"smoke_test_frames.csv expected header + >=120 rows, got {len(frames_rows)}"
 

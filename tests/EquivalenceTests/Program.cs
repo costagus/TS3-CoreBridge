@@ -57,9 +57,11 @@ static Type ReadKernels(string path)
 
 CasEquivalence.Run();
 GridEquivalence.Run();
+RowReuseTests.Run();
 if (args is ["--grid", var uiImage])
 {
     EmittedGridTests.Run(uiImage);
+    EmittedRowTests.Run(uiImage);
     return;
 }
 var kernels = args.Length == 0 ? null : ReadKernels(args.Single());

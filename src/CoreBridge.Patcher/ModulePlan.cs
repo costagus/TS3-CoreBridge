@@ -60,7 +60,7 @@ internal static class ModulePlan
         plan.CacheEnabled = Switch("cache");
         plan.ForeignGameplayPolicy = policy.TryGetProperty("foreignGameplayPolicy", out var guard)
             ? guard.GetString() ?? throw new InvalidDataException("Missing gameplay policy.") : "skip";
-        plan.PresetIndexReuse = plan.PresetFilterReuse = false;
+        plan.ClothingRowReuse = plan.PresetIndexReuse = plan.PresetFilterReuse = false;
         plan.BodyTypeIndex = plan.AgeGenderIndex = plan.InactiveCategorySkip = plan.HairIconEarlyExit = false;
         plan.SimFluidityRevision = 7;
         plan.TargetAssemblies = [..legacy.TargetAssemblies];
@@ -68,13 +68,13 @@ internal static class ModulePlan
         plan.Probes = telemetry ? legacy.Probes : [];
         plan.PlanVersion = "base2/" + typeof(ModulePlan).Module.ModuleVersionId;
         var options = JsonSerializer.SerializeToNode(plan)!.AsObject();
-        var reserved = new[] { "foreignGameplayPolicy", "enabled", "cacheEnabled", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "planVersion", "schemaVersion",
+        var reserved = new[] { "foreignGameplayPolicy", "enabled", "cacheEnabled", "clothingRowReuse", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "planVersion", "schemaVersion",
             "simFluidityRevision", "targetAssemblies", "probes" };
         var switches = options.Select(p => p.Key).Except(reserved).ToArray();
         bool timing = false;
         foreach (string id in ids)
         {
-            int revision = id == "casindex" ? 3 : 1;
+            int revision = id == "casindex" ? 4 : 1;
             var descriptor = Read(Path.Combine(modules, id + ".json"));
             Check(descriptor, "schemaVersion", "id", "revision", "options");
             if (descriptor.GetProperty("id").GetString() != id || descriptor.GetProperty("schemaVersion").GetInt32() != 1 ||
@@ -82,7 +82,7 @@ internal static class ModulePlan
                 throw new InvalidDataException($"Invalid descriptor for {id}");
             options["planVersion"] = options["planVersion"]!.GetValue<string>() + "/" + id + "@" + revision;
             var values = descriptor.GetProperty("options");
-            Check(values, id == "casindex" ? ["presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "timing"] : switches);
+            Check(values, id == "casindex" ? ["clothingRowReuse", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "timing"] : switches);
             foreach (var item in values.EnumerateObject())
             {
                 if (item.Name == "timing") timing = item.Value.GetBoolean();
@@ -100,7 +100,7 @@ internal static class ModulePlan
             plan.Probes.AddRange(CasGridTiming.Probes());
             Target("UI.dll");
         }
-        if (plan.PresetIndexReuse || plan.PresetFilterReuse || plan.InactiveCategorySkip || plan.HairIconEarlyExit) Target("UI.dll");
+        if (plan.ClothingRowReuse || plan.PresetIndexReuse || plan.PresetFilterReuse || plan.InactiveCategorySkip || plan.HairIconEarlyExit) Target("UI.dll");
         if (plan.BodyTypeIndex || plan.AgeGenderIndex || timing && telemetry) Target("Sims3GameplaySystems.dll");
         void Target(string name)
         {

@@ -1,4 +1,4 @@
-﻿# test_patcher_offline.ps1 — Offline IL-Patching, 24-Probe Verification, Defensive Mod Compat, & SHA-256 <10ms Cache Verification
+# test_patcher_offline.ps1 — Offline IL-Patching, 24-Probe Verification, Defensive Mod Compat, & SHA-256 <10ms Cache Verification
 $ErrorActionPreference = "Stop"
 
 $Workspace = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -198,7 +198,7 @@ try {
         [void][Text.UTF8Encoding]::new($false,$true).GetString($raw)
     }
     $defaults = Resolve-TestPlan
-    if ($defaults.probes.Count -ne 24 -or $defaults.presetIndexReuse -or $defaults.presetFilterReuse -or $defaults.bodyTypeIndex -or $defaults.ageGenderIndex -or $defaults.hairIconEarlyExit -or $defaults.inactiveCategorySkip -or $defaults.lowLodSleepTicks) { throw 'Unexpected module defaults' }
+    if ($defaults.probes.Count -ne 24 -or $defaults.clothingRowReuse -or $defaults.presetIndexReuse -or $defaults.presetFilterReuse -or $defaults.bodyTypeIndex -or $defaults.ageGenderIndex -or $defaults.hairIconEarlyExit -or $defaults.inactiveCategorySkip -or $defaults.lowLodSleepTicks) { throw 'Unexpected module defaults' }
     Copy-Item $allOn $legacy
     $merged = Resolve-TestPlan
     if ($merged.alarmCatchUp -or $merged.lowLodSleepTicks) { throw 'Explicit false/zero lost' }
@@ -211,12 +211,12 @@ try {
     if (!(Invoke-Patcher @('resolve',$base,$resolved)).ExitCode) { throw 'Duplicate key accepted' }
     $options = $original | ConvertFrom-Json
     $hashes = @()
-    if ($options.revision -ne 3) { throw 'Unexpected CAS revision' }
-    $options.revision = 2
+    if ($options.revision -ne 4) { throw 'Unexpected CAS revision' }
+    $options.revision = 3
     [IO.File]::WriteAllText($cas,($options | ConvertTo-Json -Depth 6),$utf8)
     if (!(Invoke-Patcher @('resolve',$base,$resolved)).ExitCode) { throw 'Stale CAS descriptor accepted' }
-    $options.revision = 3
-    $cases = 'off','timing','bodyTypeIndex','ageGenderIndex','inactiveCategorySkip','hairIconEarlyExit','presetIndexReuse','presetFilterReuse','all'
+    $options.revision = 4
+    $cases = 'off','timing','bodyTypeIndex','ageGenderIndex','inactiveCategorySkip','hairIconEarlyExit','presetIndexReuse','presetFilterReuse','clothingRowReuse','all'
     foreach ($case in $cases) {
         foreach ($key in $options.options.PSObject.Properties.Name) {
             $options.options.$key = $case -eq 'all' -or $case -eq $key
@@ -230,10 +230,10 @@ try {
             $run = Invoke-Patcher @('patch','--strict','--input',"$RefDir\$assembly",'--manifest',$base,
                 '--output',$output,'--cache-dir',$casCache,'--ref-dir',$RefDir)
             if ($run.ExitCode) { throw "Strict patch failed for $case $assembly $($run.Stderr)" }
-            if ($assembly -eq 'UI.dll' -and !$options.options.timing -and !$plan.inactiveCategorySkip -and !$plan.hairIconEarlyExit -and !$plan.presetIndexReuse -and !$plan.presetFilterReuse) {
+            if ($assembly -eq 'UI.dll' -and !$options.options.timing -and !$plan.inactiveCategorySkip -and !$plan.hairIconEarlyExit -and !$plan.presetIndexReuse -and !$plan.presetFilterReuse -and !$plan.clothingRowReuse) {
                 if ((Get-Sha256Lower $output) -ne (Get-Sha256Lower "$RefDir\$assembly")) { throw 'Unexpected UI rewrite' }
             } elseif ($run.ExitCode -or $run.Stderr) { throw "CAS patch failed for $case $assembly" }
-            & $verifierExe.FullName verify-cas --input $output --index $plan.bodyTypeIndex --timing $options.options.timing --age $plan.ageGenderIndex --clothing $plan.inactiveCategorySkip --hair $plan.hairIconEarlyExit --presetIndex $plan.presetIndexReuse --presetFilter $plan.presetFilterReuse
+            & $verifierExe.FullName verify-cas --input $output --index $plan.bodyTypeIndex --timing $options.options.timing --age $plan.ageGenderIndex --clothing $plan.inactiveCategorySkip --hair $plan.hairIconEarlyExit --presetIndex $plan.presetIndexReuse --presetFilter $plan.presetFilterReuse --reuse $plan.clothingRowReuse
             if ($LASTEXITCODE) { throw 'CAS verification failed' }
         }
     }
@@ -270,14 +270,14 @@ try {
     & $verifierExe.FullName verify-cas --input "$DefDir\guarded.dll" --guarded $alarm
     if ($LASTEXITCODE) { throw 'Foreign IL guard verification failed' }
     Write-Host '[PASS] Gameplay guard, diagnostic log, stale cache and method isolation.'
-    foreach ($change in 'age','hair','clothing','presetIndex','presetFilter') {
+    foreach ($change in 'age','hair','clothing','presetIndex','presetFilter','reuse','reset') {
         $dll = if ($change -eq 'age') { 'Sims3GameplaySystems.dll' } else { 'UI.dll' }
         $fixture = "$DefDir\$change.dll"
         & $verifierExe.FullName verify-cas --input "$RefDir\$dll" --fixture $fixture --change $change
         if ($LASTEXITCODE) { throw "Bad fixture $change" }
         $argsCas = @('patch','--input',$fixture,'--assembly-name',$dll,'--manifest',$base,'--ref-dir',$RefDir,'--cache-dir',$casCache)
         $partial = Invoke-Patcher ($argsCas + @('--output',"$DefDir\partial-$change.dll"))
-        $keep = switch ($change) { age {'bodyTypeIndex'} hair {'inactiveCategorySkip'} clothing {'hairIconEarlyExit'} presetIndex {'presetFilterReuse'} presetFilter {'presetIndexReuse'} }
+        $keep = switch ($change) { reset {'presetFilterReuse'} reuse {'presetFilterReuse'} age {'bodyTypeIndex'} hair {'inactiveCategorySkip'} clothing {'hairIconEarlyExit'} presetIndex {'presetFilterReuse'} presetFilter {'presetIndexReuse'} }
         if ($change -like 'preset*' -and ($partial.Stderr -notmatch "${change}Reuse" -or $partial.Stdout -notmatch 'patched=29, skipped=0')) {
             throw "Unexpected Wave 3 fallback for $change"
         }

@@ -50,7 +50,7 @@ internal static class CasGridTiming
     });
 
     internal static Dictionary<uint, MethodDefinition> Prepare(ModuleDefinition module, MethodDefinition? preset,
-        List<ProbeDefinition> probes, Action<string> reject, out FieldDefinition? scope)
+        List<ProbeDefinition> probes, Action<string> reject, out FieldDefinition? scope, bool reuse)
     {
         var methods = new Dictionary<uint, MethodDefinition>();
         var category = Match(module, Clothing, "PopulateGrid", "D7A3742A0D6EFF4F90AE1AB0DE87BAFF");
@@ -67,21 +67,22 @@ internal static class CasGridTiming
             probes.RemoveAll(p => p.Group == "CAS" && p.ProbeId is >= 31 and <= 54);
             return methods;
         }
-        if (category != null && Requested(32))
+        if (category != null && (reuse || Requested(32)))
         {
             // Time the CAS call path without adding any probes to other ItemGrid callers.
             var begin = Match(module, "Sims3.UI.ItemGrid", "BeginPopulating", "821AACB2BE11571C08C8C6A013D33511");
             if (begin != null && !begin.IsVirtual && category.Body.Instructions[79].Operand == begin &&
                 !begin.DeclaringType.Methods.Any(m => m.Name == "CoreBridge_CAS_BeginPopulating") &&
-                Sites.Any(s => s.Owner == Caller.Grid && Requested(s.Id)))
+                (reuse || Sites.Any(s => s.Owner == Caller.Grid && Requested(s.Id))))
             {
                 grid = Copy(begin);
                 category.Body.Instructions[79].Operand = grid;
             }
-            scope = PatchHelpers.Transient(category.DeclaringType, "GridDepth", module.TypeSystem.Int32,
+            // CAS widgets run on the UI path. TS3's Mono can resolve thread statics
+            // with a null TLS record, even before a managed null check could run.
+            if (Requested(32))
+                scope = PatchHelpers.Transient(category.DeclaringType, "GridDepth", module.TypeSystem.Int32,
                 FieldAttributes.Static | FieldAttributes.Assembly);
-            var attr = new TypeReference("System", "ThreadStaticAttribute", module, module.TypeSystem.CoreLibrary);
-            scope.CustomAttributes.Add(new CustomAttribute(new MethodReference(".ctor", module.TypeSystem.Void, attr) { HasThis = true }));
         }
         foreach (var site in Sites)
         {
@@ -98,6 +99,7 @@ internal static class CasGridTiming
             }
             methods.Add(site.Id, site.Id == 33 ? caller : WrapSite(caller, site));
         }
+        if (reuse) ClothingRowReuse.Apply(category!, add!);
         return methods;
     }
 
