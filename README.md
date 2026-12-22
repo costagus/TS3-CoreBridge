@@ -16,9 +16,10 @@ I started timing The Sims 3 to find out why a houseboat in Isla Paradiso could h
 
 | Project | Status | What it does |
 |:---|:---|:---|
-| <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) |
+| <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) · [Desktop Configurator (WIP)](docs/19_COREBRIDGE_CONFIGURATOR.md) |
 | <img width="195" src="release/branding/simfluidity_badge.svg" alt="SimFluidity"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **SimFluidity v1.2.0** · Simulation and routing fixes. [Download and install](release/README.md) |
 | <img width="195" src="release/branding/casindex_badge.svg" alt="CAS Index"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **CAS Index** · Opt-in clothing search and grid experiments. [Wave 4 results](#cas-index) |
+| <img width="195" src="release/branding/fastload_badge.svg" alt="FastLoad"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **FastLoad** · Static loading, deferred XML &amp; intro skip (1.67). [Wave 1–2 notes](#fastload) |
 | MemoryGuard | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Save diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#memoryguard--save-diagnostics) |
 | RouteWatch | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Stuck-route diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#routewatch--stuck-route-diagnostics) |
 
@@ -48,6 +49,19 @@ Waves 1–2 reduced the work needed to find clothes. These means compare the ear
 | `LoadParts` | 5.78 | 1.83–1.89 |
 
 The Store row still gets a fresh layout. Long sessions and safe Store row reuse are open work before a public release. [Read the test notes](docs/README.md#cas-index-research).
+
+## FastLoad
+
+**Waves 1–2 are still in testing.** In a single live A→B run on the same save (same 878 `GetObjects(Type)` calls and 603 events), deferring the unused interactive loading XMLs and shortening the dismissal timer cut measured work and Mono memory. Reverse-order runs, CAS exit (`probe 58`), and live `skipIntroMovies` (`TS3W.exe` 1.67) are still pending.
+
+| Metric | A · FastLoad off | B · FastLoad on |
+|:---|---:|---:|
+| `InteractiveData` (123 XMLs) | 264.43 ms | 0.29 ms (−99.89%) |
+| `Dismissal` | 1,651.9 ms | 1,098.1 ms (−33.5%) |
+| `Screen` (single A→B run) | 36.80 s | 28.05 s (−23.8%) |
+| Mono memory used | 114.10 MB | 98.34 MB (−15.76 MB) |
+
+*Part of the `Screen` delta may reflect OS disk cache on the second launch.* [Read the notes](docs/README.md#fastload--configurator).
 
 ## Before loading a save
 

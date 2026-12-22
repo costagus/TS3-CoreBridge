@@ -22,9 +22,19 @@ Start with the [live SimFluidity results](../release/README.md#isla-paradiso-at-
 
 | Notes | Focus | Language |
 |---|---|---|
+| [15 · Wave 4](15_CAS_ROW_REUSE_AND_NATIVE_UI_RE.md) | Attached clothing row reuse and native UI call chain | EN |
 | [14 · Wave 3](14_CAS_POPULATEGRID_WAVE3.md) | Wave 2 live results, clothing grid probes and the next A/B run | EN |
 | [12 · Wave 2](12_CAS_INDEX_WAVE2_AUDIT.md) | Filtering, icon checks and rejected shortcuts | EN |
 | [11 · Wave 1](11_CAS_INDEX_V0_1.md) | Ordered BodyType buckets and the modular configuration | EN |
+
+## FastLoad & Configurator
+
+| Notes | Focus | Language |
+|---|---|---|
+| [19 · CoreBridge Configurator](19_COREBRIDGE_CONFIGURATOR.md) | Desktop setup & modular preset app (.NET 8 WPF) | EN |
+| [18 · FastLoad wave 2](18_FASTLOAD_WAVE2_NOINTRO.md) | Native `skipIntroMovies` state mask (`TS3W.exe` 1.67) | EN |
+| [17 · FastLoad wave 1](17_FASTLOAD_WAVE1.md) | Managed loading optimizations and probes 55–58 | EN |
+| [16 · FastLoad research](16_FASTLOAD_RESEARCH_AND_PLAN.md) | Boot, intro states and interactive loading XML audit | EN |
 
 ## Compatibility & safety
 

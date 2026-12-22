@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="fl-title fl-description">
+  <title id="fl-title">FastLoad WIP</title>
+  <desc id="fl-description">Glossy emerald fast-forward arrows with a faceted plumbob inside a blue-teal glass badge for FastLoad.</desc>
+  <defs>
+    <linearGradient id="fl-shade" x2="0" y2="1">
+      <stop stop-color="#042451" stop-opacity=".36"/>
+      <stop offset=".1" stop-color="#083772" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#07437b" stop-opacity="0"/>
+      <stop offset=".955" stop-color="#063054" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#c6ffff" stop-opacity=".43"/>
+    </linearGradient>
+    <radialGradient id="fl-mist" cx=".5" cy=".46" r=".5">
+      <stop stop-color="#f8ffcf" stop-opacity=".55"/>
+      <stop offset=".64" stop-color="#69e6ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#43f8fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fl-shine" cx=".52" cy="0" r=".89">
+      <stop stop-color="white" stop-opacity=".78"/>
+      <stop offset=".47" stop-color="#e8f7ff" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#d9fbff" stop-opacity=".04"/>
+    </radialGradient>
+    <linearGradient id="fl-porcelain" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".39" stop-color="#f9fcff"/>
+      <stop offset=".78" stop-color="#e3eef6"/>
+      <stop offset="1" stop-color="#adcce1"/>
+    </linearGradient>
+    <filter id="fl-lift" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#062F54" flood-opacity="0.32"/>
+    </filter>
+    <filter id="fl-depth" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#022546" flood-opacity="0.52"/>
+    </filter>
+    <filter id="fl-facet" x="-35%" y="-55%" width="170%" height="215%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#03442F" flood-opacity="0.46"/>
+    </filter>
+    <linearGradient id="fl-rim" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".36" stop-color="#F8FFFF" stop-opacity=".99"/>
+      <stop offset=".78" stop-color="#b6cfdd"/>
+      <stop offset=".93" stop-color="#F3FDFF"/>
+      <stop offset="1" stop-color="#A5C1CE"/>
+    </linearGradient>
+    <linearGradient id="fl-specular" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".12" stop-color="#FFFFFF" stop-opacity=".51"/>
+      <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="fl-milk" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#FFFFFF"/>
+      <stop offset=".89" stop-color="#F0FAFF"/>
+      <stop offset="1" stop-color="#C0DCEC"/>
+    </linearGradient>
+    <linearGradient id="fl-aqua" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E4B9E"/>
+      <stop offset=".28" stop-color="#0E8ED6"/>
+      <stop offset=".62" stop-color="#14C29E"/>
+      <stop offset="1" stop-color="#42D96B"/>
+    </linearGradient>
+    <linearGradient id="fl-g1" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffbe"/>
+      <stop offset="0.5" stop-color="#b9ed54"/>
+      <stop offset="1" stop-color="#98da30"/>
+    </linearGradient>
+    <linearGradient id="fl-g2" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0FF87"/>
+      <stop offset="0.5" stop-color="#71DC2F"/>
+      <stop offset="1" stop-color="#209C28"/>
+    </linearGradient>
+    <linearGradient id="fl-g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#CEFF63"/>
+      <stop offset="0.5" stop-color="#6dcc36"/>
+      <stop offset="1" stop-color="#0A9935"/>
+    </linearGradient>
+    <linearGradient id="fl-g4" x2="0" y2="1">
+      <stop offset="0" stop-color="#58b92d"/>
+      <stop offset="0.5" stop-color="#167734"/>
+      <stop offset="1" stop-color="#004D34"/>
+    </linearGradient>
+    <linearGradient id="fl-g5" x2="1" y2="1">
+      <stop offset="0" stop-color="#42a42f"/>
+      <stop offset="1" stop-color="#015529"/>
+    </linearGradient>
+    <linearGradient id="fl-g6" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bd846"/>
+      <stop offset="0.5" stop-color="#2B9F15"/>
+      <stop offset="1" stop-color="#056633"/>
+    </linearGradient>
+    <g id="fl-gem">
+      <path d="M0-66 34 0 0 66-34 0Z" fill="#279A24" stroke="#176A34" stroke-opacity=".56" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-66-34 0H-16Z" fill="url(#fl-g2)"/>
+      <path d="M0-66 16 0H34Z" fill="url(#fl-g3)"/>
+      <path d="M0-66-17 0H17Z" fill="url(#fl-g1)"/>
+      <path d="M-34 0H-16L0 66Z" fill="url(#fl-g4)"/>
+      <path d="M34 0H16L0 66Z" fill="url(#fl-g5)"/>
+      <path d="M-17 0H17L0 66Z" fill="url(#fl-g6)"/>
+      <path d="M0-66-16 0-2 0 12-17Z" fill="white" opacity=".32"/>
+      <path d="M0-64-17 0H17L0-64M-33 0H33" stroke="white" stroke-opacity=".43" fill="none" stroke-width=".9"/>
+      <path d="M0-65-16 0-32 0-13 -11Z" fill="white" opacity=".19"/>
+      <path d="M0-65 16 0H32L16-12Z" fill="#045138" opacity=".13"/>
+      <path d="M-16 0 0 64 16 0 0 44Z" fill="#003d24" opacity=".23"/>
+      <path d="M-16 0H16L0-1.5Z" fill="#f5ffb2" opacity=".86"/>
+    </g>
+    <radialGradient id="fl-pearl">
+      <stop offset="0" stop-color="#E1FFFF" stop-opacity=".02"/>
+      <stop offset=".59" stop-color="#B5FAFF" stop-opacity=".08"/>
+      <stop offset=".86" stop-color="#FFFFFF" stop-opacity=".32"/>
+      <stop offset=".94" stop-color="#C8FFFF" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".69"/>
+    </radialGradient>
+    <g id="fl-bubble">
+      <circle r="20" fill="url(#fl-pearl)" stroke="#F5FFFF" stroke-opacity=".63"/>
+      <path d="M-16-6C-12-19 3-18-2-13Q-10-10-13-5T-16-6" fill="white" opacity=".85"/>
+      <path d="M3 16Q15 10 16 2Q17 15 3 16" fill="#F7FFFF" opacity=".68"/>
+    </g>
+    <radialGradient id="fl-inside" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".915" stop-color="#93E6FF" stop-opacity=".32"/>
+      <stop offset=".99" stop-color="#003675" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#032657" stop-opacity=".65"/>
+    </radialGradient>
+    <linearGradient id="fl-bottom" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E0FFFF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="fl-ocean" x2="0" y2="1">
+      <stop offset="0" stop-color="#64C6FD"/>
+      <stop offset="0.333" stop-color="#2673CA"/>
+      <stop offset=".8" stop-color="#154A9E"/>
+      <stop offset="1" stop-color="#102B77"/>
+    </linearGradient>
+    <radialGradient id="fl-sphere" cy=".43">
+      <stop offset="0" stop-color="#D2FFF2" stop-opacity="1"/>
+      <stop offset=".51" stop-color="#8EF3FF" stop-opacity=".79"/>
+      <stop offset="1" stop-color="#37CBFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fl-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".46" stop-color="#F3FFFF"/>
+      <stop offset=".91" stop-color="#BEE7F4"/>
+      <stop offset="1" stop-color="#F9FFFF"/>
+    </linearGradient>
+    <linearGradient id="fl-innerLine" x2="0" y2="1">
+      <stop offset="0" stop-color="#006B7F"/>
+      <stop offset="0.5" stop-color="#0C9283"/>
+      <stop offset="1" stop-color="#A1F5B1"/>
+    </linearGradient>
+    <g id="fl-glass">
+      <rect x="16" y="15" width="788" height="222" rx="111" fill="url(#fl-rim)" stroke="#7DADCA" stroke-opacity=".46" stroke-width="1.5"/>
+      <rect x="24" y="23" width="772" height="206" rx="103" fill="url(#fl-aqua)" stroke="url(#fl-innerLine)" stroke-width="2"/>
+      <rect x="25" y="24" width="770" height="204" rx="102" fill="url(#fl-shade)"/>
+      <path d="M47 99C47 61 83 29 132 29H691C740 29 774 56 765 91 758 116 740 128 706 128Q392 120 105 128C67 129 47 119 47 99" fill="url(#fl-specular)" opacity=".77"/>
+      <path d="M56 74Q81 28 135 28H686Q741 28 761 65C740 42 713 34 680 34H139Q85 33 56 74" fill="#ECFFFF" opacity=".55"/>
+      <path d="M30 140C44 207 84 222 133 222H690C752 222 785 179 789 136 778 187 746 215 685 215Q349 219 140 215C78 215 44 193 30 140" fill="url(#fl-bottom)" opacity=".54"/>
+      <rect x="20" y="19" width="780" height="214" rx="107" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity=".58"/>
+    </g>
+    <g id="fl-lens">
+      <circle r="90" fill="url(#fl-edge)" stroke="#83adcb" stroke-width="1"/>
+      <circle r="84" fill="url(#fl-ocean)" stroke="#13497C" stroke-width="1.8"/>
+      <circle r="82" fill="url(#fl-sphere)"/>
+      <circle r="81" fill="url(#fl-inside)" opacity=".76"/>
+      <circle cy="1" r="78" opacity=".58" fill="url(#fl-mist)"/>
+      <ellipse cx="0" cy="-36" rx="56" ry="42" fill="url(#fl-shine)"/>
+      <path d="M-76 5A76 76 0 0 1-43-62Q-64-45-68-14Z" fill="#e2fbff" opacity=".25"/>
+      <path d="M-76-26C-59-78-13-83 12-78-41-79-55-52-76-26" fill="white" opacity=".55"/>
+      <path d="M-66 42Q0 119 66 42C39 91-39 91-66 42" fill="#B4F1FF" opacity=".48"/>
+      <path d="M-83-22C-63-104 59-111 84-16C54-104-59-100-83-22Z" fill="white" opacity=".88"/>
+      <path d="M-87 7C-81 111 79 117 87 4C73 115-75 108-87 7Z" fill="#78abcd" opacity=".66"/>
+    </g>
+    <path id="fl-twinkle" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="white"/>
+    <g id="fl-name" aria-label="FastLoad">
+      <text x="8" y="64" font-family="Segoe UI, Trebuchet MS, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-1.5" fill="url(#fl-milk)">FastLoad</text>
+    </g>
+    <g id="fl-mark">
+      <circle cy="4" r="55" fill="url(#fl-mist)"/>
+      <path d="M-68 33Q0 78 68 33C51 67 9 84-32 69Z" fill="#82ebff" opacity=".18"/>
+      <g fill="none" stroke-linecap="round" filter="url(#fl-facet)">
+        <path d="M-54 -14H-34" stroke="#9FFFE0" stroke-width="5.5" opacity=".85"/>
+        <path d="M-60 4H-38" stroke="#FFFFFF" stroke-width="5.5" opacity=".92"/>
+        <path d="M-50 22H-32" stroke="#8AE8FF" stroke-width="5.5" opacity=".8"/>
+      </g>
+      <g filter="url(#fl-facet)">
+        <path d="M-24 -27L16 0L-24 27C-30 31-37 26-37 18V-18C-37 -26-30 -31-24 -27Z" fill="url(#fl-porcelain)" stroke="#ffffff" stroke-width="1.6"/>
+        <path d="M14 -27L54 0L14 27C8 31 1 26 1 18V-18C1 -26 8 -31 14 -27Z" fill="url(#fl-porcelain)" stroke="#ffffff" stroke-width="1.6"/>
+      </g>
+      <use xlink:href="#fl-gem" transform="translate(0 -38) scale(.34)" filter="url(#fl-depth)"/>
+      <use xlink:href="#fl-twinkle" transform="translate(42 -34) scale(.95)"/>
+      <use xlink:href="#fl-twinkle" transform="translate(-46 30) scale(.55)"/>
+    </g>
+    <g id="fl-version" transform="translate(651 104)">
+      <rect width="100" height="47" rx="23.5" fill="url(#fl-milk)" stroke="#FFFFFF" stroke-width="1.7"/>
+      <path d="M7 19Q10 2 30 3H73Q90 3 94 19Z" fill="white" opacity=".7"/>
+      <text x="50" y="32" text-anchor="middle" font-family="Segoe UI, Trebuchet MS, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F6D7A">WIP</text>
+    </g>
+  </defs>
+  <g filter="url(#fl-lift)"><use xlink:href="#fl-glass"/></g>
+  <use xlink:href="#fl-bubble" transform="translate(705 58) scale(0.51)"/>
+  <use xlink:href="#fl-bubble" transform="translate(727 77) scale(0.22)"/>
+  <use xlink:href="#fl-bubble" transform="translate(701 186) scale(0.28)"/>
+  <use xlink:href="#fl-bubble" transform="translate(219 196) scale(0.45)"/>
+  <use xlink:href="#fl-bubble" transform="translate(235 182) scale(0.14)"/>
+  <g transform="translate(130 126) scale(.9)">
+    <use xlink:href="#fl-lens" filter="url(#fl-depth)"/>
+    <use xlink:href="#fl-mark"/>
+  </g>
+  <g transform="translate(233 96) scale(.847 .86)" filter="url(#fl-depth)">
+    <use xlink:href="#fl-name" y="2" stroke="#154983" stroke-width="1" opacity=".72"/>
+    <use xlink:href="#fl-name"/>
+  </g>
+  <g filter="url(#fl-depth)" aria-label="WIP"><use xlink:href="#fl-version"/></g>
+</svg>
