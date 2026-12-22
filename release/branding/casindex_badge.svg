@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="cas-title cas-description">
-  <title id="cas-title">CAS Index v1.0</title>
+  <title id="cas-title">CAS Index WIP</title>
   <desc id="cas-description">A crystal clasp on a white hanger above two index tabs, inside a blue glass badge.</desc>
   <defs>
     <linearGradient id="cas-shade" x2="0" y2="1">
@@ -202,14 +202,7 @@
     <g id="cas-version" transform="translate(651 104)">
       <rect width="100" height="47" rx="23.5" fill="url(#cas-milk)" stroke="#FFFFFF" stroke-width="1.7"/>
       <path d="M7 19Q10 2 30 3H73Q90 3 94 19Z" fill="white" opacity=".7"/>
-      <g transform="translate(17 11)" fill="#1B67AC">
-        <g fill-rule="evenodd" transform="scale(0.375000 0.357143)">
-          <path transform="translate(0 0)" d="M0 25C-3 17 9 14 12 22L24 56 36 22C39 14 51 17 48 25L31 65Q29 71 24 71T17 65Z"/>
-          <path transform="translate(57 0)" d="M18 17 9 24C3 28-4 20 2 15L19 2C24-2 30-1 30 6V64C30 73 18 73 18 64Z"/>
-          <path transform="translate(101 0)" d="M7 56C17 56 17 71 7 71S-3 56 7 56Z"/>
-          <path transform="translate(125 0)" d="M25-1Q0-1 0 35T25 71 50 35 25-1ZM25 10Q38 10 38 35T25 60 12 35 25 10Z"/>
-        </g>
-      </g>
+      <text x="50" y="32" text-anchor="middle" font-family="Segoe UI, Trebuchet MS, Arial, sans-serif" font-size="22" font-weight="700" fill="#1B67AC">WIP</text>
     </g>
   </defs>
   <g filter="url(#cas-lift)"><use xlink:href="#cas-glass"/></g>
@@ -226,5 +219,5 @@
     <use xlink:href="#cas-name" y="2" stroke="#154983" stroke-width="1" opacity=".72"/>
     <use xlink:href="#cas-name"/>
   </g>
-  <g filter="url(#cas-depth)" aria-label="v1.0"><use xlink:href="#cas-version"/></g>
+  <g filter="url(#cas-depth)" aria-label="WIP"><use xlink:href="#cas-version"/></g>
 </svg>
