@@ -1,14 +1,14 @@
 # Run after the three Release builds in docs/03. The inputs are read-only.
 # All distribution files are generated from an explicit allowlist.
 [CmdletBinding()]
-param()
+param([string]$Version = '1.2.1')
 $root = Split-Path -Parent $PSScriptRoot
 $templates = Join-Path $PSScriptRoot 'release_v1'
 . "$templates\scripts\common.ps1"
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $release = Join-Path $root 'release'
-$name = 'TS3_CoreBridge_SimFluidity_v1.2'
+$name = "TS3_CoreBridge_SimFluidity_v$Version"
 $bundle = Join-Path $release $name
 $zip = "$bundle.zip"
 $patcher = Join-Path $root 'src\CoreBridge.Patcher'
@@ -93,7 +93,7 @@ $generated["$bin\corebridge_patches.json"] = $json
 foreach ($action in 'Install','Uninstall') {
     $scriptName = $action.ToLowerInvariant() + '_simfluidity.ps1'
     $generated["$($action)_SimFluidity.bat"] = (@(
-        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v1.2 - $action",
+        '@echo off','setlocal', "title TS3 CoreBridge - SimFluidity v$Version - $action",
         ('"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\' + $scriptName + '" %*'),
         'set "status=%ERRORLEVEL%"','if not "%status%"=="0" echo Setup stopped. Review the message above.',
         'if "%~1"=="" echo Press any key to close this window.',
