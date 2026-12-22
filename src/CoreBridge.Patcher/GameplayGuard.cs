@@ -11,15 +11,21 @@ internal static class GameplayGuard
     internal const string Name = "Sims3GameplaySystems";
     internal const string Vanilla = "1E323C53399B18CC1FADB1B4A737534904F5EEFD97C4B75CDFF31DBFE8BB9AC5";
 
+    internal const string Update242 = "77E0CDAB38DD74A81FF5BCFB48BB59E2C93B8A22670D0D5644CCEC082AD32882";
+    private const string Objects242 = "E65F65C8773F936B3307410633706C3D28ADEC74DA2EAFFF1EB2A27AED60B4E1";
+    private const string Extras242 = "EA2788B0E4FAD1376F2292247B9CAB1A77661A01816D39E0529721A3526D50BE";
+
     internal static bool IsForeign(byte[] input, out string hash)
     {
         using var pe = new PEReader(new MemoryStream(input));
         var metadata = System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader(pe);
         hash = "";
-        if (!metadata.IsAssembly || !metadata.GetString(metadata.GetAssemblyDefinition().Name)
-                .Equals(Name, StringComparison.OrdinalIgnoreCase)) return false;
+        if (!metadata.IsAssembly) return false;
+        string name = metadata.GetString(metadata.GetAssemblyDefinition().Name);
+        bool systems = name.Equals(Name, StringComparison.OrdinalIgnoreCase);
+        if (!systems && name is not ("Sims3GameplayObjects" or "simler90Extras")) return false;
         hash = Convert.ToHexString(SHA256.HashData(input));
-        return hash != Vanilla;
+        return systems ? hash != Vanilla : hash is Objects242 or Extras242;
     }
 
     // A single option can write several methods. Disable it as a unit if any one differs.
@@ -47,6 +53,31 @@ internal static class GameplayGuard
         ("CAS.CASLogic", "GetVisibleCASParts LoadDB CleanBuilder set_CASMode", "bodyTypeIndex ageGenderIndex"),
         ("CAS.OutfitUtils", "PartMatchesSim", "ageGenderIndex")
     ];
+
+    // Even profiler-only output reserializes every method in the image.
+    internal static PatchResult? PreserveUpdate242(byte[] input, string hash, PatchManifest manifest)
+    {
+        string? name = hash switch
+        {
+            Update242 => Name, Objects242 => "Sims3GameplayObjects", Extras242 => "simler90Extras", _ => null
+        };
+        if (name == null) return null;
+        var probes = manifest.Probes.Where(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly,name)).ToArray();
+        var options = JsonSerializer.SerializeToNode(manifest)!.AsObject();
+        var flags = Targets.SelectMany(t => t.Options.Split(' ')).Distinct()
+            .Where(k => name == Name && (k == "lowLodSleepTicks" ? manifest.LowLodSleepTicks != 0 : options[k]!.GetValue<bool>())).ToArray();
+        var result = new PatchResult { OutputBytes = input, SkippedProbes = probes.Length, RevertedOptimizations = flags.Length != 0 };
+        result.Warnings.Add($"Simler90 UPDATE242 Retail {name} SHA-256={hash}. Original bytes retained. No verified image rewrite.");
+        foreach (string flag in flags)
+        {
+            string reason = flag == "houseboatHelmLeavePortFix" ? "modified Helm/MoveToPort.Run LeavePort flow"
+                : "foreign gameplay image; dependency and serialization safety unverified";
+            result.Warnings.Add($"SKIPPED {name} {flag}: {reason}.");
+        }
+        if (probes.Length != 0)
+            result.Warnings.Add($"SKIPPED {name} probes [{string.Join(", ", probes.Select(p => p.ProbeId))}]: profiling would rewrite UPDATE242.");
+        return result;
+    }
 
     internal static PatchManifest Filter(ModuleDefinition image, string hash, string? refDir,
         PatchManifest manifest, List<string> warnings)

@@ -210,6 +210,9 @@ internal static class Program
             Console.Out.WriteLine($"[CoreBridge.Patcher] {(optimization is "forceStaticLoading" or "skipUnusedInteractiveData" or "shortenLoadDismissal" or "shortenCasExitMinimum" ? "FastLoad" : optimization is "bodyTypeIndex" or "ageGenderIndex" or "inactiveCategorySkip" or "hairIconEarlyExit" or "presetIndexReuse" or "presetFilterReuse" or "clothingRowReuse" ? "CAS Index" : "SimFluidity")}: {optimization} applied before profiling.");
         }
 
+        if (diagnostics != null && result.AppliedOptimizations.Count != 0)
+            Console.Error.WriteLine($"APPLIED {assemblyName ?? Path.GetFileName(inputPath)}: {string.Join(", ", result.AppliedOptimizations)} (IL checks passed).");
+
         if (strict && (result.SkippedProbes > 0 || result.RevertedOptimizations))
         {
             Console.Error.WriteLine($"[CoreBridge.Patcher] STRICT MODE FAILURE: {result.SkippedProbes} probe(s) skipped, optimizations reverted={result.RevertedOptimizations}.");

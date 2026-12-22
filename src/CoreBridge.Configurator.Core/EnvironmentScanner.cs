@@ -43,7 +43,7 @@ public static class EnvironmentScanner
         if (mods.Contains("ErrorTrap")) notes.Add($"NRaas ErrorTrap · Match its build to patch {game.Patch} and your distribution.");
         if (mods.Contains("NoIntro") && skipMovies) notes.Add("NoIntro · Turn off Skip intro movies to avoid stacking overrides.");
         if (mods.Contains("Simler90") || mods.Contains("Ts3Fixes"))
-            notes.Add("Simler90 / Ts3Fixes · Keep foreignGameplayPolicy set to skip. Avoid the legacy v1.2.0 ZIP.");
+            notes.Add("Simler90 / Ts3Fixes · Keep foreignGameplayPolicy set to skip. Avoid the legacy v1.2.0 ZIP. UPDATE242 Retail leaves gameplay DLLs untouched even under verifyMethods. SimFluidity gameplay patches, CAS indexes and deferred loading data are unavailable. UI and ScriptCore run separately. Coexistence has not been live-tested.");
         if (!game.IsSteamOrRetail && skipMovies) notes.Add("Movie skipping is unavailable on 1.69.");
         if (File.Exists(Path.Combine(game.Bin,"corebridge_patches.json"))) notes.Add("Legacy config present. Its master switch can disable all modules. The file will be kept.");
         return new($"{game.Host}  ·  {game.Patch}  ·  " + (game.IsSteamOrRetail ? "Live-tested host" : "Offline validation only"),

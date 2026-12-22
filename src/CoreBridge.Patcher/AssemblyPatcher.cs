@@ -27,6 +27,7 @@ public static class AssemblyPatcher
         int skippedByGuard = 0;
         if (manifest.Enabled && GameplayGuard.IsForeign(inputBytes, out string hash))
         {
+            if (GameplayGuard.PreserveUpdate242(inputBytes, hash, manifest) is { } preserved) return preserved;
             using var image = ModuleDefinition.ReadModule(new MemoryStream(inputBytes));
             int requested = manifest.Probes.Count(p => p.Enabled && PatchManifest.AssemblyNameMatches(p.Assembly, GameplayGuard.Name));
             manifest = GameplayGuard.Filter(image, hash, refDir, manifest, warnings);

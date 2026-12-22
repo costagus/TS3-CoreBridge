@@ -302,6 +302,46 @@ try {
     if (!(Invoke-Patcher ($argsLoad + @('--strict','--output',"$DefDir\load-refused.dll"))).ExitCode) {
         throw 'FastLoad accepted a modified model'
     }
+    $localMod = Join-Path $Workspace 'mods-de-outros\simler90GameplayCoreMod-UPDATE242-Retail.package'
+    if (Test-Path -LiteralPath $localMod -PathType Leaf) {
+        $audit = Join-Path $Workspace "build\simler90-audit\$RunId"
+        if ((Get-Sha256Lower $localMod) -ne 'b17c42768d04a791ef43a96364ca4e28c9b59922c2afae508380129ea00576f0') {
+            throw 'Unexpected UPDATE242 Retail package. Review the inventory before testing.'
+        }
+        & python -B "$Workspace\tools\ts3_dbpf.py" extract-s3sa $localMod $audit
+        if ($LASTEXITCODE -or @(Get-ChildItem $audit -Filter '*.dll').Count -ne 3) { throw 'UPDATE242 extraction failed' }
+        $mixed = Get-Content $resolved -Raw | ConvertFrom-Json
+        if ($mixed.probes.Count -ne 58) { throw 'Expected the mixed plan' }
+        $stock = "$audit\Sims3GameplaySystems.dll"
+        foreach ($mode in 'skip','verifyMethods') {
+            $mixed.foreignGameplayPolicy = $mode
+            $config = "$audit\$mode.json"
+            [IO.File]::WriteAllText($config,($mixed | ConvertTo-Json -Depth 12),$utf8)
+            $args242 = @('patch','--input',$stock,'--manifest',$config,'--ref-dir',$RefDir,'--cache-dir',$casCache)
+            $pass = Invoke-Patcher ($args242 + @('--output',"$audit\$mode.dll",'--diagnostics',"$audit\$mode.log"))
+            $log = Get-Content "$audit\$mode.log" -Raw
+            if ($pass.ExitCode -or $log -notmatch 'UPDATE242 Retail' -or $log -notmatch 'modified Helm' -or
+                $log -notmatch '24, 25, 55' -or (Get-Sha256Lower $stock) -ne (Get-Sha256Lower "$audit\$mode.dll")) {
+                throw 'UPDATE242 full-plan pass-through failed'
+            }
+            $strict242 = Invoke-Patcher ($args242 + @('--strict','--output',"$audit\reject-$mode.dll"))
+            if (!$strict242.ExitCode -or $strict242.Stderr -notmatch '18 probe\(s\) skipped' -or
+                (Test-Path "$audit\reject-$mode.dll")) { throw 'Strict must report blocked gameplay requests' }
+        }
+        # Strict can only succeed when the plan requests no writes to the protected image.
+        $clean = Get-Content $ManifestPath -Raw | ConvertFrom-Json
+        $clean.probes = @($clean.probes | Where-Object assembly -eq 'ScriptCore.dll')
+        [IO.File]::WriteAllText("$audit\safe.json",($clean | ConvertTo-Json -Depth 10),$utf8)
+        foreach ($name in 'Sims3GameplaySystems','Sims3GameplayObjects','simler90Extras') {
+            $copy = "$audit\$name.preserved.dll"
+            $check = Invoke-Patcher @('patch','--strict','--input',"$audit\$name.dll",'--output',$copy,'--manifest',"$audit\safe.json")
+            if ($check.ExitCode -or $check.Stderr -notmatch 'UPDATE242 Retail' -or
+                (Get-Sha256Lower "$audit\$name.dll") -ne (Get-Sha256Lower $copy)) { throw "Changed $name" }
+        }
+        Write-Host '[PASS] UPDATE242 Retail: three unchanged images, strict exclusions and both policies.'
+    } else {
+        Write-Host '[SKIP] Optional UPDATE242 Retail package absent.'
+    }
     [IO.File]::WriteAllText($fastPath,$fastOriginal,$utf8)
     Write-Host '[PASS] FastLoad individual, mixed, emitted catalog and divergent IL checks.'
     $alarm = "$DefDir\alarm.dll"

@@ -71,6 +71,7 @@ internal static class Program
         {
             return args[0] switch
             {
+                "audit-simler" => SimlerAudit.Run(ParseArgs(args.Skip(1).ToArray())),
                 "verify-load" => FastLoadVerifier.Check(ParseArgs(args.Skip(1).ToArray())),
                 "verify-cas" => CasVerifier.Check(ParseArgs(args.Skip(1).ToArray())),
                 "verify-patched" => VerifyPatched(args.Skip(1).ToArray()),
