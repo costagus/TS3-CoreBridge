@@ -25,6 +25,7 @@ internal static class GameplayGuard
     // A single option can write several methods. Disable it as a unit if any one differs.
     private static readonly (string Type, string Methods, string Options)[] Targets =
     [
+        ("UI.InteractiveLoadingScreenModel", "ParseInteractiveLoadingData", "skipUnusedInteractiveData"),
         ("Actors.SimUpdate", "Simulate", "lowLodSleepTicks lowLodSleepJitter"),
         ("Actors.SimUpdate", "CalculateSimEnvironmentScore", "nonResidentialLotScanSkip boundedEnvironmentScores"),
         ("Utilities.AlarmManager", "Simulate", "alarmFrameBudget alarmCatchUp"),
@@ -109,7 +110,7 @@ internal static class GameplayGuard
     private static bool Marker(string name) => name.Contains("Ts3Fixes", StringComparison.OrdinalIgnoreCase) ||
         name.Contains("simler90", StringComparison.OrdinalIgnoreCase);
 
-    private static IEnumerable<string> Layout(MethodDefinition m)
+    internal static IEnumerable<string> Layout(MethodDefinition m)
     {
         yield return $"{m.FullName} {m.Attributes} {m.ImplAttributes} {m.HasBody}";
         if (!m.HasBody) yield break;

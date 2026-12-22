@@ -9,6 +9,7 @@ namespace corebridge {
 struct PatchManifestInfo {
     bool loaded = false;
     bool enabled = true;
+    bool skipIntroMovies = false;
     std::wstring manifestPath;
     std::string manifestSha256;
     std::vector<std::string> targetAssemblies; // e.g. "ScriptCore.dll", "Sims3GameplaySystems.dll"

@@ -1,5 +1,6 @@
 #include "corebridge/patch_bridge.hpp"
 #include "corebridge/crypto_hash.hpp"
+#include "corebridge/intro_movies.hpp"
 #include "corebridge/minhook_compat.hpp"
 #include "corebridge/pe_metadata.hpp"
 #include "corebridge/telemetry.hpp"
@@ -505,6 +506,12 @@ bool InstallMonoPreloadHook(const MonoTargets& targets, const PatchBridgeConfig&
         return false;
     }
 
+    // Movies precede the first managed image. Share the same immutable snapshot
+    // with the Mono callback, after enabling that hook to avoid missing assemblies.
+    if (g_modular) std::call_once(g_planOnce, ResolveModulePlan);
+    if (g_manifest.loaded && g_manifest.enabled && g_manifest.skipIntroMovies) {
+        LogNativeMessage(g_config.cacheDir, TrySkipIntroMovies());
+    }
     return true;
 }
 

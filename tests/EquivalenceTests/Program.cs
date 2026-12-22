@@ -55,6 +55,11 @@ static Type ReadKernels(string path)
     return Assembly.Load(stream.ToArray()).GetType("Test.Kernels", true)!;
 }
 
+if (args is ["--fastload", var loadDir])
+{
+    FastLoadTests.Run(loadDir);
+    return;
+}
 CasEquivalence.Run();
 GridEquivalence.Run();
 RowReuseTests.Run();

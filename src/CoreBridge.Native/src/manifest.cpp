@@ -138,7 +138,19 @@ bool PatchManifestInfo::MatchesTargetAssembly(std::string_view assemblyName, std
 }
 
 bool ParsePatchManifestJson(std::string_view jsonText, PatchManifestInfo& outInfo) {
+    outInfo.loaded = false;
     outInfo.enabled = true;
+    outInfo.skipIntroMovies = false;
+    bool requested = false, seenFlag = false, seenVersion = false;
+    std::string plan;
+    auto finish = [&](size_t end) {
+        SkipWs(jsonText, end);
+        if (end != jsonText.size()) return false;
+        outInfo.loaded = true;
+        outInfo.skipIntroMovies = requested && outInfo.enabled &&
+            (plan + "/").find("/fastload@2/") != std::string::npos;
+        return true;
+    };
     outInfo.targetAssemblies.clear();
 
     // Strip UTF-8 BOM if present
@@ -157,8 +169,7 @@ bool ParsePatchManifestJson(std::string_view jsonText, PatchManifestInfo& outInf
     while (i < jsonText.size()) {
         SkipWs(jsonText, i);
         if (i < jsonText.size() && jsonText[i] == '}') {
-            outInfo.loaded = true;
-            return true;
+            return finish(i + 1);
         }
 
         std::string key;
@@ -169,7 +180,18 @@ bool ParsePatchManifestJson(std::string_view jsonText, PatchManifestInfo& outInf
         ++i;
         SkipWs(jsonText, i);
 
-        if (key == "enabled") {
+        if (key == "planVersion") {
+            if (seenVersion) return false;
+            seenVersion = true;
+            if (jsonText.substr(i, 4) == "null") i += 4;
+            else if (!ParseJsonString(jsonText, i, plan)) return false;
+        } else if (key == "skipIntroMovies") {
+            if (seenFlag) return false;
+            seenFlag = true;
+            if (jsonText.substr(i, 4) == "true") { requested = true; i += 4; }
+            else if (jsonText.substr(i, 5) == "false") i += 5;
+            else return false;
+        } else if (key == "enabled") {
             if (jsonText.substr(i, 4) == "true") {
                 outInfo.enabled = true;
                 i += 4;
@@ -211,8 +233,7 @@ bool ParsePatchManifestJson(std::string_view jsonText, PatchManifestInfo& outInf
         if (i < jsonText.size() && jsonText[i] == ',') {
             ++i;
         } else if (i < jsonText.size() && jsonText[i] == '}') {
-            outInfo.loaded = true;
-            return true;
+            return finish(i + 1);
         } else {
             return false;
         }

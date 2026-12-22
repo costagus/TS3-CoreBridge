@@ -46,6 +46,7 @@ add_library(corebridge_native_core STATIC
     src/aob_scanner.cpp
     src/crypto_hash.cpp
     src/manifest.cpp
+    src/intro_movies.cpp
     src/minhook_compat.cpp
     src/patch_bridge.cpp
     src/pe_metadata.cpp

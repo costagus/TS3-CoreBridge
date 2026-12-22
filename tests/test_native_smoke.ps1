@@ -67,6 +67,27 @@ try {
     } finally {
         $env:TS3_COREBRIDGE_MANIFEST = $previousManifest
     }
+    $mods = Join-Path $TempRoot 'intro-mods'
+    [void](New-Item -ItemType Directory -Force $mods)
+    & $nativeTestsExe --intro-mods $mods allow
+    if ($LASTEXITCODE) { throw 'Empty Mods folder rejected' }
+    $pkg = Join-Path $mods 'renamed.package'
+    $bytes = [byte[]]::new(132)
+    foreach ($pair in @(@(0,0x46504244),@(4,2),@(36,1),@(44,36),@(64,96),
+                         @(100,0xB1CC1AF6),@(108,0x799AE800),@(112,0x54CEE156))) {
+        [BitConverter]::GetBytes([int]$pair[1]).CopyTo($bytes,$pair[0])
+    }
+    [IO.File]::WriteAllBytes($pkg,$bytes)
+    & $nativeTestsExe --intro-mods $mods skip
+    if ($LASTEXITCODE) { throw 'Renamed EA video override missed' }
+    $bytes[112] = 0
+    [IO.File]::WriteAllBytes($pkg,$bytes)
+    & $nativeTestsExe --intro-mods $mods allow
+    if ($LASTEXITCODE) { throw 'Unrelated video blocked' }
+    Copy-Item $pkg (Join-Path $mods 'No_Intro.package')
+    & $nativeTestsExe --intro-mods $mods skip
+    if ($LASTEXITCODE) { throw 'Named NoIntro package missed' }
+    Write-Host '[PASS] FastLoad NoIntro and renamed DBPF override detection'
     $scriptCoreDll = Join-Path $RefDir "ScriptCore.dll"
     & $nativeTestsExe --game $gameExe --dll $scriptCoreDll
     if ($LASTEXITCODE -ne 0) { throw "CoreBridge.Native.Tests.exe failed (exit=$LASTEXITCODE)" }

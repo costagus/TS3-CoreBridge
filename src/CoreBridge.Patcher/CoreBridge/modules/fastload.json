@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "fastload",
+  "revision": 2,
+  "options": {
+    "timing": false,
+    "skipIntroMovies": false,
+    "forceStaticLoading": false,
+    "skipUnusedInteractiveData": false,
+    "shortenLoadDismissal": false,
+    "shortenCasExitMinimum": false
+  }
+}

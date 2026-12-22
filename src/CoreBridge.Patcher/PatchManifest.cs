@@ -46,6 +46,18 @@ public sealed class ProbeDefinition
 
 public sealed class PatchManifest
 {
+    [JsonPropertyName("skipIntroMovies")]
+    public bool SkipIntroMovies { get; set; }
+
+    [JsonPropertyName("forceStaticLoading")]
+    public bool ForceStaticLoading { get; set; }
+    [JsonPropertyName("skipUnusedInteractiveData")]
+    public bool SkipUnusedInteractiveData { get; set; }
+    [JsonPropertyName("shortenLoadDismissal")]
+    public bool ShortenLoadDismissal { get; set; }
+    [JsonPropertyName("shortenCasExitMinimum")]
+    public bool ShortenCasExitMinimum { get; set; }
+
     [JsonPropertyName("foreignGameplayPolicy")]
     public string ForeignGameplayPolicy { get; set; } = "skip";
 

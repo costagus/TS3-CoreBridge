@@ -16,7 +16,9 @@ if (!$legacy.enabled -or $legacy.simFluidityRevision -ne 7) { throw 'Expected an
 $modules = "$stage\CoreBridge\modules"
 [void](New-Item -ItemType Directory -Force $modules)
 Copy-Item $installed "$stage\corebridge_patches.json"
-Copy-Item "$src\CoreBridge\base.json" "$stage\CoreBridge"
+$base = Get-Content "$src\CoreBridge\base.json" -Raw | ConvertFrom-Json
+$base.enabledModules = @('simfluidity','casindex')
+[IO.File]::WriteAllText("$stage\CoreBridge\base.json",($base | ConvertTo-Json -Depth 6),$utf8)
 [IO.File]::WriteAllText("$modules\simfluidity.json",'{"schemaVersion":1,"id":"simfluidity","revision":1,"options":{}}',$utf8)
 $cas = Get-Content "$src\CoreBridge\modules\casindex.json" -Raw | ConvertFrom-Json
 if ($cas.revision -ne 4 -or $cas.options.clothingRowReuse -ne $false) { throw 'Expected the opt-in CAS revision 4 preset.' }

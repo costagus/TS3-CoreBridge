@@ -312,7 +312,7 @@ public static class DashboardHtml
 
     async function refreshTelemetry() {
       try {
-        const res = await fetch("/api/telemetry?topN=54", { cache: "no-store" });
+        const res = await fetch("/api/telemetry?topN=58", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
 

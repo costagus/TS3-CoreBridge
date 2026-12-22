@@ -359,6 +359,24 @@ def main() -> int:
         assert len(hotspots_rows) >= 25, f"smoke_test_hotspots.csv expected header + 24 probes, got {len(hotspots_rows)}"
         assert len(frames_rows) >= 121, f"smoke_test_frames.csv expected header + >=120 rows, got {len(frames_rows)}"
 
+        # Exercise the expanded dashboard after checking the legacy top-24 contract.
+        for pid in range(25, 59):
+            payload = struct.pack("<IIqqQII", pid, 1, base_qpc, base_qpc + 10_000, 0, 0, 0)
+            write_all(pipe_handle, build_packet(REC_PROFILE_SAMPLE, seq, payload))
+            seq += 1
+        kernel32.FlushFileBuffers(pipe_handle)
+        deadline = time.monotonic() + 5
+        while True:
+            _, _, body = http_get(f"{base_url}/api/telemetry?topN=58")
+            rows = {h["probeId"]: h for h in json.loads(body)["topHotspots"]}
+            if set(rows) == set(range(1, 59)):
+                break
+            assert time.monotonic() < deadline, "Incomplete modular dashboard"
+            time.sleep(0.05)
+        for pid, name in enumerate(("InteractiveData", "Screen", "Dismissal", "CasExit"), 55):
+            assert rows[pid]["group"] == "FastLoad" and rows[pid]["name"] == "FastLoad." + name
+            assert rows[pid]["callCount"] == 1 and rows[pid]["totalMs"] == 1, rows[pid]
+
         # Check path-traversal rejection -> HTTP 400
         for bad_label in ("../bad", "bad/sub", "bad%20label"):
             st, _, _ = http_get(f"{base_url}/api/export?format=json&label={bad_label}")

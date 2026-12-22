@@ -184,6 +184,9 @@ public static class AssemblyPatcher
         if (casIndex && manifest.BodyTypeIndex) cas.Add("bodyTypeIndex");
         if (age) cas.Add("ageGenderIndex");
         optimizations.AddRange(cas);
+        var loadSpans = FastLoadPatches.Apply(module, manifest, targetProbes, optimizations,
+            flag => { reverted = true; warnings.Add($"FastLoad skipped: unexpected layout for {flag}."); },
+            () => NativeStubEmitter.EnsureNativeStub(module, resolver));
         if (targetProbes.Count == 0 && optimizations.Count == 0)
         {
             bool isListedTarget = manifest.TargetAssemblies.Any(a =>
@@ -205,6 +208,12 @@ public static class AssemblyPatcher
 
         foreach (ProbeDefinition probe in targetProbes)
         {
+            if (loadSpans.TryGetValue(probe.ProbeId, out bool accepted))
+            {
+                if (accepted) { matched++; patched++; }
+                else skipped++;
+                continue;
+            }
             TypeDefinition? targetType = FindType(module, probe.TypeName);
             if (targetType is null)
             {

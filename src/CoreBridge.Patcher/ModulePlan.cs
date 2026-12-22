@@ -47,7 +47,7 @@ internal static class ModulePlan
         foreach (var entry in policy.GetProperty("enabledModules").EnumerateArray())
         {
             string id = entry.GetString()!;
-            if (id is not ("casindex" or "simfluidity") || !ids.Add(id))
+            if (id is not ("casindex" or "simfluidity" or "fastload") || !ids.Add(id))
                 throw new InvalidDataException($"Unknown or duplicate module {id}");
         }
 
@@ -70,11 +70,14 @@ internal static class ModulePlan
         var options = JsonSerializer.SerializeToNode(plan)!.AsObject();
         var reserved = new[] { "foreignGameplayPolicy", "enabled", "cacheEnabled", "clothingRowReuse", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "planVersion", "schemaVersion",
             "simFluidityRevision", "targetAssemblies", "probes" };
-        var switches = options.Select(p => p.Key).Except(reserved).ToArray();
+        string[] fast = ["skipIntroMovies", "forceStaticLoading", "skipUnusedInteractiveData", "shortenLoadDismissal", "shortenCasExitMinimum"];
+        foreach (var key in fast) options[key] = false;
+        var switches = options.Select(p => p.Key).Except(reserved).Except(fast).ToArray();
+        bool loadTiming = false;
         bool timing = false;
         foreach (string id in ids)
         {
-            int revision = id == "casindex" ? 4 : 1;
+            int revision = id switch { "casindex" => 4, "fastload" => 2, _ => 1 };
             var descriptor = Read(Path.Combine(modules, id + ".json"));
             Check(descriptor, "schemaVersion", "id", "revision", "options");
             if (descriptor.GetProperty("id").GetString() != id || descriptor.GetProperty("schemaVersion").GetInt32() != 1 ||
@@ -82,10 +85,11 @@ internal static class ModulePlan
                 throw new InvalidDataException($"Invalid descriptor for {id}");
             options["planVersion"] = options["planVersion"]!.GetValue<string>() + "/" + id + "@" + revision;
             var values = descriptor.GetProperty("options");
-            Check(values, id == "casindex" ? ["clothingRowReuse", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "timing"] : switches);
+            Check(values, id == "fastload" ? [..fast, "timing"] : id == "casindex" ? ["clothingRowReuse", "presetIndexReuse", "presetFilterReuse", "bodyTypeIndex", "ageGenderIndex", "inactiveCategorySkip", "hairIconEarlyExit", "timing"] : switches);
             foreach (var item in values.EnumerateObject())
             {
-                if (item.Name == "timing") timing = item.Value.GetBoolean();
+                if (item.Name == "timing" && id == "fastload") loadTiming = item.Value.GetBoolean();
+                else if (item.Name == "timing") timing = item.Value.GetBoolean();
                 else if (item.Name == "lowLodSleepTicks") options[item.Name] = item.Value.GetUInt32();
                 else options[item.Name] = item.Value.GetBoolean();
             }
@@ -102,6 +106,16 @@ internal static class ModulePlan
         }
         if (plan.ClothingRowReuse || plan.PresetIndexReuse || plan.PresetFilterReuse || plan.InactiveCategorySkip || plan.HairIconEarlyExit) Target("UI.dll");
         if (plan.BodyTypeIndex || plan.AgeGenderIndex || timing && telemetry) Target("Sims3GameplaySystems.dll");
+        if (loadTiming && telemetry)
+        {
+            if (plan.Probes.Any(p => p.ProbeId is >= 55 and <= 58))
+                throw new InvalidDataException("FastLoad probe IDs already assigned.");
+            plan.Probes.AddRange(FastLoadPatches.Probes());
+        }
+        if (plan.SkipUnusedInteractiveData || loadTiming && telemetry) Target("Sims3GameplaySystems.dll");
+        if (plan.ForceStaticLoading || plan.SkipUnusedInteractiveData || plan.ShortenLoadDismissal ||
+            plan.ShortenCasExitMinimum || loadTiming && telemetry) Target("UI.dll");
+
         void Target(string name)
         {
             if (!plan.TargetAssemblies.Any(t => PatchManifest.AssemblyNameMatches(t, name))) plan.TargetAssemblies.Add(name);

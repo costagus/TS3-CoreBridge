@@ -101,6 +101,10 @@ public static class ProbeRegistry
         [52] = new(52, "ClothingGrid.UpdateScrollbar", "CAS", "UI.dll", "Sims3.UI.ItemGrid", "UpdateScrollbar", "MethodTiming"),
         [53] = new(53, "ClothingGrid.Refresh", "CAS", "UI.dll", "Sims3.UI.ItemGrid", "Refresh", "MethodTiming"),
         [54] = new(54, "ClothingGrid.ItemRowsChanged", "CAS", "UI.dll", "Sims3.UI.ItemGrid", "ItemRowsChanged", "MethodTiming"),
+        [55] = new(55, "FastLoad.InteractiveData", "FastLoad", "Sims3GameplaySystems.dll", "Sims3.Gameplay.UI.InteractiveLoadingScreenModel", "ParseInteractiveLoadingData", "MethodTiming"),
+        [56] = new(56, "FastLoad.Screen", "FastLoad", "UI.dll", "Sims3.UI.LoadingScreenController", "Init", "MethodTiming"),
+        [57] = new(57, "FastLoad.Dismissal", "FastLoad", "UI.dll", "Sims3.UI.LoadingScreenController", "Unload", "MethodTiming"),
+        [58] = new(58, "FastLoad.CasExit", "FastLoad", "UI.dll", "Sims3.UI.CAS.CASExitLoadScreen", ".ctor", "MethodTiming"),
     }.ToFrozenDictionary();
 
     public static IReadOnlyDictionary<uint, ProbeDefinition> All => s_probes;

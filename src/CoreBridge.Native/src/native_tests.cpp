@@ -1,6 +1,7 @@
 #include "corebridge/aob_scanner.hpp"
 #include "corebridge/crypto_hash.hpp"
 #include "corebridge/manifest.hpp"
+#include "corebridge/intro_movies.hpp"
 #include "corebridge/patch_bridge.hpp"
 #include "corebridge/minhook_compat.hpp"
 #include "corebridge/pe_metadata.hpp"
@@ -233,6 +234,45 @@ void TestTelemetryFraming() {
         "MeasureProcessMemoryStats32 VirtualQuery walk returns valid 32-bit VA stats");
 }
 
+void TestIntroPlan() {
+    corebridge::PatchManifestInfo info{};
+    auto enabled = [&](const char* json) {
+        return corebridge::ParsePatchManifestJson(json, info) && info.loaded && info.skipIntroMovies;
+    };
+    Check(enabled(R"({"planVersion":"base2/test/fastload@2/simfluidity@1","skipIntroMovies":true})"), "FastLoad v2 opt-in");
+    Check(!enabled(R"({"planVersion":"base2/test/fastload@2","skipIntroMovies":false})") &&
+          !enabled(R"({"planVersion":"base2/test/fastload@20","skipIntroMovies":true})") &&
+          !enabled(R"({"skipIntroMovies":true})") &&
+          !enabled(R"({"planVersion":"base2/test/fastload@2","enabled":false,"skipIntroMovies":true})"),
+          "Off, wrong revision, legacy and disabled plans keep stock movies");
+    Check(corebridge::kBootWithWarnings == 0x61 && (corebridge::kBootWithWarnings & 0xe0) == 0x60,
+          "Preserve warnings, gameplay, startup and special-mode masks");
+}
+
+void TestIntroWriter(const std::wstring& path, const std::vector<uint8_t>& pe, corebridge::SectionRange text) {
+    std::string hash;
+    Check(corebridge::Sha256Hex(pe.data(), pe.size(), hash), "Hash game executable");
+    Check(!corebridge::SupportsIntroSkip(L"TS3.exe", hash) &&
+          !corebridge::SupportsIntroSkip(L"TS3W.exe", "unknown"), "No blind fallback on other builds");
+    if (!corebridge::SupportsIntroSkip(path, hash)) return;
+    std::vector<uint8_t> data(text.base, text.base + text.size);
+    corebridge::SectionRange copy{data.data(), data.size()};
+    auto mask = corebridge::FindIntroMask(copy);
+    Check(mask && *mask == 0x7f, "Resolve boot writer, dispatch, factory and transition");
+    if (!mask) return;
+    const auto offset = static_cast<size_t>(mask - data.data());
+    data[offset] = corebridge::kBootWithWarnings;
+    Check(!corebridge::FindIntroMask(copy), "Reject replaced movie mask");
+    data[offset] = 0x7f;
+    data[offset + 40] ^= 1;
+    Check(!corebridge::FindIntroMask(copy), "Reject writer drift beyond signature");
+    data[offset + 40] ^= 1;
+    const auto dispatch = corebridge::FindPatternUnique(data.data(), data.size(),
+        "56 8B F1 8B 4E 04 85 C9 75 04 39 0E 74 2F 8B C1 F7 D8 23 C1 8B 0E");
+    if (dispatch) data[static_cast<size_t>(dispatch - data.data()) + 34] ^= 1;
+    Check(dispatch && !corebridge::FindIntroMask(copy), "Reject altered factory call");
+}
+
 void OptionalRealAssetChecks(int argc, wchar_t** argv) {
     for (int i = 1; i + 1 < argc; ++i) {
         const std::wstring wpath = argv[i + 1];
@@ -241,6 +281,7 @@ void OptionalRealAssetChecks(int argc, wchar_t** argv) {
             Check(ReadWholeFileW(wpath, pe), "Read game executable for offline AOB scan");
             corebridge::SectionRange text{};
             Check(corebridge::GetPeFileSection(pe.data(), pe.size(), ".text", text), "Locate game .text section");
+            if (text.base) TestIntroWriter(wpath, pe, text);
             corebridge::MonoTargets targets{};
             std::string diag;
             Check(corebridge::ResolveMonoTargetsInSection(text.base, text.size, targets, &diag), "Resolve all 3 Mono AOBs in game executable");
@@ -266,6 +307,9 @@ int wmain(int argc, wchar_t** argv) {
     Check(corebridge::GameHostName(L"C:\\Game\\Bin\\TS3W.exe") != nullptr, "Recognize TS3W.exe");
     Check(corebridge::GameHostName(L"C:\\Game\\Bin\\ts3.EXE") != nullptr, "Recognize TS3.exe");
     Check(!corebridge::GameHostName(L"Sims3LauncherW.exe"), "Ignore launcher");
+    if (argc == 4 && std::wcscmp(argv[1], L"--intro-mods") == 0)
+        return corebridge::HasMovieOverride(argv[2]) == (std::wcscmp(argv[3], L"skip") == 0) ? 0 : 1;
+    TestIntroPlan();
     TestAobScannerSynthetic();
     TestSha256AndManifest();
     TestMinHookCompat();

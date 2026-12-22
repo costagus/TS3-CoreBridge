@@ -71,6 +71,7 @@ internal static class Program
         {
             return args[0] switch
             {
+                "verify-load" => FastLoadVerifier.Check(ParseArgs(args.Skip(1).ToArray())),
                 "verify-cas" => CasVerifier.Check(ParseArgs(args.Skip(1).ToArray())),
                 "verify-patched" => VerifyPatched(args.Skip(1).ToArray()),
                 "make-defensive-dll" => MakeDefensiveDll(args.Skip(1).ToArray()),

@@ -242,6 +242,68 @@ try {
     }
     & $DotnetExe run --project "$PSScriptRoot\EquivalenceTests" -c Release -- --grid "$OutDir2\all-UI.dll"
     if ($LASTEXITCODE) { throw 'Emitted grid equivalence failed' }
+    $fastPath = "$TempRoot\CoreBridge\modules\fastload.json"
+    $fastOriginal = Get-Content $fastPath -Raw
+    $fast = $fastOriginal | ConvertFrom-Json
+    $keys = @($fast.options.PSObject.Properties.Name)
+    if ($fast.revision -ne 2 -or $keys.Count -ne 6 -or @($keys | Where-Object { $fast.options.$_ }).Count) {
+        throw 'Unexpected FastLoad defaults'
+    }
+    $fast.revision = 1
+    [IO.File]::WriteAllText($fastPath,($fast | ConvertTo-Json -Depth 5),$utf8)
+    if (!(Invoke-Patcher @('resolve',$base,$resolved)).ExitCode) { throw 'Stale FastLoad revision accepted' }
+    $fast.revision = 2
+    $allCas = Get-Content $cas -Raw
+    [IO.File]::WriteAllText($cas,$original,$utf8)
+    foreach ($case in (@('off') + $keys + @('all','mixed'))) {
+        if ($case -eq 'mixed') { [IO.File]::WriteAllText($cas,$allCas,$utf8) }
+        foreach ($key in $keys) { $fast.options.$key = $case -in 'all','mixed',$key }
+        [IO.File]::WriteAllText($fastPath,($fast | ConvertTo-Json -Depth 5),$utf8)
+        $plan = Resolve-TestPlan
+        if ($plan.planVersion -notmatch '/fastload@2(/|$)' -or
+            $plan.skipIntroMovies -ne ($case -in 'skipIntroMovies','all','mixed')) { throw "Bad native flag $case" }
+        $expected = 24 + 4 * [int]$fast.options.timing + 30 * [int]($case -eq 'mixed')
+        if ($plan.probes.Count -ne $expected -or !$plan.alarmCatchUp) { throw "Bad FastLoad merge $case" }
+        foreach ($assembly in 'UI.dll','Sims3GameplaySystems.dll') {
+            $out = "$OutDir2\load-$case-$assembly"
+            $result = Invoke-Patcher @('patch','--strict','--input',"$RefDir\$assembly",'--manifest',$base,
+                '--output',$out,'--ref-dir',$RefDir)
+            if ($result.ExitCode) { throw "FastLoad $case $assembly $($result.Stderr)" }
+            if ($case -in 'off','skipIntroMovies' -and $assembly -eq 'UI.dll') {
+                if ((Get-Sha256Lower $out) -ne (Get-Sha256Lower "$RefDir\UI.dll")) { throw 'FastLoad off rewrote UI' }
+            } elseif ($result.Stderr) { throw $result.Stderr }
+            & $verifierExe.FullName verify-load --input $out --plan $resolved
+            if ($LASTEXITCODE) { throw "FastLoad IL failed for $case $assembly" }
+        }
+    }
+    & $DotnetExe run --project "$PSScriptRoot\EquivalenceTests" -c Release --no-build -- --fastload $OutDir2
+    if ($LASTEXITCODE) { throw 'FastLoad emitted equivalence failed' }
+    foreach ($flag in $keys | Where-Object { $_ -notin 'timing','skipIntroMovies' }) {
+        $changed = "$DefDir\load-$flag.dll"
+        & $verifierExe.FullName verify-load --input "$RefDir\UI.dll" --fixture $changed --flag $flag
+        if ($LASTEXITCODE) { throw "Bad fixture $flag" }
+        $params = @('patch','--input',$changed,'--assembly-name','UI.dll','--manifest',$base,'--ref-dir',$RefDir)
+        $partial = Invoke-Patcher ($params + @('--output',"$DefDir\partial-$flag.dll"))
+        if ($partial.ExitCode -or $partial.Stderr -notmatch "FastLoad skipped: unexpected layout for $flag" -or
+            $partial.Stdout -notmatch 'presetFilterReuse applied') { throw "Failed isolation $flag $($partial.Stderr)" }
+        $strictOut = "$DefDir\reject-$flag.dll"
+        if (!(Invoke-Patcher ($params + @('--strict','--output',$strictOut))).ExitCode -or (Test-Path $strictOut)) {
+            throw "Accepted divergent $flag"
+        }
+    }
+    $changed = "$DefDir\load-model.dll"
+    & $verifierExe.FullName verify-load --input $GameplayIn --fixture $changed --flag skipUnusedInteractiveData
+    if ($LASTEXITCODE) { throw 'Bad FastLoad gameplay fixture' }
+    $foreignOut = "$DefDir\load-foreign.dll"
+    $argsLoad = @('patch','--input',$changed,'--assembly-name','Sims3GameplaySystems.dll','--manifest',$base,'--ref-dir',$RefDir)
+    $guarded = Invoke-Patcher ($argsLoad + @('--output',$foreignOut))
+    if ($guarded.ExitCode -or $guarded.Stderr -notmatch 'policy=skip' -or
+        (Get-Sha256Lower $changed) -ne (Get-Sha256Lower $foreignOut)) { throw 'FastLoad bypassed foreign guard' }
+    if (!(Invoke-Patcher ($argsLoad + @('--strict','--output',"$DefDir\load-refused.dll"))).ExitCode) {
+        throw 'FastLoad accepted a modified model'
+    }
+    [IO.File]::WriteAllText($fastPath,$fastOriginal,$utf8)
+    Write-Host '[PASS] FastLoad individual, mixed, emitted catalog and divergent IL checks.'
     $alarm = "$DefDir\alarm.dll"
     $marked = "$DefDir\simler.dll"
     foreach ($change in 'alarm','simler') {
