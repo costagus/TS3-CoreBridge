@@ -1,10 +1,12 @@
 [← TS3 CoreBridge](../README.md) · [All GitHub releases](https://github.com/costagus/TS3-CoreBridge/releases)
 
-# SimFluidity v1.2.0
+# SimFluidity v1.2.1
 
-**[Download from GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0)** · Windows · The Sims 3
+**[Download from GitHub Releases](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.1)** · Windows · The Sims 3
 
-Under **Assets**, choose `TS3_CoreBridge_SimFluidity_v1.2.zip`. The automatic source archives are for developers. The ZIP excludes CAS Index, which is still in testing.
+Under **Assets**, choose `TS3_CoreBridge_SimFluidity_v1.2.1.zip`. The automatic source archives are for developers. The ZIP excludes WIP modules (`CAS Index`, `FastLoad`).
+
+`v1.2.1` is a safety & compatibility patch over `v1.2.0` (same 18 simulation/routing optimizations and revision 7 preset): adds the `GameplayGuard` Simler90 UPDATE242 protection, native cache verification fix, and expanded S3SS / `wininet.dll` loader detection.
 
 ## Set up your game
 
@@ -16,11 +18,11 @@ You’ll need 64-bit Windows, the [.NET 8 Runtime for x64](https://dotnet.micros
 
 The ZIP uses `Game\Bin\corebridge_patches.json` with 18 optimizations enabled. The newer modular configuration and core-mod guard are in development. Check [compatibility](../README.md#before-loading-a-save) before combining mods.
 
-## Already using SimFluidity v1.2.0?
+## Already using SimFluidity v1.2.0 / v1.2.1?
 
 You **do not** need to start a new save or remove your CC, NRaas mods, or existing ASI loader (`wininet.dll`, `dinput8.dll`, or `version.dll`).
 
-- **If you only want SimFluidity v1.2.0:** stay on the v1.2.0 ZIP above. Nothing extra is needed.
+- **If you only want SimFluidity v1.2.1:** stay on the v1.2.1 ZIP above (upgrade from v1.2.0 by running `Uninstall_SimFluidity.bat`, then installing v1.2.1). Nothing extra is needed.
 - **If you want to add WIP modules (`CAS Index`, `FastLoad`) or the Simler90 UPDATE242 guard:** those use the newer modular layout (`Game\Bin\CoreBridge\base.json` + `modules/*.json`) rather than the standalone v1.2.0 `corebridge_patches.json` file.
   1. Close The Sims 3 and its launcher, then back up your `Saves` folder (and keep a copy of `Game\Bin\corebridge_patches.json` if you customized it).
   2. Run `Uninstall_SimFluidity.bat` from your v1.2.0 folder (it preserves third-party loaders, other mods, CC, and saves).
@@ -34,7 +36,7 @@ The desktop configurator (`src/CoreBridge.Configurator`, Windows .NET 8 WPF) let
 
 - **Status:** usable **WIP / pre-release** — tested offline (`34/34` `ConfiguratorTests` + real payload install/uninstall in `%TEMP%`). Interactive testing on a disposable install and protected folders is still pending.
 - **Prerequisites:** 64-bit Windows, [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0) and [Visual C++ Redistributable (x86)](https://aka.ms/vs/17/release/vc_redist.x86.exe).
-- **Safe defaults:** `Recommended (Stable)` enables **SimFluidity v1.2.0** only, sets `"foreignGameplayPolicy": "skip"`, and leaves **CAS Index** (`casindex@4`) and **FastLoad** (`fastload@2`) **OFF**. `skipIntroMovies` requires a separate toggle and is restricted to verified `TS3W.exe` 1.67.
+- **Safe defaults:** `Recommended (Stable)` enables **SimFluidity v1.2.1** only, sets `"foreignGameplayPolicy": "skip"`, and leaves **CAS Index** (`casindex@4`) and **FastLoad** (`fastload@2`) **OFF**. `skipIntroMovies` requires a separate toggle and is restricted to verified `TS3W.exe` 1.67.
 - **Guide & build:** [docs/19_COREBRIDGE_CONFIGURATOR.md](../docs/19_COREBRIDGE_CONFIGURATOR.md) · Local packager: `tools/build_configurator_wip.ps1`.
 
 ## Isla Paradiso at Speed 3
@@ -57,5 +59,6 @@ These figures describe the full preset on one save. They don’t isolate any ind
 
 | Version | What changed | Measurements |
 |---|---|---|
+| [v1.2.0](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0) | Previous release with the same 18 optimizations (without the v1.2.1 safety guard / S3SS installer update). | [v1.2 benchmark](branding/benchmark_v1_2.svg) |
 | [v1.1.0](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.1.0) | Split the patcher into modules and added offline checks for 1.69. | [NRaas comparison](branding/benchmark_v1_1_nraas.svg) |
 | [v1.0.0](https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.0.0) | First public simulation and routing patches. | [Standalone comparison](branding/benchmark_isla_paradiso.svg) |

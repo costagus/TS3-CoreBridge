@@ -1,7 +1,7 @@
 <p align="center"><img src="release/branding/banner_corebridge_hub.svg" width="940" alt="TS3 CoreBridge Hub · Modules for The Sims 3"></p>
 
 <p align="center">
-  <a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.0"><strong>Download SimFluidity v1.2.0</strong></a> ·
+  <a href="https://github.com/costagus/TS3-CoreBridge/releases/tag/v1.2.1"><strong>Download SimFluidity v1.2.1</strong></a> ·
   <a href="release/README.md">Install guide</a> ·
   <a href="docs/README.md">Developer notes</a> ·
   <a href="https://costagus.tumblr.com/">@costagus</a> ·
@@ -17,13 +17,13 @@ I started timing The Sims 3 to find out why a houseboat in Isla Paradiso could h
 | Project | Status | What it does |
 |:---|:---|:---|
 | <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) · [Configurator (WIP)](release/README.md#corebridge-configurator-wip) |
-| <img width="195" src="release/branding/simfluidity_badge.svg" alt="SimFluidity"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **SimFluidity v1.2.0** · Simulation and routing fixes. [Download and install](release/README.md) |
+| <img width="195" src="release/branding/simfluidity_badge.svg" alt="SimFluidity"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **SimFluidity v1.2.1** · Simulation and routing fixes + safety guard. [Download and install](release/README.md) |
 | <img width="195" src="release/branding/casindex_badge.svg" alt="CAS Index"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **CAS Index** · Opt-in clothing search and grid experiments. [Wave 4 results](#cas-index) |
 | <img width="195" src="release/branding/fastload_badge.svg" alt="FastLoad"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **FastLoad** · Static loading, deferred XML &amp; intro skip (1.67). [Wave 1–2 notes](#fastload) |
 | MemoryGuard | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Save diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#memoryguard--save-diagnostics) |
 | RouteWatch | <img height="24" alt="planned" src="release/branding/status_planned.svg"> | [Stuck-route diagnostics](docs/10_V1_2_DEEP_RE_AND_ROADMAP.md#routewatch--stuck-route-diagnostics) |
 
-In source, `CoreBridge/base.json` configures the runtime and `CoreBridge/modules/*.json` holds each module’s settings. Keep `corebridge_patches.json` if you play with the v1.2.0 ZIP.
+In source, `CoreBridge/base.json` configures the runtime and `CoreBridge/modules/*.json` holds each module’s settings. Keep `corebridge_patches.json` if you play with the standalone v1.2.1 ZIP.
 
 ## SimFluidity
 
@@ -72,7 +72,7 @@ Back up your saves and try a separate **Save As** slot first. Live testing used 
 | NRaas | Tested on 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135. Match ErrorTrap to your patch. |
 | Smooth Patch | Keep one ASI loader. Skip the optional proxy if you already have a working loader. |
 | [Sims3SettingsSetter (S3SS)](docs/14_S3SS_COMPATIBILITY.md) | Expected compatible — not live-tested yet. Keep your existing loader. |
-| [Simler90 / Ts3Fixes](docs/20_SIMLER90_FULL_COMPATIBILITY.md) | **Avoid mixing with the legacy v1.2.0 ZIP.** Current source recognizes UPDATE242 and leaves all three Simler90 DLLs untouched byte-for-byte (5 CAS UI + 3 FastLoad UI + 1.67 `skipIntroMovies` + 40 probes eligible; live test pending). |
+| [Simler90 / Ts3Fixes](docs/20_SIMLER90_FULL_COMPATIBILITY.md) | **v1.2.1** leaves all three UPDATE242 Simler90 DLLs untouched byte-for-byte (never combine with legacy v1.2.0). In modular source, 5 CAS UI + 3 FastLoad UI + 1.67 `skipIntroMovies` + 40 probes are eligible (offline-verified; live test pending). |
 
 ## Build from source
 

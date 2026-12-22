@@ -1,6 +1,6 @@
 ![TS3 CoreBridge + SimFluidity v1.0 — Simulation & Routing Optimizer for The Sims 3](branding/banner_corebridge_simfluidity_v1.svg)
 
-# TS3 CoreBridge — SimFluidity v1.2
+# TS3 CoreBridge — SimFluidity v1.2.1
 
 **Zero-Placebo Simulation & Routing Engine Optimizer for The Sims 3**
 
