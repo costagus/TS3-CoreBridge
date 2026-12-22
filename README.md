@@ -16,7 +16,7 @@ I started timing The Sims 3 to find out why a houseboat in Isla Paradiso could h
 
 | Project | Status | What it does |
 |:---|:---|:---|
-| <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) · [Desktop Configurator (WIP)](docs/19_COREBRIDGE_CONFIGURATOR.md) |
+| <img width="195" src="release/branding/corebridge_logo.svg" alt="CoreBridge"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **CoreBridge** · Shared runtime, telemetry and cache. [Source layout](src/CoreBridge.Patcher/CoreBridge/) · [Configurator (WIP)](release/README.md#corebridge-configurator-wip) |
 | <img width="195" src="release/branding/simfluidity_badge.svg" alt="SimFluidity"> | <img height="24" alt="released" src="release/branding/status_released.svg"> | **SimFluidity v1.2.0** · Simulation and routing fixes. [Download and install](release/README.md) |
 | <img width="195" src="release/branding/casindex_badge.svg" alt="CAS Index"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **CAS Index** · Opt-in clothing search and grid experiments. [Wave 4 results](#cas-index) |
 | <img width="195" src="release/branding/fastload_badge.svg" alt="FastLoad"> | <img height="24" alt="wip" src="release/branding/status_wip.svg"> | **FastLoad** · Static loading, deferred XML &amp; intro skip (1.67). [Wave 1–2 notes](#fastload) |
@@ -72,7 +72,7 @@ Back up your saves and try a separate **Save As** slot first. Live testing used 
 | NRaas | Tested on 1.67 with ErrorTrap v100, Overwatch v123 and MasterController v135. Match ErrorTrap to your patch. |
 | Smooth Patch | Keep one ASI loader. Skip the optional proxy if you already have a working loader. |
 | [Sims3SettingsSetter (S3SS)](docs/14_S3SS_COMPATIBILITY.md) | Expected compatible — not live-tested yet. Keep your existing loader. |
-| [Simler90 / Ts3Fixes](docs/13_COMPAT_GUARD_AND_CAS_AB.md) | Avoid combining with the v1.2.0 ZIP. In current source, `"foreignGameplayPolicy": "skip"` leaves unrecognized gameplay assemblies untouched. |
+| [Simler90 / Ts3Fixes](docs/20_SIMLER90_FULL_COMPATIBILITY.md) | **Avoid mixing with the legacy v1.2.0 ZIP.** Current source recognizes UPDATE242 and leaves all three Simler90 DLLs untouched byte-for-byte (5 CAS UI + 3 FastLoad UI + 1.67 `skipIntroMovies` + 40 probes eligible; live test pending). |
 
 ## Build from source
 

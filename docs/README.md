@@ -40,8 +40,9 @@ Start with the [live SimFluidity results](../release/README.md#isla-paradiso-at-
 
 | Notes | Focus | Language |
 |---|---|---|
+| [20 · Simler90 UPDATE242](20_SIMLER90_FULL_COMPATIBILITY.md) | Real assembly audit, per-module matrix and safe coexistence plan | EN |
 | [14 · Sims3SettingsSetter](14_S3SS_COMPATIBILITY.md) | ASI loaders and the live test checklist | EN |
-| [13 · Gameplay core mods](13_COMPAT_GUARD_AND_CAS_AB.md) | Simler90, assembly checks and the CAS comparison tool | EN |
+| [13 · Gameplay core mods](13_COMPAT_GUARD_AND_CAS_AB.md) | Foreign core-mod guard policy and the CAS comparison tool | EN |
 | [09 · SimFluidity v1.1](09_V1_1_MODULARIZATION_AND_169_NRAAS.md) | Patcher modules, 1.69 detection and ErrorTrap P169 | EN |
 
 ## Architecture

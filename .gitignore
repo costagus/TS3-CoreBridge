@@ -17,6 +17,7 @@ build/
 release/*.zip
 release/*.sha256
 release/TS3_CoreBridge_SimFluidity_v1.*/
+release/TS3_CoreBridge_Configurator_*/
 release/branding/mts_png/
 
 # Private local notes / social assets

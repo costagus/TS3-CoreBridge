@@ -16,6 +16,27 @@ You’ll need 64-bit Windows, the [.NET 8 Runtime for x64](https://dotnet.micros
 
 The ZIP uses `Game\Bin\corebridge_patches.json` with 18 optimizations enabled. The newer modular configuration and core-mod guard are in development. Check [compatibility](../README.md#before-loading-a-save) before combining mods.
 
+## Already using SimFluidity v1.2.0?
+
+You **do not** need to start a new save or remove your CC, NRaas mods, or existing ASI loader (`wininet.dll`, `dinput8.dll`, or `version.dll`).
+
+- **If you only want SimFluidity v1.2.0:** stay on the v1.2.0 ZIP above. Nothing extra is needed.
+- **If you want to add WIP modules (`CAS Index`, `FastLoad`) or the Simler90 UPDATE242 guard:** those use the newer modular layout (`Game\Bin\CoreBridge\base.json` + `modules/*.json`) rather than the standalone v1.2.0 `corebridge_patches.json` file.
+  1. Close The Sims 3 and its launcher, then back up your `Saves` folder (and keep a copy of `Game\Bin\corebridge_patches.json` if you customized it).
+  2. Run `Uninstall_SimFluidity.bat` from your v1.2.0 folder (it preserves third-party loaders, other mods, CC, and saves).
+  3. Install using the **CoreBridge Configurator (WIP)** below and pick your preset (`Recommended (Stable)` keeps **SimFluidity ON** and WIP modules **OFF** until you toggle them on).
+  4. Clear `CoreBridgeCache` and `scriptCache.package` (the Configurator does this automatically), then test on a separate **Save As** slot.
+- **Want to roll back to v1.2.0?** Click **Uninstall** in the Configurator and run `Install_SimFluidity.bat` from the v1.2.0 ZIP again.
+
+## CoreBridge Configurator (WIP)
+
+The desktop configurator (`src/CoreBridge.Configurator`, Windows .NET 8 WPF) lets you install, update, uninstall, clear cache, check compatibility (NRaas, Smooth Patch, S3SS, Simler90, NoIntro), export a support report, and toggle modules without editing JSON.
+
+- **Status:** usable **WIP / pre-release** — tested offline (`34/34` `ConfiguratorTests` + real payload install/uninstall in `%TEMP%`). Interactive testing on a disposable install and protected folders is still pending.
+- **Prerequisites:** 64-bit Windows, [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0) and [Visual C++ Redistributable (x86)](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+- **Safe defaults:** `Recommended (Stable)` enables **SimFluidity v1.2.0** only, sets `"foreignGameplayPolicy": "skip"`, and leaves **CAS Index** (`casindex@4`) and **FastLoad** (`fastload@2`) **OFF**. `skipIntroMovies` requires a separate toggle and is restricted to verified `TS3W.exe` 1.67.
+- **Guide & build:** [docs/19_COREBRIDGE_CONFIGURATOR.md](../docs/19_COREBRIDGE_CONFIGURATOR.md) · Local packager: `tools/build_configurator_wip.ps1`.
+
 ## Isla Paradiso at Speed 3
 
 In v1.2, the simulation skips redundant lot and room checks, keeps only the outdoor scores that can affect the result and catches up overdue repeating alarms in one calculation.

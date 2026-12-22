@@ -79,6 +79,7 @@ The installer can locate Steam, EA App, Origin and retail folders. The original 
 | NRaas ErrorTrap or another core mod | Match the mod to your game patch. The original v1.0 release skips optimizations for unrecognized assemblies. Some features need both assemblies. |
 | Smooth Patch / TS3Patch.asi | Keep the existing loader. Confirm that it loads additional ASI files from the base game's Bin folder. |
 | Sims3SettingsSetter (S3SS) | Expected compatible — not yet live-tested. S3SS applies native patches. CoreBridge uses a native ASI to load managed Mono IL edits. Use one shared 32-bit ASI loader for both. |
+| Simler90 / Ts3Fixes | **Do not mix with the legacy v1.2.0 ZIP.** In current source, CoreBridge recognizes UPDATE242 and preserves all three Simler90 assemblies byte-for-byte while leaving UI-side modules eligible (offline-verified; live test pending — see `docs/20_SIMLER90_FULL_COMPATIBILITY.md`). |
 | Apex Radiance | Keep its files. Setup treats ApexRadiance.asi as an existing loader marker and skips the optional proxy. |
 | DXVK or ReShade | Keep your graphics files. SimFluidity ships no d3d9.dll and does not replace the graphics wrapper. |
 

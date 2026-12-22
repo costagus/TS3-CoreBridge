@@ -1,3 +1,5 @@
+> **Superseded:** This earlier rejected-layout experiment was replaced by [15 · Attached clothing rows and native UI](15_CAS_ROW_REUSE_AND_NATIVE_UI_RE.md). Kept for historical reference.
+
 # CAS Index revision 4 — clothing row lifetime
 
 ## Decision
