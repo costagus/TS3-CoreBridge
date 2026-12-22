@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CoreBridge.Configurator.Core/CoreBridge.Configurator.Core.csproj" />
+    <Resource Include="../../release/branding/corebridge_logo.png;../../release/branding/simfluidity_badge.png;../../release/branding/casindex_badge.png" Link="Images/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

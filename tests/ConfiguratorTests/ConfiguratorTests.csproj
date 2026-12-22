@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <BuildInParallel>false</BuildInParallel>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/CoreBridge.Configurator.Core/CoreBridge.Configurator.Core.csproj" />
+    <ProjectReference Include="../../src/CoreBridge.Patcher/CoreBridge.Patcher.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

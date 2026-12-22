@@ -1,0 +1,132 @@
+<Window x:Class="CoreBridge.Configurator.MainWindow" Title="TS3 CoreBridge Configurator"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Width="906" Height="732" MinWidth="740" MinHeight="510" WindowStartupLocation="CenterScreen"
+ FontFamily="Segoe UI" FontSize="14" Foreground="#133856" UseLayoutRounding="True">
+ <Window.Background>
+  <RadialGradientBrush Center=".22,.15" RadiusX=".86" RadiusY=".95" GradientOrigin=".18,0">
+   <GradientStop Color="#82DDFF" Offset="0"/><GradientStop Color="#227ED2" Offset=".58"/><GradientStop Color="#073B83" Offset="1"/>
+  </RadialGradientBrush>
+ </Window.Background>
+ <DockPanel Margin="18">
+  <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="#094881" CornerRadius="12" Margin="0,0,0,12">
+   <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+     <GradientStop Color="#448CD9" Offset="0"/><GradientStop Color="#1666BE" Offset=".48"/>
+     <GradientStop Color="#06489D" Offset=".5"/><GradientStop Color="#1076CD" Offset="1"/>
+    </LinearGradientBrush>
+   </Border.Background>
+   <Border BorderBrush="#DFFFFFFF" BorderThickness="1,1,1,0" CornerRadius="11" Padding="12,9">
+    <DockPanel>
+     <Image Source="Images/corebridge_logo.png" Width="196" Margin="0,0,14,0"/>
+     <Border DockPanel.Dock="Right" CornerRadius="12" Background="{StaticResource Gel}" Padding="14,6" VerticalAlignment="Center">
+      <TextBlock x:Name="Status" Foreground="#083865" FontWeight="SemiBold"/>
+     </Border>
+     <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+      <TextBlock Foreground="White" FontSize="21" FontWeight="SemiBold" Text="Configurator"/>
+      <TextBlock x:Name="Location" Foreground="White" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Margin="0,9,0,0" Background="#CA083D7B" Padding="12,6" CornerRadius="9">
+   <TextBlock x:Name="Message" Foreground="White"/>
+  </Border>
+  <TabControl Background="{StaticResource Glass}" BorderBrush="#135493" Padding="14">
+   <TabItem Header="Install &amp; Status">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel>
+      <Border Style="{StaticResource Widget}">
+       <StackPanel>
+        <TextBlock Style="{StaticResource Heading}" Text="Your game"/>
+        <DockPanel><Button DockPanel.Dock="Right" Click="GameBrowse" Content="Browse…"/><TextBox Name="GamePath" IsReadOnly="True" VerticalContentAlignment="Center" Padding="7" Margin="0,5,10,5"/></DockPanel>
+        <TextBlock Margin="0,8,0,0" Text="Player folder · saves and mods"/>
+        <DockPanel><Button DockPanel.Dock="Right" Click="PlayerBrowse" Content="Browse…"/><TextBox Name="PlayerPath" IsReadOnly="True" VerticalContentAlignment="Center" Padding="7" Margin="0,5,10,5"/></DockPanel>
+        <WrapPanel><Button Content="Auto-detect" Click="Detect"/><Button Content="Rescan" Click="Rescan"/></WrapPanel>
+       </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Widget}">
+       <StackPanel>
+        <TextBlock Style="{StaticResource Heading}" Text="Installation check"/>
+        <TextBlock Name="Summary"/>
+        <WrapPanel Margin="0,10,0,0">
+         <Button Name="InstallButton" Click="Install" Content="Install / Update">
+          <Button.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+           <GradientStop Color="#EDFFF6" Offset="0"/><GradientStop Color="#ADFFD9" Offset=".48"/>
+           <GradientStop Color="#59DEA3" Offset=".5"/><GradientStop Color="#9AF4CC" Offset="1"/>
+          </LinearGradientBrush></Button.Background>
+         </Button>
+         <Button Name="RemoveButton" Content="Uninstall" Click="Remove"/>
+         <Button Name="ClearButton" Content="Clear Cache" Click="Clear"/>
+        </WrapPanel>
+        <TextBlock Text="Close the game and launcher before making changes. Review the Modules tab before installing."/>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Modules">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel>
+      <DockPanel Margin="0,0,0,10">
+       <Button DockPanel.Dock="Right" Name="SaveButton" Content="Save Config" Click="Save"/>
+       <TextBlock VerticalAlignment="Center" Text="Preset" Margin="0,0,10,0"/>
+       <ComboBox Name="Profiles" Margin="0,4,12,4" Padding="8" SelectionChanged="ApplyPreset">
+        <ComboBoxItem>Recommended (Stable)</ComboBoxItem><ComboBoxItem>FastLoad Preview (WIP)</ComboBoxItem>
+        <ComboBoxItem>CAS Testing (WIP)</ComboBoxItem><ComboBoxItem>Minimal / Safe Mode</ComboBoxItem>
+        <ComboBoxItem IsEnabled="False">Custom / loaded from disk</ComboBoxItem>
+       </ComboBox>
+      </DockPanel>
+      <Border Style="{StaticResource Widget}">
+       <DockPanel>
+        <Image Source="Images/simfluidity_badge.png" Width="156" Margin="0,0,18,0"/>
+        <StackPanel><CheckBox Name="Sim" Content="SimFluidity   ·   Released v1.2.0" Click="Toggle"/>
+         <TextBlock Text="Simulation and routing. Tested with NRaas in Isla Paradiso on patch 1.67."/></StackPanel>
+       </DockPanel>
+      </Border>
+      <Border Style="{StaticResource Widget}">
+       <DockPanel>
+        <Image Source="Images/casindex_badge.png" Width="156" Margin="0,0,18,0"/>
+        <StackPanel><CheckBox Name="Cas" Content="CAS Index   ·   WIP / Experimental" Click="Toggle"/>
+         <TextBlock Text="Faster part searches observed in CAS. Clothing row reuse still needs longer sessions and Store testing."/></StackPanel>
+       </DockPanel>
+      </Border>
+      <Border Style="{StaticResource Widget}">
+       <StackPanel><CheckBox Name="Fast" Content="FastLoad   ·   WIP / Experimental" Click="Toggle"/>
+        <TextBlock Text="Static loading screens disable the object hunt and rewards. The first A/B pair measured less parsing work. Total boot time still needs repeat runs."/>
+        <CheckBox Name="Movies" Content="Skip intro movies   ·   verified 1.67 build only, offline tests only" Click="Toggle"/>
+       </StackPanel>
+      </Border>
+      <Expander Header="Advanced · configuration preview" Expanded="ShowConfig">
+       <TextBox IsReadOnly="True" Name="Details" FontFamily="Consolas" Padding="10" TextWrapping="Wrap"/>
+      </Expander>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Compatibility &amp; Diagnostics">
+    <DockPanel>
+     <WrapPanel DockPanel.Dock="Bottom"><Button Click="Export" Content="Export Support Report"/><Button Click="Copy" Content="Copy Summary"/>
+      <CheckBox VerticalAlignment="Center" IsChecked="True" Name="HideUser" Content="Hide Windows username"/></WrapPanel>
+     <Border Style="{StaticResource Widget}">
+      <DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="Compatibility checks"/>
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock Name="Checks"/></ScrollViewer>
+      </DockPanel>
+     </Border>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="About">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <Border Style="{StaticResource Widget}" VerticalAlignment="Top">
+      <StackPanel>
+       <Image Source="Images/corebridge_logo.png" Width="265" HorizontalAlignment="Left" Margin="0,6,0,18"/>
+       <TextBlock Style="{StaticResource Heading}" Text="TS3 CoreBridge Configurator · 2.0"/>
+       <TextBlock Text="Open-source tools for The Sims 3. Thanks for helping test new modules. Please review support reports before sharing them."/>
+       <WrapPanel Margin="0,12"><Button Content="GitHub" Click="Link" Tag="https://github.com/costagus/TS3-CoreBridge"/>
+        <Button Content="Ko-fi" Click="Link" Tag="https://ko-fi.com/guscosta"/><Button Content="@costagus" Click="Link" Tag="https://costagus.tumblr.com/"/></WrapPanel>
+       <TextBlock Text="MIT License   ·   Independent fan project, unaffiliated with Electronic Arts."/>
+      </StackPanel>
+     </Border>
+    </ScrollViewer>
+   </TabItem>
+  </TabControl>
+ </DockPanel>
+</Window>
